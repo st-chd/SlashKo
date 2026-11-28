@@ -1,0 +1,833 @@
+{
+    "$": {
+        "h": 5615595145068309,
+        "help": "<p>주어진 HTML에서 맞는 첫 요소를 가져오거나, 그 요소에 메서드를 호출하고 결과 HTML을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/fetch http://example.com |\n/$ query=h1 take=textContent |\n/echo</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "다룰 HTML",
+            "call": "찾은 요소에 호출할 메서드",
+            "query": "HTML에서 찾을 CSS 선택자",
+            "take": "찾은 요소에서 가져올 속성"
+        }
+    },
+    "$$": {
+        "h": 4584203683697336,
+        "help": "<p>주어진 HTML에서 맞는 요소를 모두 가져오거나, 그 요소들에 메서드를 호출하고 결과 HTML을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/fetch http://example.com |\n/$$ query=h1 take=textContent |\n/echo</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "다룰 HTML",
+            "call": "찾은 요소들에 호출할 메서드",
+            "query": "HTML에서 찾을 CSS 선택자",
+            "take": "찾은 요소들에서 가져올 속성"
+        }
+    },
+    "=": {
+        "h": 4499538980239025,
+        "help": "<p>불리언 식이나 계산식을 계산합니다</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/= true or false</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/= 1 &lt; 2 and ('a' in x or 'b' not in y) and !z</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/= 1 + 2 * 3 ** 4</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/= (1 + 2) * 3 ** 4</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/genraw say either foo or bar |\n/= result={{pipe}} ('foo' in result) |</code></pre><span>이름 있는 인자로 식에 쓸 변수를 넘깁니다</span></li></ul></div>",
+        "returns": "식의 결과",
+        "args": {
+            "#0": "불리언 식 / 계산식"
+        }
+    },
+    "and": {
+        "h": 2088993649174661,
+        "help": "<p>값이 모두 참이면 true, 아니면 false를 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/and true true true</code></pre><span>true를 돌려줍니다.</span></li><li><pre><code class=\"language-stscript\">/and true false true</code></pre><span>false를 돌려줍니다.</span></li></ul></div>",
+        "returns": "true 또는 false",
+        "args": {
+            "#0": "검사할 값들"
+        }
+    },
+    "case": {
+        "h": 648335571328041,
+        "help": "<p>값이 /switch의 값과 같으면 명령어를 실행합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">// see /switch |</code></pre><span>/switch 예를 보세요</span></li></ul></div>",
+        "returns": "실행한 명령어의 결과. 맞는 게 없으면 파이프 값 그대로",
+        "args": {
+            "#0": "switch 값과 비교할 값",
+            "#1": "값이 맞으면 실행할 명령어"
+        }
+    },
+    "catch": {
+        "h": 728714493904640,
+        "help": "<p><code>/try</code>와 같이 써서 오류(예외)를 처리합니다. 오류 메시지는 <code>{{exception}}</code>이나 <code>{{error}}</code>로 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/try {: /var x :} |\n/catch {: /echo An error occurred: {{exception}} :}</code></pre><span></span></li></ul></div>",
+        "returns": "catch 명령어의 결과. 오류가 없었으면 원래 결과",
+        "args": {
+            "#0": "오류가 났을 때 실행할 명령어"
+        }
+    },
+    "char-get": {
+        "h": 5097764098192530,
+        "help": "<p>캐릭터 객체나 그 속성 하나를 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/char-get Seraphina |\n/getat index=description |\n/echo</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/char-get index=description Seraphina |\n/echo</code></pre><span></span></li></ul></div>",
+        "returns": "캐릭터 객체 또는 속성 값",
+        "args": {
+            "#0": "캐릭터 아바타(파일 이름) 또는 이름",
+            "index": "가져올 항목"
+        }
+    },
+    "chat-list": {
+        "h": 6936005974812666,
+        "help": "<p>지금 캐릭터나 지정한 캐릭터의 채팅을 모두 목록으로 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/chat-list |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/chat-list char=default_Seraphina.png |</code></pre><span></span></li></ul></div>",
+        "returns": "지금 캐릭터(또는 지정한 캐릭터)의 채팅 목록",
+        "args": {
+            "char": "캐릭터의 아바타 이름"
+        }
+    },
+    "chat-parent": {
+        "h": 6166595682356131,
+        "help": "<p>부모 채팅 이름을 돌려줍니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/chat-parent |</code></pre><span>(지금 채팅이 분기라면) 부모 채팅 이름을 돌려줍니다</span></li></ul></div>",
+        "returns": "부모 채팅 이름"
+    },
+    "console-error": {
+        "h": 6491506397346547,
+        "help": "<p>값을 브라우저 콘솔에 오류로 기록합니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/console-error OOPS! |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "기록할 값"
+        }
+    },
+    "console-log": {
+        "h": 6516867938561147,
+        "help": "<p>값을 브라우저 콘솔에 기록합니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/console-log Hello, World! |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "기록할 값"
+        }
+    },
+    "console-warn": {
+        "h": 2213884312407211,
+        "help": "<p>값을 브라우저 콘솔에 경고로 기록합니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/console-warn This is a warning! |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "기록할 값"
+        }
+    },
+    "copy": {
+        "h": 2690850982978215,
+        "help": "<p>값을 클립보드에 복사합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/copy this text is now in your clipboard |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/copy {{lastMessage}}</code></pre><span>마지막 채팅 메시지를 클립보드에 넣습니다</span></li></ul></div>",
+        "args": {
+            "#0": "복사할 값"
+        }
+    },
+    "costumes": {
+        "h": 5223297260538504,
+        "help": "<p>의상(스프라이트) 폴더 목록을 가져옵니다. 기본으로 하위 폴더까지 찾습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/costumes Alice |\n/echo Alice's costumes: {{pipe}} |</code></pre><span></span></li></ul></div>",
+        "returns": "의상(스프라이트) 폴더 목록",
+        "args": {
+            "#0": "의상 목록을 가져올 폴더",
+            "recurse": "하위 폴더까지 찾을지 (실리태번은 첫 번째 하위 폴더까지만 표정을 불러옴)"
+        }
+    },
+    "decodeURIComponent": {
+        "h": 7413550077005246,
+        "help": "<p>/encodeURIComponent의 반대 (디코딩)</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/decodeURIComponent quick%20brown%2Ffox</code></pre><span>결과: <code>quick brown/fox</code></span></li></ul></div>",
+        "returns": "디코딩한 텍스트",
+        "args": {
+            "#0": "디코딩할 텍스트"
+        }
+    },
+    "dict": {
+        "h": 4838546256975820,
+        "help": "<p>목록의 목록(안쪽 목록은 각각 요소가 두 개 이상)을 받아, 안쪽 목록마다 첫 요소를 키로, 두 번째 요소를 값으로 하는 딕셔너리를 만듭니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x [\n    [\"a\", 1],\n    [\"b\", 2],\n    [\"c\", 3]\n] |\n/dict {{var::x}} |\n/echo</code></pre><span>결과: {a:1, b:2, c:3}</span></li></ul></div>",
+        "returns": "입력한 목록의 목록으로 만든 딕셔너리",
+        "args": {
+            "#0": "목록의 목록 (안쪽 목록은 각각 요소가 두 개 이상)",
+            "globalvar": "입력으로 쓸 전역 변수 이름",
+            "var": "입력으로 쓸 채팅 변수 이름"
+        }
+    },
+    "diff": {
+        "h": 4928421982894724,
+        "help": "<p>이전 텍스트와 새 텍스트를 비교해서 차이를 보여줍니다. <code>all=true</code>면 새 텍스트, 이전 텍스트, 차이를 나란히 보여줍니다. <code>buttons=true</code>면 어느 텍스트를 돌려줄지 고르는 버튼을 붙입니다. <code>stripcode=true</code>면 비교 전에 코드 블록을 모두 지웁니다. <code>notes=\"텍스트\"</code>를 주면 비교 화면 위에 메모를 보여줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sub {{lastMessageId}} 1 |\n/messages names=off |\n/let old {{pipe}} |\n/setvar key=old {{var::old}} |\n\n/messages names=off {{lastMessageId}} |\n/let new {{pipe}} |\n/setvar key=new {{var::new}} |\n\n/diff old={{var::old}} new={{var::new}}</code></pre><span>마지막 두 메시지를 비교합니다</span></li></ul></div>",
+        "args": {
+            "all": "새 텍스트, 이전 텍스트, 차이를 나란히 보여줌",
+            "buttons": "돌려줄 텍스트를 고르는 버튼을 붙임",
+            "new": "비교할 새 텍스트",
+            "notes": "비교 화면 위에 보여줄 메모",
+            "old": "비교할 이전 텍스트",
+            "stripcode": "비교 전에 코드 블록을 모두 지움"
+        }
+    },
+    "dom": {
+        "h": 2381626557948110,
+        "help": "<p>요소를 클릭하거나, 값을 바꾸거나, 속성(property)이나 어트리뷰트(attribute)를 가져옵니다. 대상 요소는 CSS 선택자로 고릅니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/dom action=click #expandMessageActions</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/dom action=value value=0 #avatar_style</code></pre><span></span></li></ul></div>",
+        "returns": "동작 결과 (있으면)",
+        "args": {
+            "#0": "대상 요소를 고를 CSS 선택자",
+            "action": "할 동작",
+            "attribute": "가져오거나 정할 어트리뷰트 이름 (action=attribute일 때)",
+            "multi": "true: 맞는 요소 전부, false: 첫 번째 요소만",
+            "property": "가져오거나 정하거나 호출할 속성 이름 (action=property 또는 action=call일 때)",
+            "quiet": "true: 경고를 띄우지 않음",
+            "target": "multi=true일 때 맞는 요소 중 n번째만 (0부터)",
+            "value": "정할 새 값 (action=value, property, attribute일 때)"
+        }
+    },
+    "download": {
+        "h": 4819169188274646,
+        "help": "<p>값을 텍스트 파일로 내려받습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/download Let's download this text.</code></pre><span>\"Let's download this text.\"가 담긴 txt 파일을 내려받습니다</span></li><li><pre><code class=\"language-stscript\">/download name=TheLastMessage ext=md {{lastMessage}}</code></pre><span>마지막 채팅 메시지가 담긴 <code>TheLastMessage.md</code> 파일을 내려받습니다</span></li></ul></div>",
+        "args": {
+            "#0": "텍스트 파일로 내려받을 값",
+            "ext": "내려받을 파일의 확장자",
+            "name": "내려받을 파일 이름"
+        }
+    },
+    "else": {
+        "h": 1710005103554819,
+        "help": "<p>앞의 <code>/ife</code>와 <code>/elseif</code>가 하나도 실행되지 않았으면 클로저를 실행합니다.</p> <p><code>/ife</code>, <code>/elseif</code>와 같이 쓰세요.</p> <p>식에 대한 자세한 내용은 <a href=\"javascript:;\" data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=x foo |\n/ife (x == 1) {:\n    /echo value is one\n:} |\n/elseif (x == 'foo') {:\n    /echo value is foo\n:} |\n/elseif (x == 'bar') {:\n    /echo value is bar\n:} |\n/else {:\n    /echo value is something else\n:} |</code></pre><span></span></li></ul></div>",
+        "returns": "실행한 명령어의 결과",
+        "args": {
+            "#0": "실행할 명령어"
+        }
+    },
+    "elseif": {
+        "h": 6497966805599599,
+        "help": "<p>앞의 <code>/ife</code>와 <code>/elseif</code>가 하나도 실행되지 않았고, 식이나 첫 클로저가 <code>true</code>를 돌려주면 클로저를 실행합니다.</p> <p><code>/ife</code>, <code>/else</code>와 같이 쓰세요.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=x foo |\n/ife (x == 1) {:\n    /echo value is one\n:} |\n/elseif (x == 'foo') {:\n    /echo value is foo\n:} |\n/elseif (x == 'bar') {:\n    /echo value is bar\n:} |\n/else {:\n    /echo value is something else\n:} |</code></pre><span></span></li></ul></div>",
+        "returns": "불리언 \"if\" 속성을 가진 객체",
+        "args": {
+            "#0": "검사할 식 또는 클로저, 그 뒤에 참일 때 실행할 클로저"
+        }
+    },
+    "encodeURIComponent": {
+        "h": 2860017999732917,
+        "help": "<p>&amp;, ?, =, 공백 같은 문자를 URI 쿼리 매개변수에 쓸 수 있게 인코딩합니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/encodeURIComponent quick brown/fox |</code></pre><span>결과: <code>quick%20brown%2Ffox</code></span></li></ul></div>",
+        "returns": "인코딩한 텍스트",
+        "args": {
+            "#0": "인코딩할 텍스트"
+        }
+    },
+    "fetch": {
+        "h": 7993190033338186,
+        "help": "<p>주어진 URL의 내용을 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/fetch http://example.com |\n/echo</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "가져올 URL"
+        }
+    },
+    "filter": {
+        "h": 6518028797195052,
+        "help": "<p>목록이나 딕셔너리의 항목마다 명령어를 실행하고, 명령어가 true를 돌려준 항목만 남긴 목록이나 딕셔너리를 돌려줍니다.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/filter [1,2,3,4,5] {:\n    /test left={{var::item}} rule=gt right=2\n:}</code></pre><span>결과: [3, 4, 5]</span></li><li><pre><code class=\"language-stscript\">/filter [1,2,3,4,5] {: it=\n    /test left={{var::it}} rule=gt right=2\n:}</code></pre><span>결과: [3, 4, 5]</span></li><li><pre><code class=\"language-stscript\">/filter [1,2,3,4,5] (item &gt; 2)</code></pre><span>결과: [3, 4, 5]</span></li></ul></div>",
+        "returns": "걸러낸 목록 또는 딕셔너리",
+        "args": {
+            "#1": "항목마다 실행할 클로저 또는 식. {{var::item}}, {{var::index}}를 쓸 수 있음"
+        }
+    },
+    "find": {
+        "h": 6988414216377026,
+        "help": "<p>목록이나 딕셔너리의 항목마다 클로저나 식을 실행하고, 처음으로 true를 돌려준 항목을 돌려줍니다.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/find [1,2,3,4,5] {:\n    /test left={{var::item}} rule=gt right=2\n:} |\n/echo |</code></pre><span>결과: 3</span></li><li><pre><code class=\"language-stscript\">/find [1,2,3,4,5] {: it=\n    /test left={{var::it}} rule=gt right=2\n:} |\n/echo |</code></pre><span>결과: 3</span></li><li><pre><code class=\"language-stscript\">/find [1,2,3,4,5] (item &gt; 2) | /echo</code></pre><span>결과: 3</span></li></ul></div>",
+        "returns": "처음으로 true를 돌려준 항목",
+        "args": {
+            "#1": "항목마다 실행할 명령어. {{var::item}}, {{var::index}}를 쓸 수 있음",
+            "index": "항목 대신 그 항목의 인덱스를 돌려줌",
+            "last": "처음 대신 마지막으로 맞는 항목을 돌려줌"
+        }
+    },
+    "fireandforget": {
+        "h": 7487927385238804,
+        "help": "<p>클로저나 명령어를 실행하되 끝날 때까지 기다리지 않습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/fireandforget {:\n    /delay 1000 |\n    /echo firing |\n    /delay 1000 |\n    /echo fired script is done\n:} |\n/echo main script is done |</code></pre><span>\"main script is done\", \"firing\", \"fired script is done\" 순서로 뜹니다</span></li></ul></div>",
+        "args": {
+            "#0": "실행할 클로저 또는 명령어"
+        }
+    },
+    "flatten": {
+        "h": 2333573825014327,
+        "help": "<p>하위 목록의 요소를 지정한 깊이까지 펼쳐서 이어 붙인 새 목록을 만듭니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/flatten [1, 2, 3, [4, 5, 6, [7, 8, 9]]] |</code></pre><span>결과: [1, 2, 3, 4, 5, 6, [7, 8, 9]]</span></li><li><pre><code class=\"language-stscript\">/flatten depth=0 [1, 2, 3, [4, 5, 6, [7, 8, 9]]] |</code></pre><span>결과: [1, 2, 3, 4, 5, 6, 7, 8, 9]</span></li></ul></div>",
+        "returns": "펼친 목록",
+        "args": {
+            "#0": "펼칠 목록",
+            "depth": "중첩 목록을 몇 단계까지 펼칠지. 기본값 1. 0이면 끝까지 펼침"
+        }
+    },
+    "fonts": {
+        "h": 6550338369776832,
+        "help": "<p>쓸 수 있는 시스템 글꼴을 모두 목록으로 돌려줍니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/fonts |\n/comment |</code></pre><span></span></li></ul></div>",
+        "returns": "쓸 수 있는 글꼴 목록"
+    },
+    "foreach": {
+        "h": 3034180639653404,
+        "help": "<p>목록이나 딕셔너리의 항목마다 명령어를 실행합니다. {{var::item}}과 {{var::index}}(또는 클로저의 첫 두 인자)는 지금 항목과 인덱스로 바뀝니다.</p> <p>반복을 일찍 끝내려면 <code>/break</code>를 쓰세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/foreach [\"A\", \"B\", \"C\"] {:\n    /echo Item {{var::index}} is {{var::item}} |\n    /delay 400 |\n:}</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/let x {\"a\":\"foo\",\"b\":\"bar\"} |\n/foreach {{var::x}} {:\n    /echo Item {{var::index}} is {{var::item}} |\n    /delay 400 |\n:}</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/foreach [\"A\", \"B\", \"C\"] {: it= i=\n    /echo Item {{var::it}} is {{var::i}} |\n    /delay 400 |\n:}</code></pre><span>기본 <code>item</code>, <code>index</code> 대신 클로저 인자 <code>it</code>, <code>i</code>를 씁니다.</span></li><li><pre><code class=\"language-stscript\">/foreach [\"A\", \"B\", \"C\"] {: foo= bar=\n    /echo Item {{var::foo}} is {{var::bar}} |\n    /delay 400 |\n:}</code></pre><span>기본 <code>item</code>, <code>index</code> 대신 클로저 인자 <code>foo</code>, <code>bar</code>를 씁니다.</span></li></ul></div>",
+        "returns": "마지막 항목에 명령어를 실행한 결과",
+        "args": {
+            "#1": "항목마다 실행할 클로저. {{var::item}}, {{var::index}}(또는 클로저의 첫 두 인자)를 쓸 수 있음"
+        }
+    },
+    "getat": {
+        "h": 7584278711162757,
+        "help": "<p>목록에서 항목을, 또는 딕셔너리에서 속성을 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=x {\n    \"a\": [\n        1,\n        2,\n        {\n            \"b\": \"foo\",\n            \"c\": \"bar\"\n        }\n    ],\n    \"d\": \"D\"\n} |\n/getat var=x index=d |</code></pre><span>결과: \"D\"</span></li><li><pre><code class=\"language-stscript\">/return {\n    \"a\": [\n        1,\n        2,\n        {\n            \"b\": \"foo\",\n            \"c\": \"bar\"\n        }\n    ],\n    \"d\": \"D\"\n} |\n/getat index=[\"a\", 2, \"b\"] |</code></pre><span>결과: \"foo\"</span></li><li><pre><code class=\"language-stscript\">/return {\n    \"a\": [\n        1,\n        2,\n        {\n            \"b\": \"foo\",\n            \"c\": \"bar\"\n        }\n    ],\n    \"d\": \"D\"\n} |\n/getat index=a |\n/getat index=2 |\n/getat index=c |</code></pre><span>결과: \"bar\"</span></li></ul></div>",
+        "returns": "가져온 항목 또는 속성 값",
+        "args": {
+            "#0": "값을 가져올 대상 (변수를 안 쓸 때)",
+            "index": "가져올 인덱스, 항목 이름, 또는 그 목록"
+        }
+    },
+    "group-get": {
+        "h": 8998759528442642,
+        "help": "<p>그룹 객체나 그 속성 하나를 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/group-get MyGroup |\n/getat index=description |\n/echo</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/group-get index=description MyGroup |\n/echo</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/group-get index=members chars=true MyGroup |\n/echo</code></pre><span></span></li></ul></div>",
+        "returns": "그룹 객체 또는 속성 값",
+        "args": {
+            "#0": "그룹 이름",
+            "chars": "멤버를 캐릭터 객체로 바꿔서 줌",
+            "index": "가져올 항목"
+        }
+    },
+    "groupby": {
+        "h": 598395048586811,
+        "help": "<p>목록의 요소를 식이나 클로저가 돌려주는 문자열 값에 따라 묶습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/return [\n    {\"x\":\"a\", \"y\":1},\n    {\"x\":\"b\", \"y\":2},\n    {\"x\":\"c\", \"y\":3},\n    {\"x\":\"a\", \"y\":4},\n    {\"x\":\"a\", \"y\":5},\n    {\"x\":\"b\", \"y\":6}\n] |\n/groupby {{pipe}} item.x |</code></pre><span> 결과: {\"a\": [{...}, {...}, {...}], \"b\": [{...}, {...}], \"c\": [{...}]} </span></li><li><pre><code class=\"language-stscript\">/return [\n    {\"x\":\"a\", \"y\":1},\n    {\"x\":\"b\", \"y\":2},\n    {\"x\":\"c\", \"y\":3},\n    {\"x\":\"a\", \"y\":4},\n    {\"x\":\"a\", \"y\":5},\n    {\"x\":\"b\", \"y\":6}\n] |\n/groupby {{pipe}} {: /getat index=x {{var::item}} :} |</code></pre><span> 결과: {\"a\": [{...}, {...}, {...}], \"b\": [{...}, {...}], \"c\": [{...}]} </span></li><li><pre><code class=\"language-stscript\">/return [\n    \"foo\",\n    \"foo\",\n    \"bar\"\n] |\n/groupby {{pipe}} item |</code></pre><span> 결과: {\"foo\":[\"foo\",\"foo\"], \"bar\":[\"bar\"]} </span></li></ul></div>",
+        "returns": "묶은 항목이 담긴 딕셔너리",
+        "args": {
+            "#0": "묶을 목록",
+            "#1": "계산할 식 또는 클로저"
+        }
+    },
+    "ife": {
+        "h": 986855145907189,
+        "help": "<p>식이나 첫 클로저가 <code>true</code>를 돌려주면 클로저를 실행합니다.</p> <p><code>/elseif</code>, <code>/else</code>와 같이 쓰세요.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=x foo |\n/ife (x == 1) {:\n    /echo value is one\n:} |\n/elseif (x == 'foo') {:\n    /echo value is foo\n:} |\n/elseif (x == 'bar') {:\n    /echo value is bar\n:} |\n/else {:\n    /echo value is something else\n:} |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/genraw say either foo or bar |\n/ife result={{pipe}} ('foo' in result) {:\n    /echo said \"foo\" |\n:} |\n/else {:\n    /echo did not say \"foo\" |\n:} |</code></pre><span>이름 있는 인자로 식에 쓸 변수를 넘깁니다</span></li></ul></div>",
+        "returns": "불리언 \"if\" 속성을 가진 객체",
+        "args": {
+            "#0": "검사할 식 또는 클로저, 그 뒤에 참일 때 실행할 클로저"
+        }
+    },
+    "ifempty": {
+        "h": 6512880955350609,
+        "help": "<p>값이 비어 있으면(빈 문자열, 빈 목록, 빈 딕셔너리) 대신할 값을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/ifempty value=[] [1,2,3] |</code></pre><span>결과: [1, 2, 3]</span></li><li><pre><code class=\"language-stscript\">/setvar key=x |\n/setvar key=y bar |\n/ifempty value={{getvar::x}} foo |\n/setvar key=xx {{pipe}} |\n/ifempty value={{getvar::y}} foo |\n/setvar key=yy {{pipe}} |</code></pre><span><code>xx</code>는 \"foo\", <code>yy</code>는 \"bar\"가 됩니다</span></li></ul></div>",
+        "returns": "값 또는 대신할 값",
+        "args": {
+            "#0": "대신할 값",
+            "value": "검사할 값"
+        }
+    },
+    "ifnullish": {
+        "h": 4740463411646252,
+        "help": "<p>값이 없으면(빈 문자열) 대신할 값을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/ifnullish value=[] [1,2,3] |</code></pre><span>결과: []</span></li><li><pre><code class=\"language-stscript\">/setvar key=x |\n/setvar key=y bar |\n/ifnullish value={{getvar::x}} foo |\n/setvar key=xx {{pipe}} |\n/ifnullish value={{getvar::y}} foo |\n/setvar key=yy {{pipe}} |</code></pre><span><code>xx</code>는 \"foo\", <code>yy</code>는 \"bar\"가 됩니다</span></li></ul></div>",
+        "returns": "값 또는 대신할 값",
+        "args": {
+            "#0": "대신할 값",
+            "value": "검사할 값"
+        }
+    },
+    "join": {
+        "h": 1387687479138413,
+        "help": "<p>목록의 항목을 연결 문자열(glue)로 이어 붙여 문자열 하나로 만듭니다. 공백으로 이으려면 <code>glue={{space}}</code>를 쓰세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/join [\"apple\", \"banana\", \"cherry\"]</code></pre><span>결과: \"apple, banana, cherry\"</span></li><li><pre><code class=\"language-stscript\">/join glue=\" | \" [\"apple\", \"banana\", \"cherry\"]</code></pre><span>결과: \"apple | banana | cherry\"</span></li></ul></div>",
+        "returns": "목록 항목을 이어 붙인 문자열",
+        "args": {
+            "#0": "이어 붙일 목록",
+            "glue": "항목 사이에 넣을 문자열"
+        }
+    },
+    "json-pretty": {
+        "h": 6063532983259324,
+        "help": "<p>JSON을 보기 좋게 정리합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/json-pretty {\"a\":1, \"b\":[1,2,3]} |\n/send ```json{{newline}}{{pipe}}{{newline}}```</code></pre><span></span></li></ul></div>",
+        "returns": "정리한 JSON",
+        "args": {
+            "#0": "정리할 JSON"
+        }
+    },
+    "keys": {
+        "h": 7348103494449955,
+        "help": "<p>딕셔너리의 키 목록을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x {\"a\":1, \"b\":2, \"c\":3} |\n/keys {{var::x}} |</code></pre><span>결과: [\"a\", \"b\", \"c\"]</span></li></ul></div>",
+        "returns": "딕셔너리의 키 목록",
+        "args": {
+            "#0": "키를 가져올 딕셔너리"
+        }
+    },
+    "lalib?": {
+        "h": 155380289571309,
+        "help": "<p>LALib 명령어 도움말을 보여줍니다</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/lalib?</code></pre><span>명령어 설명서</span></li><li><pre><code class=\"language-stscript\">/lalib? expressions</code></pre><span>식(expression) 설명서</span></li></ul></div>",
+        "args": {
+            "#0": "도움말 주제"
+        },
+        "enums": {
+            "#0": {
+                "expressions": "불리언 식 / 계산식",
+                "slash": "(기본값) 모든 슬래시 명령어 설명서"
+            }
+        }
+    },
+    "map": {
+        "h": 1940359312960015,
+        "help": "<p>목록이나 딕셔너리의 항목마다 명령어를 실행하고, 결과를 모은 목록이나 딕셔너리를 돌려줍니다.</p> <p>반복을 일찍 끝내려면 <code>/break</code>를 쓰세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/map [1,2,3] {:\n    /mul {{var::item}} {{var::item}}\n:}</code></pre><span>각 숫자의 제곱을 구합니다.</span></li><li><pre><code class=\"language-stscript\">/map [1,2,3] {: it= i=\n    /mul {{var::it}} {{var::it}}\n:}</code></pre><span>각 숫자의 제곱을 구합니다.</span></li><li><pre><code class=\"language-stscript\">/map [1,2,3] {: foo= bar=\n    /mul {{var::foo}} {{var::foo}}\n:}</code></pre><span>각 숫자의 제곱을 구합니다.</span></li><li><pre><code class=\"language-stscript\">/map {\"a\":1,\"b\":2,\"c\":3} {: /mul {{var::item}} {{var::item}} :}</code></pre><span>각 숫자의 제곱을 구합니다.</span></li><li><pre><code class=\"language-stscript\">/map aslist= {\"a\":1,\"b\":2,\"c\":3} {: /mul {{var::item}} {{var::item}} :}</code></pre><span>각 숫자의 제곱을 구합니다.</span></li></ul></div>",
+        "returns": "명령어 결과를 모은 목록 또는 딕셔너리",
+        "args": {
+            "#1": "항목마다 실행할 클로저. {{var::item}}, {{var::index}}(또는 클로저의 첫 두 인자)를 쓸 수 있음",
+            "aslist": "딕셔너리의 결과를 목록으로 돌려줄지"
+        }
+    },
+    "memberpos": {
+        "h": 1117768427272329,
+        "help": "<p>그룹 멤버를 지정한 위치로 옮깁니다 (위치는 0부터).</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/memberpos Alice 3 |\n/echo Alice has been moved to position 3 |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "그룹 멤버 이름",
+            "#1": "멤버의 새 위치"
+        }
+    },
+    "message-edit": {
+        "h": 5158389894476496,
+        "help": "<p>지금 메시지나 지정한 ID의 메시지를 고칩니다. <code>append=</code>를 쓰면 메시지 끝에 텍스트를 덧붙입니다. 텍스트 앞에 공백을 넣으려면 <code>{{space}}</code>를 쓰세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sendas name=Alice foo |\n/delay 1000 |\n/message-edit bar |</code></pre><span>\"foo\" 메시지를 추가한 뒤 \"bar\"로 바꿉니다</span></li><li><pre><code class=\"language-stscript\">/sendas name=Alice foo |\n/delay 1000 |\n/message-edit append= bar |</code></pre><span>\"foo\" 메시지를 추가한 뒤 \"foobar\"로 바꿉니다</span></li><li><pre><code class=\"language-stscript\">/sendas name=Alice foo |\n/delay 1000 |\n/message-edit await= bar |\n/echo chat has been saved</code></pre><span>\"foo\" 메시지를 추가해 \"bar\"로 바꾸고, 채팅이 저장될 때까지 기다립니다</span></li></ul></div>",
+        "args": {
+            "#0": "메시지의 새 텍스트",
+            "append": "새 텍스트를 메시지 끝에 덧붙일지",
+            "await": "채팅이 저장될 때까지 기다린 뒤 넘어갈지",
+            "message": "고칠 메시지 ID"
+        }
+    },
+    "message-get": {
+        "h": 3823753321392133,
+        "help": "<p>채팅 메시지 하나의 세부 내용을 딕셔너리로 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-get 0 |\n/= pipe.name |</code></pre><span>첫 채팅 메시지의 캐릭터·사용자 이름을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/message-get -1 |\n/= pipe.mes |</code></pre><span>마지막 채팅 메시지의 내용을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/message-get -2 |\n/= pipe.send_date |</code></pre><span>끝에서 두 번째 채팅 메시지의 보낸 시각을 돌려줍니다</span></li></ul></div>",
+        "returns": "채팅 메시지 하나의 딕셔너리",
+        "args": {
+            "#0": "가져올 메시지 ID. 음수면 마지막 메시지부터 셈"
+        }
+    },
+    "message-list": {
+        "h": 1630408993434316,
+        "help": "<p>채팅 메시지들의 세부 내용을 딕셔너리 목록으로 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-list |\n/= pipe*.name |</code></pre><span>모든 메시지의 캐릭터·사용자 이름을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/message-list 0-2 |\n/= pipe*.name |</code></pre><span>처음 세 메시지의 캐릭터·사용자 이름을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/message-list -3--1 |\n/= pipe*.send_date |</code></pre><span>마지막 세 메시지의 보낸 시각을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/message-list 0--5 |\n/= pipe*.mes |</code></pre><span>마지막 네 메시지를 뺀 모든 메시지의 내용을 돌려줍니다 (범위는 양 끝 포함)</span></li></ul></div>",
+        "returns": "메시지 딕셔너리 목록",
+        "args": {
+            "#0": "가져올 메시지 ID 범위. 음수면 마지막 메시지부터 셈"
+        }
+    },
+    "message-listeners": {
+        "h": 6438729474734155,
+        "help": "<p>지금 걸려 있는 이벤트 리스너를 모두 보여줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-listeners |</code></pre><span></span></li></ul></div>"
+    },
+    "message-move": {
+        "h": 4575616472743931,
+        "help": "<p>채팅에서 메시지를 위나 아래로 옮깁니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-move from={{lastMessageId}} to=10 |/message-move from={{lastMessageId}} up=2 |/message-move from=3 down=10 |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "down": "아래로 옮길 칸 수 (메시지 ID가 커짐)",
+            "from": "옮길 메시지 ID",
+            "to": "옮길 위치",
+            "up": "위로 옮길 칸 수 (메시지 ID가 작아짐)"
+        }
+    },
+    "message-off": {
+        "h": 7761250061356628,
+        "help": "<p>/message-on으로 건 이벤트 리스너를 뗍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-off id={{getvar::listenerId}}</code></pre><span></span></li></ul></div>",
+        "args": {
+            "event": "기다릴 이벤트 종류",
+            "id": "리스너 ID",
+            "query": "마지막 메시지 안의 대상 요소를 고를 CSS 선택자",
+            "quiet": "리스너를 걸 때 토스트 알림을 보일지"
+        }
+    },
+    "message-on": {
+        "h": 8708192660828977,
+        "help": "<p>마지막 채팅 메시지에 이벤트 리스너를 겁니다.</p> <p>다른 채팅으로 바꾸면 더 이상 기다리지 않습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/message-on event=click quiet=false callback={:\n    /$ take=textContent {{target}} |\n    /let prompt Continue by weaving the following suggestion into your next response: {{pipe}} |\n    /inputhistory-add {{var::prompt}} |\n    /send {{var::prompt}} |\n    /trigger\n:} .custom-suggestion |\n/setvar key=listenerId |</code></pre><span></span></li></ul></div>",
+        "returns": "리스너 ID",
+        "args": {
+            "#0": "마지막 메시지 안의 대상 요소를 고를 CSS 선택자",
+            "callback": "이벤트가 일어나면 실행할 클로저",
+            "event": "기다릴 이벤트 종류",
+            "quiet": "리스너를 걸 때 토스트 알림을 보일지"
+        }
+    },
+    "not": {
+        "h": 575687258127339,
+        "help": "<p>값이 거짓이면 true, 아니면 false를 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/not false</code></pre><span>true를 돌려줍니다.</span></li><li><pre><code class=\"language-stscript\">/not true</code></pre><span>false를 돌려줍니다.</span></li></ul></div>",
+        "returns": "true 또는 false",
+        "args": {
+            "#0": "뒤집을 값"
+        }
+    },
+    "or": {
+        "h": 6348671389064038,
+        "help": "<p>값 중 하나라도 참이면 true, 모두 거짓이면 false를 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/or true true true</code></pre><span>true를 돌려줍니다.</span></li><li><pre><code class=\"language-stscript\">/or true false true</code></pre><span>true를 돌려줍니다.</span></li><li><pre><code class=\"language-stscript\">/or false false false</code></pre><span>false를 돌려줍니다.</span></li></ul></div>",
+        "returns": "true 또는 false",
+        "args": {
+            "#0": "검사할 값들"
+        }
+    },
+    "pad-both": {
+        "h": 4727929244173252,
+        "help": "<p>텍스트가 목표 길이보다 짧으면 양쪽에 채움 문자를 붙입니다.</p> <p>붙일 문자 수가 홀수면 남는 한 글자는 뒤쪽에 붙습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pad-both 5 foo</code></pre><span>결과: <code> foo </code></span></li><li><pre><code class=\"language-stscript\">/pad-both fill=+ 5 foo</code></pre><span>결과: <code>+foo+</code></span></li><li><pre><code class=\"language-stscript\">/pad-both fill=+ 6 foo</code></pre><span>결과: <code>+foo++</code></span></li></ul></div>",
+        "returns": "채운 텍스트",
+        "args": {
+            "#0": "목표 길이",
+            "#1": "채울 텍스트",
+            "fill": "채울 때 쓸 문자"
+        }
+    },
+    "pad-end": {
+        "h": 4363119371413997,
+        "help": "<p>텍스트가 목표 길이보다 짧으면 뒤쪽에 채움 문자를 붙입니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pad-end 5 foo</code></pre><span>결과: <code>foo </code></span></li><li><pre><code class=\"language-stscript\">/pad-end fill=+ 5 foo</code></pre><span>결과: <code>foo++</code></span></li></ul></div>",
+        "returns": "채운 텍스트",
+        "args": {
+            "#0": "목표 길이",
+            "#1": "채울 텍스트",
+            "fill": "채울 때 쓸 문자"
+        }
+    },
+    "pad-start": {
+        "h": 5152192091186639,
+        "help": "<p>텍스트가 목표 길이보다 짧으면 앞쪽에 채움 문자를 붙입니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pad-start 5 foo</code></pre><span>결과: <code> foo</code></span></li><li><pre><code class=\"language-stscript\">/pad-start fill=+ 5 foo</code></pre><span>결과: <code>++foo</code></span></li></ul></div>",
+        "returns": "채운 텍스트",
+        "args": {
+            "#0": "목표 길이",
+            "#1": "채울 텍스트",
+            "fill": "채울 때 쓸 문자"
+        }
+    },
+    "pick": {
+        "h": 5935666470285395,
+        "help": "<p>목록에서 무작위로 하나, 또는 <code>items</code>개를 고릅니다 (중복 없음).</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pick [1, 2, 3, 4] |</code></pre><span>예: 3</span></li><li><pre><code class=\"language-stscript\">/pick list= [1, 2, 3, 4] |</code></pre><span>예: [3]</span></li><li><pre><code class=\"language-stscript\">/pick items=2 [1, 2, 3, 4] |</code></pre><span>예: [1, 4]</span></li></ul></div>",
+        "returns": "고른 항목 또는 고른 항목 목록",
+        "args": {
+            "#0": "고를 목록",
+            "items": "몇 개 고를지 (2개 이상이면 목록으로 돌려줌)",
+            "list": "하나만 골라도 목록으로 돌려줄지"
+        }
+    },
+    "pop": {
+        "h": 7690964248367690,
+        "help": "<p>목록의 마지막 요소를 빼서 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pop [\"A\", \"B\", \"C\"] |</code></pre><span>결과: <code>C</code></span></li><li><pre><code class=\"language-stscript\">/let x [1, 2, 3, 4, 5] |\n/pop x |</code></pre><span>결과: <code>5</code></span></li></ul></div>",
+        "returns": "뺀 요소"
+    },
+    "push": {
+        "h": 5474330003949456,
+        "help": "<p>목록 끝에 새 요소를 붙이고 목록을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/push [\"A\", \"B\", \"C\"] foo bar |</code></pre><span>결과: <code>[\"A\", \"B\", \"C\", \"foo\", \"bar\"]</code></span></li><li><pre><code class=\"language-stscript\">/let x [1, 2, 3, 4, 5] |\n/push x 10 |</code></pre><span>결과: <code>[1, 2, 3, 4, 5, 10]</code></span></li></ul></div>",
+        "returns": "바뀐 목록",
+        "args": {
+            "#1": "붙일 항목들"
+        }
+    },
+    "qr-add": {
+        "h": 3272828502552790,
+        "help": "<p>새 빠른 답장을 만들고 편집기를 엽니다. QR 세트를 안 주면 켜진 세트 중에서 찾습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/qr-add New QR In Active Set |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/qr-add set=MyQrSet label=MyNewQr |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "set": "빠른 답장 세트 이름"
+        }
+    },
+    "qr-edit": {
+        "h": 2359649729198641,
+        "help": "<p>빠른 답장 편집기를 엽니다. QR 세트를 안 주면 켜진 세트 중에서 찾습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/qr-edit My QR From An Active Set |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/qr-edit set=MyQrSet label=MyQr |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "set": "빠른 답장 세트 이름"
+        }
+    },
+    "re-escape": {
+        "h": 8520161277085421,
+        "help": "<p>텍스트를 정규식 안에서 글자 그대로 쓸 수 있게 이스케이프합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/re-escape foo/bar foo.bar |\n/echo</code></pre><span><code>foo\\/bar foo\\.bar</code>를 띄웁니다.</span></li><li><pre><code class=\"language-stscript\">/re-escape {{char}} |\n/re-replace find=/\\b{{pipe}}\\b/g replace=FOO {{lastMessage}} |\n/echo</code></pre><span></span></li></ul></div>",
+        "returns": "정규식용으로 이스케이프한 문자열",
+        "args": {
+            "#0": "이스케이프할 텍스트"
+        }
+    },
+    "re-exec": {
+        "h": 118255955303493,
+        "help": "<p>값을 정규식으로 검색해서 맞은 것을 모두 목록으로 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/re-exec find=/\\b(?\\w+?(o+)\\w+?)\\b/g The quick brown fox jumps over the lazy fool dog. |\n/json-pretty |\n/comment ```{{newline}}{{pipe}}{{newline}}```</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/re-exec first= find=/\\b(?\\w+?(o+)\\w+?)\\b/g The quick brown fox jumps over the lazy fool dog. |\n/json-pretty |\n/comment ```{{newline}}{{pipe}}{{newline}}```</code></pre><span></span></li></ul></div>",
+        "returns": "맞은 결과(딕셔너리)의 목록",
+        "args": {
+            "#0": "정규식을 실행할 값",
+            "find": "정규식 (/패턴/플래그)",
+            "first": "목록 대신 처음 맞은 것만 돌려줌"
+        }
+    },
+    "re-replace": {
+        "h": 7992013454363163,
+        "help": "<p>변수나 값을 정규식으로 검색해서, 맞은 부분을 replace 값이나 클로저·슬래시 명령어의 결과로 바꿉니다. 텍스트 바꾸기와 슬래시 명령어에서는 <code>$1</code>, <code>$2</code>, …로 캡처 그룹을 씁니다. 클로저에서는 <code>{{$1}}</code>, <code>{{$2}}</code>, …로 씁니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/re-replace find=/\\s+/ replace=\" \" The quick   brown  fox  jumps over the lazy dog | /echo</code></pre><span>여러 칸 공백을 한 칸으로 바꿉니다</span></li><li><pre><code class=\"language-stscript\">/re-replace find=/([a-z]+) ([a-z]+)/ cmd=\"/echo $2 $1\" the quick brown fox | /echo</code></pre><span>맞은 것마다 슬래시 명령어로 단어 순서를 바꿉니다</span></li></ul></div>",
+        "returns": "바뀐 텍스트",
+        "args": {
+            "#0": "바꾸기를 할 값",
+            "cmd": "맞은 것마다 실행할 클로저 또는 슬래시 명령어",
+            "find": "정규식 (/패턴/플래그)",
+            "replace": "바꿀 텍스트"
+        }
+    },
+    "re-test": {
+        "h": 4630871736988420,
+        "help": "<p>변수나 값이 정규식에 맞는지 검사합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/re-test find=/dog/i The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: true</span></li><li><pre><code class=\"language-stscript\">// pipes in the regex must to be escaped |\n/re-test find=/dog\\|cat/i The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: true (정규식 안의 |는 이스케이프해야 함)</span></li><li><pre><code class=\"language-stscript\">// if you want to find a literal pipe, you have to also escape the backslash escaping it |\n/re-test find=/dog\\\\\\|cat/i The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: false (| 글자 자체를 찾으려면 그 앞의 역슬래시도 이스케이프해야 함)</span></li><li><pre><code class=\"language-stscript\">// or you can put quote around the regex and forget about escaping... |\n/re-test find=\"/dog|cat/i\" The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: true (\"dog\" 또는 \"cat\". 정규식을 따옴표로 감싸면 이스케이프가 필요 없음)</span></li><li><pre><code class=\"language-stscript\">/re-test find=\"/dog\\|cat/i\" The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: false (\"dog|cat\" 글자 그대로만 찾음)</span></li></ul></div>",
+        "returns": "true 또는 false",
+        "args": {
+            "#0": "검사할 값",
+            "find": "검사할 정규식"
+        }
+    },
+    "reduce": {
+        "h": 181470873695643,
+        "help": "<p>목록의 요소마다 차례로 \"리듀서\" 클로저를 실행하며, 앞 요소의 계산 결과를 다음으로 넘깁니다. 모든 요소를 거친 최종 결과는 값 하나입니다.</p> <p>클로저를 처음 실행할 때는 \"앞 계산의 결과\"가 없습니다. 초기값을 주면 그 자리에 씁니다. 안 주면 목록의 0번 요소를 초기값으로 쓰고, 반복은 그다음 요소(0번이 아니라 1번)부터 시작합니다.</p> <p>리듀서 클로저는 인자를 세 개까지 받습니다:</p> <ul> <li> <code>accumulator</code><br> 앞 클로저 호출의 결과. 처음에는 <code>initial=</code>을 줬으면 그 값, 아니면 목록의 첫 항목입니다. </li> <li> <code>currentValue</code><br> 지금 요소의 값. 처음에는 <code>initial=</code>을 줬으면 첫 항목, 아니면 두 번째 항목입니다. </li> <li> <code>currentIndex</code><br> 목록에서 currentValue의 위치. 처음에는 <code>initial=</code>을 줬으면 0, 아니면 1입니다. </li> </ul> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/reduce [1,2,3] {: acc= cur= /= acc + cur :}</code></pre><span>결과: 6 (1+2 = 3 -&gt; 3 + 3 = 6)</span></li><li><pre><code class=\"language-stscript\">/reduce initial=10 [1,2,3] {: acc= cur= /= acc + cur :}</code></pre><span>결과: 16 (10+1 = 11 -&gt; 11+2 = 13 -&gt; 13 + 3 = 16)</span></li><li><pre><code class=\"language-stscript\">/let x [[\"a\",1],[\"b\",2],[\"c\",3]] |\n/reduce initial={} {{var::x}} {: acc= cur=\n    /var key=acc index={: /= cur.0 :}() {: /= cur.1 :}() |\n    /return {{var::acc}} |\n:} |</code></pre><span>결과: <code>{\"a\":\"1\",\"b\":\"2\",\"c\":\"3\"}</code></span></li></ul></div>",
+        "returns": "줄여 계산한 값",
+        "args": {
+            "#0": "줄여 계산할 목록",
+            "#1": "항목마다 실행할 클로저. 인자를 세 개까지 받음 (accumulator, 지금 값, 지금 인덱스)",
+            "initial": "초기값"
+        }
+    },
+    "reverse": {
+        "h": 4914709826894160,
+        "help": "<p>순서를 뒤집은 목록을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/reverse [1, 2, 3, 4] |</code></pre><span>결과: [4, 3, 2, 1]</span></li></ul></div>",
+        "returns": "뒤집은 목록",
+        "args": {
+            "#0": "뒤집을 목록"
+        }
+    },
+    "role-swap": {
+        "h": 4250527470713898,
+        "help": "<p>채팅의 모든 메시지, 또는 고른 메시지(범위)의 역할(사용자/AI)을 서로 바꿉니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/role-swap</code></pre><span>모든 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap {{lastMessageId}}</code></pre><span>마지막 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap -1</code></pre><span>마지막 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap -2</code></pre><span>끝에서 두 번째 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap 0-10</code></pre><span>처음 10개 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap -10-</code></pre><span>마지막 10개 메시지</span></li><li><pre><code class=\"language-stscript\">/role-swap 0--10</code></pre><span>마지막 10개를 뺀 모든 메시지</span></li></ul></div>",
+        "args": {
+            "#0": "역할을 바꿀 메시지 ID 또는 범위"
+        }
+    },
+    "segment": {
+        "h": 1270226599871073,
+        "help": "<p>텍스트에서 글자(자소 묶음), 단어, 문장을 나눠 돌려줍니다. 다른 언어는 IETF BCP 47 두 글자 언어 코드를 주세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/segment granularity=sentence The fox. The dog. |</code></pre><span>결과: [\"The fox.\", \"The dog.\"]</span></li><li><pre><code class=\"language-stscript\">/segment granularity=word The fox. The dog. |</code></pre><span>결과: [\"The\", \"fox\", \"The\", \"dog\"]</span></li></ul></div>",
+        "returns": "나눈 조각(글자, 단어, 문장) 목록",
+        "args": {
+            "#0": "나눌 텍스트",
+            "granularity": "나눌 단위: grapheme(글자), word(단어), sentence(문장)",
+            "language": "IETF BCP 47 두 글자 언어 코드"
+        }
+    },
+    "sentencecount": {
+        "h": 3796379372998062,
+        "help": "<p>텍스트의 문장 수를 셉니다. 언어 기본값은 \"en\"입니다. 다른 언어는 IETF BCP 47 두 글자 언어 코드를 주세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sentencecount The quick brown fox jumps over the lazy dog. Does the quick brown fox jump over the lazy dog? |</code></pre><span>결과: 2</span></li></ul></div>",
+        "returns": "문장 수",
+        "args": {
+            "#0": "문장 수를 셀 텍스트",
+            "language": "IETF BCP 47 두 글자 언어 코드"
+        }
+    },
+    "setat": {
+        "h": 7984600075736381,
+        "help": "<p>목록의 항목이나 딕셔너리의 속성에 값을 넣습니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setat value=[1,2,3] index=1 X</code></pre><span>결과: <code>[1,\"X\",3]</code></span></li><li><pre><code class=\"language-stscript\">/setat value={{var::myVariable}} index=[1,2,\"someProperty\"] foobar</code></pre><span><code>myVariable[1][2].someProperty</code>를 \"foobar\"로 정합니다 (변수가 바뀌고, 바뀐 myVariable 값을 돌려줌)</span></li></ul></div>",
+        "returns": "바뀐 목록 또는 딕셔너리",
+        "args": {
+            "#0": "넣을 값",
+            "index": "값을 넣을 인덱스 또는 키",
+            "value": "바꿀 대상 값"
+        }
+    },
+    "sfx": {
+        "h": 5760418625122864,
+        "help": "<p>오디오 파일을 재생합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sfx volume=1.5 await=true /user/files/audio/mySound.wav | /echo finished playing sound</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "오디오 파일 URL",
+            "await": "재생이 끝날 때까지 기다린 뒤 넘어갈지",
+            "volume": "재생 음량"
+        }
+    },
+    "shift": {
+        "h": 22070196783291,
+        "help": "<p>목록의 첫 요소를 빼서 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/shift [\"A\", \"B\", \"C\"] |</code></pre><span>결과: <code>A</code></span></li><li><pre><code class=\"language-stscript\">/let x [1, 2, 3, 4, 5] |\n/shift x |</code></pre><span>결과: <code>1</code></span></li></ul></div>",
+        "returns": "뺀 요소"
+    },
+    "shuffle": {
+        "h": 4941281514819140,
+        "help": "<p>순서를 섞은 목록을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/shuffle [1, 2, 3, 4] |</code></pre><span>예: [2, 4, 3, 1]</span></li></ul></div>",
+        "returns": "섞은 목록",
+        "args": {
+            "#0": "섞을 목록"
+        }
+    },
+    "slice": {
+        "h": 4065317791271973,
+        "help": "<p>목록이나 문자열의 일부를 잘라 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/slice start=2 length=3 [1,2,3,4,5,6] | /echo</code></pre><span>결과: [3,4,5]</span></li><li><pre><code class=\"language-stscript\">/slice start=-8 The quick brown fox jumps over the lazy dog | /echo</code></pre><span>결과: lazy dog</span></li></ul></div>",
+        "returns": "잘라낸 목록 또는 문자열",
+        "args": {
+            "#0": "자를 값",
+            "end": "끝 인덱스 (이 위치는 포함 안 함)",
+            "length": "잘라낼 길이",
+            "start": "시작 인덱스. 음수면 뒤에서부터 셈"
+        }
+    },
+    "sorte": {
+        "h": 7339634377452414,
+        "help": "<p>목록을 정렬합니다.</p> <p>비교 클로저는 이름 있는 인자 두 개를 받아야 하며, 식의 <code>a</code>와 <code>b</code>에 해당합니다.<br> 긴 목록에 비교 클로저를 쓰면 성능이 많이 떨어지고 오래 걸릴 수 있습니다.</p> <p>변수 이름을 주면 그 변수 자체가 바뀝니다.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sorte [5,3,-10,-99,0] |</code></pre><span>결과: [-99,-10,0,3,5]</span></li><li><pre><code class=\"language-stscript\">/let x [5,3,-10,-99,0] |\n/sorte x |\n/echo {{var::x}} |</code></pre><span>결과: [-99,-10,0,3,5]</span></li><li><pre><code class=\"language-stscript\">/let x [5,3,-10,-99,0] |\n/sorte {{var::x}} |\n/echo {{var::x}} |</code></pre><span>결과: [5,3,-10,-99,0]</span></li><li><pre><code class=\"language-stscript\">/sorte [5,3,-10,-99,0] (a &lt;=&gt; b) |</code></pre><span>결과: [-99,-10,0,3,5]</span></li><li><pre><code class=\"language-stscript\">/sorte [5,3,-10,-99,0] (b &lt;=&gt; a) |</code></pre><span>결과: [5,3,0,-10,-99]</span></li><li><pre><code class=\"language-stscript\">/sorte [5,3,-10,-99,0] {: a= b= /sub a b :} |</code></pre><span>결과: [-99,-10,0,3,5]</span></li></ul></div>",
+        "returns": "정렬한 목록",
+        "args": {
+            "#0": "정렬할 목록",
+            "#1": "두 항목 <code>a</code>와 <code>b</code>를 비교할 식 또는 클로저",
+            "key": "정렬 기준 값을 돌려주는 클로저"
+        }
+    },
+    "splice": {
+        "h": 8265783124695071,
+        "help": "<p>지정한 위치에서 요소를 빼거나 바꿔 넣은 새 목록을 만듭니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/splice insert=[30, 40, 50] start=3 delete=3 [0,1,2,3,4,5,6] |\n/echo |</code></pre><span>결과: [0,1,2,30,40,50,6]</span></li><li><pre><code class=\"language-stscript\">/splice start=3 delete=3 [0,1,2,3,4,5,6] |\n/echo |</code></pre><span>결과: [0,1,2,6]</span></li><li><pre><code class=\"language-stscript\">/splice insert=100 start=3 [0,1,2,3,4,5,6] |\n/echo |</code></pre><span>결과: [0,1,2,100,3,4,5,6]</span></li><li><pre><code class=\"language-stscript\">/splice start=-1 delete=1 [0,1,2,3,4,5,6] |\n/echo |</code></pre><span>결과: [0,1,2,3,4,5]</span></li></ul></div>",
+        "returns": "새 목록",
+        "args": {
+            "#0": "다룰 목록 또는 문자열",
+            "delete": "start부터 뺄 요소 수 (delete=만 쓰면 끝까지 모두 뺌)",
+            "insert": "start= 위치에 넣을 요소",
+            "start": "시작 인덱스. 음수면 뒤에서부터 셈"
+        }
+    },
+    "split": {
+        "h": 8041857926108367,
+        "help": "<p>값을 find가 나올 때마다 잘라 목록으로 만듭니다. 정규식도 됩니다 <code>find=\"/\\s/\"</code></p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/split find=\"/\\s/\" The quick brown fox jumps over the lazy dog | /echo</code></pre><span></span></li></ul></div>",
+        "returns": "잘라낸 값 목록",
+        "args": {
+            "#0": "자를 값",
+            "find": "자를 기준 텍스트",
+            "trim": "잘라낸 값의 앞뒤 공백을 지울지"
+        }
+    },
+    "substitute": {
+        "h": 4538749554311683,
+        "help": "<p>텍스트 안의 매크로를 값으로 바꿉니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x foo |\n/substitute x is \\{\\{var::x\\}\\} |</code></pre><span></span></li></ul></div>",
+        "returns": "매크로를 바꾼 텍스트",
+        "args": {
+            "#0": "매크로를 바꿀 텍스트"
+        }
+    },
+    "swipes-add": {
+        "h": 6228329835410833,
+        "help": "<p>마지막 메시지나 지정한 ID의 메시지에 새 스와이프를 추가합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sendas name=Alice foo |\n/delay 1000 |\n/swipes-add bar |</code></pre><span>\"foo\" 메시지를 만든 뒤 \"bar\" 스와이프를 추가합니다</span></li></ul></div>",
+        "args": {
+            "#0": "새 스와이프로 넣을 텍스트",
+            "message": "스와이프를 추가할 메시지 ID"
+        }
+    },
+    "swipes-count": {
+        "h": 6612712275327205,
+        "help": "<p>마지막 메시지나 지정한 ID의 메시지에 있는 스와이프 수를 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-count |\n/echo |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/sub {{lastMessageId}} 2 |\n/swipes-count message={{pipe}} |\n/echo |</code></pre><span></span></li></ul></div>",
+        "returns": "스와이프 수",
+        "args": {
+            "message": "스와이프를 가져올 메시지 ID"
+        }
+    },
+    "swipes-del": {
+        "h": 6010298155915771,
+        "help": "<p>지금 스와이프나 지정한 번호(0부터)의 스와이프를 지웁니다.</p> <p>여러 개를 지우려면 <code>filter={: swipe= /return true :}</code>를 쓰세요.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-del |</code></pre><span>마지막 메시지의 지금 스와이프를 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del 5 |</code></pre><span>마지막 메시지의 5번 스와이프(0부터)를 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del message=20 |</code></pre><span>20번 메시지의 지금 스와이프를 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del filter=\"swipe.index % 2\" |</code></pre><span>마지막 메시지의 홀수 번 스와이프(0부터)를 모두 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del filter=\"swipe.index != 5\" |</code></pre><span>마지막 메시지에서 5번(0부터)만 남기고 모두 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del filter=\"'bad word' in swipe.mes\" |</code></pre><span>마지막 메시지에서 \"bad word\"가 들어간 스와이프를 모두 지웁니다</span></li><li><pre><code class=\"language-stscript\">/swipes-del filter={: swipe=\n    /var key=swipe index=mes |\n    /test left={{pipe}} rule=in right=\"bad word\" |\n:} |</code></pre><span>마지막 메시지에서 \"bad word\"가 들어간 스와이프를 모두 지웁니다</span></li></ul></div>",
+        "args": {
+            "#0": "지울 스와이프 번호 (0부터)",
+            "filter": "스와이프 딕셔너리를 받아 true/false를 돌려주는 식 또는 클로저",
+            "message": "스와이프를 지울 메시지 ID"
+        }
+    },
+    "swipes-get": {
+        "h": 1045948702745366,
+        "help": "<p>마지막 메시지나 지정한 ID의 메시지에서 n번째 스와이프(0부터)를 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-get 5 |\n/echo Swipe number five: {{pipe}} |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/sub {{lastMessageId}} 2 |\n/swipes-get message={{pipe}} 5 |\n/echo swipe number five: {{pipe}}</code></pre><span></span></li></ul></div>",
+        "returns": "스와이프 텍스트",
+        "args": {
+            "#0": "가져올 스와이프 번호",
+            "message": "스와이프를 가져올 메시지 ID"
+        }
+    },
+    "swipes-go": {
+        "h": 654147019546289,
+        "help": "<p>지정한 스와이프로 넘어갑니다. 번호는 0부터입니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sendas name=Alice foo |\n/delay 1000 |\n/swipes-add bar |\n/delay 1000 |\n/swipes-add foobar |\n/delay 1000 |\n/swipes-go 0 |</code></pre><span></span></li></ul></div>",
+        "args": {
+            "#0": "넘어갈 스와이프 번호",
+            "message": "스와이프를 넘길 메시지 ID"
+        }
+    },
+    "swipes-index": {
+        "h": 4277403543174729,
+        "help": "<p>마지막 메시지나 지정한 ID의 메시지에서 지금 스와이프 번호를 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-index |\n/echo |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/sub {{lastMessageId}} 2 |\n/swipes-index message={{pipe}} |\n/echo |</code></pre><span></span></li></ul></div>",
+        "returns": "지금 스와이프 번호",
+        "args": {
+            "message": "스와이프 번호를 가져올 메시지 ID"
+        }
+    },
+    "swipes-list": {
+        "h": 2665474009379581,
+        "help": "<p>마지막 메시지나 지정한 ID의 메시지에 있는 스와이프를 모두 목록으로 가져옵니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-list |\n/echo |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/sub {{lastMessageId}} 2 |\n/swipes-list message={{pipe}} |\n/echo |</code></pre><span></span></li></ul></div>",
+        "returns": "스와이프 목록",
+        "args": {
+            "message": "스와이프를 가져올 메시지 ID"
+        }
+    },
+    "swipes-swipe": {
+        "h": 1272983488919553,
+        "help": "<p>마지막 메시지에서 새 스와이프를 생성합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/swipes-swipe |\n/echo swiping has finished</code></pre><span></span></li></ul></div>"
+    },
+    "switch": {
+        "h": 6064576879451070,
+        "help": "<p>/case와 같이 써서 값에 따라 명령어를 골라 실행합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x foo |\n/switch {{var::x}} |\n    /case 1 {: /echo value is one :} |\n    /case foo {: /echo value is foo :} |\n    /case bar {: /echo value is bar :} |\n    /case {: /echo value is something else :} |</code></pre><span>결과: \"value is foo\"</span></li></ul></div>",
+        "returns": "switch 값이 담긴 객체",
+        "args": {
+            "#0": "비교 기준이 될 값"
+        }
+    },
+    "test": {
+        "h": 5187294797502652,
+        "help": "<p>왼쪽 값 <code>a</code>와 오른쪽 값 <code>b</code>를 비교해서 결과(true 또는 false)를 돌려줍니다.</p> <p>왼쪽·오른쪽 값에는 숫자와 문자열을 쓸 수 있습니다.</p> <p><strong>쓸 수 있는 rule:</strong></p> <ul> <li>gt =&gt; a &gt; b</li> <li>gte =&gt; a &gt;= b</li> <li>lt =&gt; a &lt; b</li> <li>lte =&gt; a &lt;= b</li> <li>eq =&gt; a == b</li> <li>neq =&gt; a != b</li> <li>not =&gt; !a</li> <li>in (문자열) =&gt; a에 b가 들어 있음</li> <li>nin (문자열) =&gt; a에 b가 없음</li> </ul> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=i 0 | /test left=i rule=lte right=10 | /echo</code></pre><span>결과: <code>true</code></span></li></ul></div>",
+        "returns": "true 또는 false",
+        "args": {
+            "left": "왼쪽 값",
+            "right": "오른쪽 값",
+            "rule": "비교 규칙"
+        },
+        "enums": {
+            "rule": {
+                "in": "a에 b가 들어 있음",
+                "nin": "a에 b가 없음"
+            }
+        }
+    },
+    "then": {
+        "h": 4931464456877081,
+        "help": "<div><strong>더 이상 안 씀</strong></div> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">// DEPRECATED |</code></pre><span></span></li></ul></div>",
+        "returns": "실행한 명령어의 결과",
+        "args": {
+            "#0": "실행할 명령어"
+        }
+    },
+    "timestamp": {
+        "h": 2751764211032354,
+        "help": "<p>1970년 1월 1일 0시(UTC)부터 지금까지 지난 밀리초를 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/timestamp |</code></pre><span></span></li></ul></div>",
+        "returns": "타임스탬프"
+    },
+    "trim": {
+        "h": 7249917772912371,
+        "help": "<p>텍스트 앞뒤의 공백을 지웁니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x \"  foo \" |\n/trim {{var::x}}</code></pre><span>결과: \"foo\"</span></li></ul></div>",
+        "returns": "앞뒤 공백을 지운 텍스트",
+        "args": {
+            "#0": "공백을 지울 텍스트"
+        }
+    },
+    "try": {
+        "h": 5786939287334372,
+        "help": "<p>주어진 명령어를 실행해 보고, 오류(예외)가 나면 잡아냅니다. <code>/catch</code>와 같이 쓰세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/try {: /var x :} |\n/catch {: /echo An error occurred: {{exception}} :}</code></pre><span></span></li></ul></div>",
+        "returns": "`isException`과 `result` 또는 `exception` 속성이 있는 객체",
+        "args": {
+            "#0": "실행해 볼 명령어"
+        }
+    },
+    "unshift": {
+        "h": 8878748388802488,
+        "help": "<p>목록 앞에 새 요소를 넣고 목록을 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/unshift [\"A\", \"B\", \"C\"] foo bar |</code></pre><span>결과: <code>[\"foo\", \"bar\", \"A\", \"B\", \"C\"]</code></span></li><li><pre><code class=\"language-stscript\">/let x [1, 2, 3, 4, 5] |\n/unshift x 10 |</code></pre><span>결과: <code>[10, 1, 2, 3, 4, 5]</code></span></li></ul></div>",
+        "returns": "바뀐 목록",
+        "args": {
+            "#1": "넣을 항목들"
+        }
+    },
+    "whilee": {
+        "h": 4858951587310004,
+        "help": "<p>조건(식 또는 클로저)이 참인 동안 클로저를 반복 실행합니다. 조건은 클로저를 실행하기 전에 검사합니다.</p> <p>반복을 일찍 끝내려면 <code>/break</code>를 쓰세요.</p> <p>식에 대한 자세한 내용은 <a data-lalib-exec=\"/lalib? expressions\"><code>/lalib? expressions</code></a>를 보세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/whilee (i++ &lt; 3) {:\n    /echo i: {{var::i}} |\n    /delay 400 |\n:}</code></pre><span></span></li></ul></div>",
+        "returns": "마지막 반복에서 클로저를 실행한 결과",
+        "args": {
+            "#0": "계산할 식 또는 클로저",
+            "#1": "실행할 클로저"
+        }
+    },
+    "wi-activate": {
+        "h": 1979057786174725,
+        "help": "<p>지금 채팅을 기준으로 월드 인포 항목을 발동시키고, 그 자동화 ID(Automation ID)를 실행합니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/wi-activate |</code></pre><span></span></li></ul></div>"
+    },
+    "wi-list-books": {
+        "h": 6307042782601684,
+        "help": "<p>지금 켜진 월드 인포 로어북 목록을 가져옵니다. <code>source=</code>를 쓰면 발동 출처를 키로 하는 목록 딕셔너리를 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/wi-list-books |</code></pre><span>켜진 로어북 목록을 돌려줍니다</span></li><li><pre><code class=\"language-stscript\">/wi-list-books source= |\n/json-pretty |\n/comment Currently active WI books:{{newline}}```json{{newline}}{{pipe}}{{newline}}``` |</code></pre><span></span></li><li><pre><code class=\"language-stscript\">/wi-list-books all= |</code></pre><span>모든 로어북(켜진 것과 꺼진 것) 목록을 돌려줍니다</span></li></ul></div>",
+        "returns": "로어북 이름 목록, 또는 발동 출처를 키로 하는 목록 딕셔너리",
+        "args": {
+            "all": "꺼진 로어북까지 모두 넣을지",
+            "source": "로어북마다 발동 출처를 넣을지"
+        }
+    },
+    "wi-list-entries": {
+        "h": 8973501382543071,
+        "help": "<p>지금 켜진 로어북이나 지정한 이름의 로어북에서 월드 인포 항목 목록을 가져옵니다. <code>flat=</code>을 쓰면 로어북별 딕셔너리 대신 모든 항목을 한 목록으로 돌려줍니다.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/wi-list-entries |\n/map {{pipe}} {:\n    /getat index=entries {{var::item}} |\n    /map {{pipe}} {:\n        /getat index=comment {{var::item}}\n    :}\n:} |\n/echo Overview of WI entries in currently active books: {{pipe}}</code></pre><span></span></li></ul></div>",
+        "returns": "로어북별 항목 딕셔너리, 또는 항목 한 목록",
+        "args": {
+            "#0": "항목을 가져올 로어북 이름",
+            "flat": "모든 항목을 한 목록으로 돌려줄지"
+        }
+    },
+    "wi-trigger": {
+        "h": 3888867696442388,
+        "help": "<p>다음에 생성할 메시지에서 월드 인포 항목을 발동시킵니다.<br> <strong>⚠️ 주의: 항목이 sticky가 아니면 sticky = 1로 바뀝니다</strong></p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/wi-trigger file=\"A Demo World\" uid=1 |</code></pre><span>다음 채팅 답장에서 항목을 발동시킵니다.</span></li><li><pre><code class=\"language-stscript\">/wi-trigger file=\"A Demo World\" uid=1 now= |</code></pre><span>다음 스와이프에서 항목을 발동시킵니다.</span></li></ul></div>",
+        "args": {
+            "now": "true: 스와이프나 /gen에서 바로 발동, false: 다음 채팅 답장에서 발동"
+        }
+    },
+    "wordcount": {
+        "h": 4592901773907515,
+        "help": "<p>텍스트의 단어 수를 셉니다. 언어 기본값은 \"en\"입니다. 다른 언어는 IETF BCP 47 두 글자 언어 코드를 주세요.</p> <div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/wordcount The quick brown fox jumps over the lazy dog. |</code></pre><span>결과: 9</span></li></ul></div>",
+        "returns": "단어 수",
+        "args": {
+            "#0": "단어 수를 셀 텍스트",
+            "language": "IETF BCP 47 두 글자 언어 코드"
+        }
+    }
+}

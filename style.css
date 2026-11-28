@@ -1,0 +1,5 @@
+/* 명령어 상세 도움말의 "(optional) "은 실리태번 style.css가 ::before로 붙인다 */
+.argument.optional + .argument-description::before,
+.argumentSpec:has(.argument.optional) + .argument-description::before {
+    content: "(선택) " !important;
+}

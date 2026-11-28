@@ -1,0 +1,2678 @@
+{
+    "/": {
+        "h": 629634623253643,
+        "help": "주석을 씁니다.",
+        "args": {
+            "#0": "주석 내용"
+        }
+    },
+    "?": {
+        "h": 5120885604546740,
+        "help": "매크로, 채팅 서식, 명령어 도움말을 봅니다.",
+        "args": {
+            "#0": "도움말 주제"
+        },
+        "enums": {
+            "#0": {
+                "format": "채팅·텍스트 서식",
+                "hotkeys": "키보드 단축키",
+                "macros": "{{매크로}} (텍스트 바꿔 넣기)",
+                "slash": "슬래시 명령어 (STscript)"
+            }
+        }
+    },
+    "abort": {
+        "h": 469034831683665,
+        "help": "슬래시 명령어 묶음 실행을 중단합니다.",
+        "args": {
+            "#0": "중단 이유. quiet=false일 때 보임",
+            "quiet": "/abort가 불렸다는 토스트 알림을 띄우지 않음"
+        }
+    },
+    "abs": {
+        "h": 676239824549871,
+        "help": "<div>값의 절댓값을 구해 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/abs i</code></pre></li></ul></div>",
+        "returns": "값의 절댓값"
+    },
+    "add": {
+        "h": 7638647017431356,
+        "help": "<div>값들을 모두 더해서 결과를 다음 명령어로 넘깁니다.</div><div>변수 이름을 쓸 수 있고, 숫자와 변수(따옴표로 감쌈)로 된 JSON 배열도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/add 10 i 30 j</code></pre></li><li><pre><code class=\"language-stscript\">/add [\"count\", 15, 2, \"i\"]</code></pre></li></ul></div>",
+        "returns": "값들의 합",
+        "args": {
+            "#0": "더할 값들"
+        }
+    },
+    "addglobalvar": {
+        "h": 7122297559135055,
+        "help": "<div>전역 변수에 값을 더하고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/addglobalvar key=score 10</code></pre></li></ul></div>",
+        "returns": "변수의 새 값",
+        "args": {
+            "#0": "변수에 더할 값"
+        }
+    },
+    "addswipe": {
+        "h": 1847628684787983,
+        "help": "<div>마지막 채팅 메시지에 스와이프를 추가합니다.</div><div>switch=true를 주면 새 스와이프로 바로 넘어갑니다.</div>",
+        "returns": "새 스와이프 ID",
+        "args": {
+            "#0": "텍스트",
+            "switch": "새 스와이프로 넘어감"
+        }
+    },
+    "addvar": {
+        "h": 3871999802026908,
+        "help": "<div>지역 변수에 값을 더하고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/addvar key=score 10</code></pre></li></ul></div>",
+        "returns": "변수의 새 값",
+        "args": {
+            "#0": "변수에 더할 값"
+        }
+    },
+    "api": {
+        "h": 7359562749255810,
+        "help": "<div>API에 연결합니다. 인자가 없으면 지금 연결된 API를 돌려줍니다.</div><div><strong>쓸 수 있는 API:</strong><pre><code>ai21, aimlapi, aphrodite, azure_openai, chutes, claude, cohere, cometapi, custom, deepseek, dreamgen, electronhub, featherless, fireworks, generic, google, groq, horde, huggingface, infermaticai, kcpp, kobold, koboldcpp, llamacpp, makersuite, mancer, minimax, mistralai, moonshot, nanogpt, novel, oai, ollama, ooba, openai, openrouter, openrouter-text, perplexity, pollinations, siliconflow, tabby, togetherai, vertexai, vllm, workers_ai, xai, zai</code></pre></div>",
+        "returns": "현재 API",
+        "args": {
+            "#0": "연결할 API",
+            "quiet": "연결할 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "api-url": {
+        "h": 3068192677011569,
+        "help": "<div>지금 선택된 API의 주소(서버 URL·엔드포인트, 포트 포함)를 정합니다. 인자가 없으면 현재 API 주소를 돌려줍니다.</div><div>지금 선택된 것과 다른 API를 직접 지정해서 주소를 <b>정할</b> 때는 <code>connect=false</code>를 꼭 주세요. 자동 연결은 지금 선택된 API에만 됩니다. 아니면 먼저 <code>/api</code>로 그 API로 바꾸세요.</div><div>텍스트 완성(Text Completion) 소스 대부분, KoboldAI Classic, 그리고 채팅 완성(Chat Completion) 소스 중 Custom(OpenAI 호환), Z.AI, SiliconFlow, MiniMax, Pollinations, Google Vertex AI에서 씁니다. 어떤 API가 되는지 모르겠으면 이 명령어의 <code>api</code> 인자 자동완성을 보세요.</div>",
+        "returns": "현재 API 주소",
+        "args": {
+            "#0": "연결할 API 주소",
+            "api": "주소를 정하거나 가져올 API. 안 주면 현재 API",
+            "connect": "주소를 정한 뒤 API에 자동으로 연결할지",
+            "quiet": "API가 바뀔 때 토스트 알림을 띄우지 않음"
+        },
+        "enums": {
+            "api": {
+                "custom": "사용자 지정 (OpenAI 호환)"
+            }
+        }
+    },
+    "array-unwrap": {
+        "h": 3030167915743794,
+        "help": "이름 없는 인자로 받은 배열에서 첫 번째 요소를 꺼냅니다. 배열이 아니면 값을 그대로 돌려주고, 빈 배열이면 빈 문자열을 돌려줍니다.",
+        "returns": "배열에서 꺼낸 값",
+        "args": {
+            "#0": "값"
+        }
+    },
+    "array-wrap": {
+        "h": 3119176543628620,
+        "help": "이름 없는 인자 하나를 배열로 감쌉니다 (이미 배열이면 그대로). 빈 문자열이면 빈 배열을 돌려줍니다.",
+        "returns": "배열로 감싼 값",
+        "args": {
+            "#0": "값",
+            "stringify": "JSON 기본값(숫자, 불리언, null)을 문자열로 다룰지. stringify=true면 [\"null\"], false면 [null]"
+        }
+    },
+    "ask": {
+        "h": 2622602454720477,
+        "help": "지정한 캐릭터 카드에게 프롬프트로 물어봅니다. 캐릭터 이름은 이름 있는 인자로 줘야 합니다.",
+        "returns": "\"return\" 인자로 지정했다면 보낸 메시지의 텍스트",
+        "args": {
+            "#0": "프롬프트",
+            "name": "캐릭터 이름 또는 고유 식별자(아바타 키)",
+            "return": "결과를 돌려받을 방식"
+        },
+        "enums": {
+            "return": {
+                "console": "결과를 콘솔에 기록 (가능하면 객체로)",
+                "none": "돌려주지 않음",
+                "object": "객체(또는 배열)로 다음 명령어에 넘김",
+                "pipe": "다음 명령어에 넘김",
+                "toast-html": "토스트 알림으로 보여줌 - HTML 표시 가능",
+                "toast-text": "토스트 알림으로 보여줌 - 텍스트로만 표시"
+            }
+        }
+    },
+    "autobg": {
+        "h": 4206286358161682,
+        "help": "AI 요청 프롬프트로 채팅 내용을 보고 배경을 자동으로 바꿉니다"
+    },
+    "beep": {
+        "h": 5772471430947109,
+        "help": "메시지 수신 효과음을 재생합니다.",
+        "returns": "빈 문자열"
+    },
+    "bg": {
+        "h": 4923505368058599,
+        "help": "<div>주어진 파일 이름으로 배경을 정합니다. 이름 일부만 써도 됩니다.</div><div>배경을 안 주면 지금 선택된 배경을 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/bg beach.jpg</code></pre></li><li><pre><code>/bg</code></pre></li></ul></div>",
+        "returns": "현재 배경",
+        "args": {
+            "#0": "배경 파일 이름"
+        }
+    },
+    "bgcol": {
+        "h": 1345379993972715,
+        "help": "지정한 배경 이미지의 주된 색으로 새 테마를 만듭니다. \"bgcol - 배경 이름\"으로 저장합니다.",
+        "args": {
+            "bg": "현재 배경 대신 쓸 배경 이미지 파일 이름",
+            "force": "같은 이름의 테마가 있어도 만듦",
+            "name": "만들어질 테마 이름을 직접 정함"
+        }
+    },
+    "branch-create": {
+        "h": 5369266522673122,
+        "help": "<div>선택한 메시지에서 새 분기(브랜치)를 만듭니다. 메시지 ID를 안 주면 마지막 메시지를 씁니다.</div><div>분기 이름은 자동으로 정해집니다.<br />분기를 만들면 그 분기 채팅이 바로 열립니다.</div><div>새 채팅으로 넘어가고 싶지 않으면 체크포인트와 <code>/checkpoint-create</code>를 쓰세요.</div>",
+        "returns": "새 분기 이름",
+        "args": {
+            "#0": "메시지 ID"
+        }
+    },
+    "break": {
+        "h": 7128337722954408,
+        "help": "반복문이나 /run, /:로 실행 중인 클로저에서 빠져나옵니다",
+        "args": {
+            "#0": "지금 파이프 값 대신 다음으로 넘길 값"
+        }
+    },
+    "breakpoint": {
+        "h": 3412442535317778,
+        "help": "QR 편집기에서 디버깅용 중단점을 겁니다."
+    },
+    "bubble": {
+        "h": 5939380995378876,
+        "help": "메시지 스타일을 말풍선 모드로 바꿉니다."
+    },
+    "buttons": {
+        "h": 6915070359343153,
+        "help": "<div>지정한 텍스트와 버튼이 있는 팝업을 띄우고 답을 기다립니다. 누른 버튼의 라벨을 다음 명령어로 넘기고, 취소하면 빈 문자열을 넘깁니다.</div><div>라벨은 그냥 문자열이어도 되고, <code>text</code>, <code>tooltip</code>, <code>icon</code>(Font Awesome 클래스)을 가진 객체여도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code>/buttons labels=[\"Yes\",\"No\"] Do you want to continue?</code></pre></li><li><pre><code>/buttons labels=[{\"text\":\"Save\",\"icon\":\"fa-floppy-disk\",\"tooltip\":\"Save changes\"},{\"text\":\"Cancel\"}] Choose an action</code></pre></li></ul></div>",
+        "returns": "누른 버튼 라벨 (multiple을 켜면 라벨 배열)",
+        "args": {
+            "#0": "텍스트",
+            "labels": "버튼 라벨 - 문자열 배열, 또는 text·tooltip·icon을 가진 객체 배열",
+            "multiple": "켜면 버튼을 여러 개 누를(토글할) 수 있고, 누른 버튼을 모두 배열로 돌려줌"
+        }
+    },
+    "caption": {
+        "h": 4009196663947894,
+        "help": "<div>이미지에 캡션(설명)을 달고 그 캡션을 다음 명령어로 넘깁니다. 프롬프트는 넣어도 되고 안 넣어도 됩니다.</div><div>직접 프롬프트를 쓰는 건 멀티모달 소스만 됩니다.</div><div>이미지를 올리는 대신 메시지 ID를 주면 그 메시지의 이미지를 씁니다.</div><div>\"quiet\"를 true로 하면 캡션 메시지를 채팅에 보내지 않습니다. 기본값: false</div>",
+        "returns": "캡션",
+        "args": {
+            "#0": "프롬프트",
+            "index": "캡션을 달 이미지 순서 (메시지 안에서 0부터)",
+            "mesId": "이 ID의 메시지에서 이미지를 가져옴",
+            "quiet": "캡션 메시지를 보내지 않음"
+        }
+    },
+    "char-create": {
+        "h": 5653956020000686,
+        "help": "<div>지정한 속성으로 새 캐릭터를 만듭니다. 만든 캐릭터의 아바타 키를 돌려줍니다.</div><div><strong>꼭 줘야 하는 인자:</strong><ul><li><code>name</code> - 캐릭터 이름</li></ul></div><div><strong>태그 참고:</strong> <code>tags</code>는 캐릭터 카드 안에 들어가는 태그입니다. 실리태번의 폴더·필터 태그가 아닙니다. 만든 뒤 실리태번 태그를 붙이려면 <code>/tag-add</code>를, 카드 태그를 실리태번 태그로 가져오려면 <code>/tag-import</code>를 쓰세요.</div><div><strong>아바타 참고:</strong> <code>avatar</code>에는 파일 선택 창을 여는 <code>prompt</code>나 실리태번 안의 파일 경로를 넣습니다. 되는 경로: <code>characters/Name.png</code>, <code>backgrounds/image.png</code>, <code>User Avatars/avatar.png</code>, <code>assets/category/file.png</code>. /imagine의 결과도 됩니다. 외부 URL은 안 됩니다.</div><div><strong>예:</strong><ul><li><pre><code>/char-create name=\"Alice\" description=\"A friendly AI assistant\" firstMessage=\"Hello! How can I help you today?\"</code></pre></li><li><pre><code>/char-create name=\"Bob\" description=\"A wise wizard\" firstMessage=\"Greetings, traveler.\" personality=\"Wise, patient\" scenario=\"A magical library\" favorite=true</code></pre></li><li><pre><code>/char-create name=\"Clone\" description=\"A clone\" firstMessage=\"Hi!\" avatar=prompt</code></pre><span>(아바타 파일 선택 창이 열림)</span></li></ul></div>",
+        "returns": "만든 캐릭터의 아바타 키(고유 식별자)",
+        "args": {
+            "avatar": "아바타 이미지. \"prompt\"면 파일 선택 창을 열고, 실리태번 안의 파일 경로도 됩니다 (예: characters/Name.png, backgrounds/image.png). /imagine의 결과도 됩니다. 외부 URL은 안 됩니다.",
+            "avatarPromptResize": "올릴 때 아바타 자르기 창을 보일지 (기본값: true). 설정에서 \"아바타 크기 조절 안 함\"이 켜져 있으면 무시됩니다.",
+            "characterVersion": "캐릭터 버전",
+            "creator": "캐릭터 제작자",
+            "creatorNotes": "제작자 메모",
+            "depthPrompt": "캐릭터 전용 깊이 프롬프트 내용",
+            "depthPromptDepth": "캐릭터 전용 깊이 프롬프트의 깊이",
+            "depthPromptRole": "깊이 프롬프트의 역할",
+            "description": "캐릭터 설명(성격 정의)",
+            "favorite": "즐겨찾기로 둘지",
+            "firstMessage": "캐릭터 첫 메시지(인사말)",
+            "messageExamples": "캐릭터 예시 대화",
+            "name": "캐릭터 이름",
+            "personality": "짧은 성격 요약",
+            "postHistoryInstructions": "기록 뒤 지시문 (탈옥 프롬프트)",
+            "scenario": "대화의 상황·배경",
+            "select": "만든 뒤 캐릭터를 고를지(열지) (기본값: true)",
+            "systemPrompt": "캐릭터 시스템 프롬프트",
+            "tags": "캐릭터 카드 태그, 쉼표로 구분 (카드 안에 들어감. 실리태번의 폴더·필터 태그 아님). 실리태번 태그는 /tag-add, 카드 태그를 실리태번 태그로 가져오려면 /tag-import",
+            "talkativeness": "그룹 채팅에서 말하는 빈도 (0.0~1.0)",
+            "world": "붙일 로어북 이름"
+        },
+        "enums": {
+            "avatar": {
+                "User Avatars/...": "사용자 아바타 경로",
+                "assets/...": "에셋 파일 경로",
+                "backgrounds/...": "배경 이미지 경로",
+                "characters/...": "캐릭터 아바타 경로 (예: characters/Name.png)",
+                "prompt": "파일 선택 창을 열어 이미지 고르기",
+                "user/images/...": "사용자 이미지 경로"
+            }
+        }
+    },
+    "char-delete": {
+        "h": 8953331548763463,
+        "help": "<div>캐릭터를 지웁니다.</div><div><code>char</code> 인자를 안 주면 지금 선택된 캐릭터를 지웁니다.</div><div><strong>주의:</strong> 되돌릴 수 없습니다!</div><div><strong>예:</strong><ul><li><pre><code>/char-delete</code></pre>지금 선택된 캐릭터를 지웁니다 (확인 창이 뜸).</li><li><pre><code>/char-delete char=\"Bob\" deleteChats=true silent=true</code></pre>확인 없이 Bob과 Bob의 채팅을 모두 지웁니다.</li></ul></div>",
+        "returns": "지웠으면 true, 아니면 false",
+        "args": {
+            "char": "캐릭터 이름 또는 아바타 키. 안 주면 지금 선택된 캐릭터",
+            "deleteChats": "이 캐릭터와의 채팅도 모두 지울지",
+            "silent": "확인 창을 건너뜀"
+        }
+    },
+    "char-duplicate": {
+        "h": 2482827179395993,
+        "help": "<div>캐릭터를 복제합니다. 복제한 캐릭터의 아바타 키를 돌려줍니다.</div><div>복제한 뒤 내용을 바꾸려면 <code>/char-update</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code>/char-duplicate</code></pre>지금 선택된 캐릭터를 복제합니다.</li><li><pre><code>/char-duplicate char=\"Alice\" select=true</code></pre>Alice를 복제하고 새 캐릭터를 고릅니다.</li><li><pre><code>/char-duplicate | /setvar key=newChar | /char-update char=\"{{getvar::newChar}}\" name=\"Clone\"</code></pre>지금 캐릭터를 복제하고 복제본 이름을 바꿉니다.</li></ul></div>",
+        "returns": "복제한 캐릭터의 아바타 키(고유 식별자)",
+        "args": {
+            "char": "복제할 캐릭터 이름 또는 아바타 키. 안 주면 지금 선택된 캐릭터",
+            "select": "복제한 뒤 새 캐릭터를 고를지(열지) (기본값: false)"
+        }
+    },
+    "char-find": {
+        "h": 7346515961805731,
+        "help": "<div>캐릭터를 찾아 아바타 키를 돌려줍니다.</div><div>이름이 같은 캐릭터가 여럿일 때 <code>/sendas</code>처럼 캐릭터 이름이 필요한 명령어에 맞는 캐릭터를 고르는 데 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/char-find name=\"Chloe\"</code></pre>\"Chloe\"의 아바타 키를 돌려줍니다.</li><li><pre><code>/search name=\"Chloe\" tag=\"friend\"</code></pre>\"friend\" 태그가 붙은 \"Chloe\"의 아바타 키를 돌려줍니다. 예를 들어 \"Chloe\"가 여럿이고 나머지가 \"foe\", \"goddess\" 같은 태그라면 원하는 캐릭터를 정확히 고를 수 있습니다.</li></ul></div>",
+        "returns": "캐릭터의 아바타 키(고유 식별자)",
+        "args": {
+            "#0": "캐릭터 이름 또는 고유 식별자(아바타 키)",
+            "preferCurrent": "여럿이 맞으면 현재 캐릭터나 그룹 안의 캐릭터를 우선함",
+            "quiet": "여럿이 찾아져도 경고를 띄우지 않음",
+            "tag": "이름이 같은 캐릭터가 여럿일 때 맞는 캐릭터를 고를 태그 (하나 이상)"
+        }
+    },
+    "char-get": {
+        "h": 221695888877364,
+        "help": "<div>캐릭터 데이터를 가져옵니다. 전체를 받거나 특정 항목만 받을 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code>/char-get field=description | /echo</code></pre>현재 캐릭터의 설명을 보여줍니다.</li><li><pre><code>/char-get char=\"Alice\" field=personality</code></pre>Alice의 성격 항목을 돌려줍니다.</li><li><pre><code>/char-get char=\"Bob\" return=object</code></pre>Bob의 캐릭터 데이터 전체를 객체로 돌려줍니다.</li></ul></div>",
+        "returns": "캐릭터 데이터(JSON) 또는 특정 항목 값",
+        "args": {
+            "char": "캐릭터 이름 또는 아바타 키. 안 주면 지금 선택된 캐릭터",
+            "field": "가져올 항목. 안 주면 캐릭터 데이터 전체",
+            "return": "결과를 돌려받을 방식"
+        },
+        "enums": {
+            "field": {
+                "avatar": "아바타 파일 이름",
+                "character_version": "캐릭터 버전",
+                "creator": "제작자 이름",
+                "creator_notes": "제작자 메모",
+                "description": "캐릭터 설명",
+                "fav": "즐겨찾기 여부",
+                "first_mes": "첫 메시지",
+                "mes_example": "예시 대화",
+                "name": "캐릭터 이름",
+                "personality": "캐릭터 성격",
+                "post_history_instructions": "기록 뒤 지시문",
+                "scenario": "캐릭터 상황",
+                "system_prompt": "시스템 프롬프트",
+                "tags": "캐릭터 태그",
+                "talkativeness": "말하는 빈도"
+            }
+        }
+    },
+    "char-update": {
+        "h": 2518919930222133,
+        "help": "<div>있는 캐릭터의 속성을 바꿉니다. 그 캐릭터를 선택해 둘 필요는 없습니다.</div><div><code>char</code> 인자를 안 주면 지금 선택된 캐릭터를 바꿉니다.</div><div><strong>태그 참고:</strong> <code>tags</code>는 캐릭터 카드(PNG) 안에 들어가는 태그입니다. 실리태번의 폴더·필터 태그가 아닙니다. 실리태번 태그를 붙이려면 <code>/tag-add</code>를, 카드 태그를 실리태번 태그로 가져오려면 <code>/tag-import</code>를 쓰세요.</div><div><strong>아바타 참고:</strong> <code>avatar</code>에는 파일 선택 창을 여는 <code>prompt</code>나 실리태번 안의 파일 경로를 넣습니다. 되는 경로: <code>characters/Name.png</code>, <code>backgrounds/image.png</code>, <code>User Avatars/avatar.png</code>, <code>assets/category/file.png</code>. /imagine의 결과도 됩니다. 외부 URL은 안 됩니다.</div><div><strong>예:</strong><ul><li><pre><code>/char-update description=\"An updated description for this character\"</code></pre>지금 선택된 캐릭터의 설명을 바꿉니다.</li><li><pre><code>/char-update char=\"Alice\" personality=\"Cheerful and energetic\" favorite=true</code></pre>Alice의 성격을 바꾸고 즐겨찾기에 넣습니다.</li><li><pre><code>/imagine you | /char-update avatar=\"{{pipe}}\"</code></pre>이미지를 만들어 현재 캐릭터의 아바타로 씁니다.</li></ul></div>",
+        "returns": "바꾼 캐릭터의 아바타 키",
+        "args": {
+            "avatar": "아바타 이미지. \"prompt\"면 파일 선택 창을 열고, 실리태번 안의 파일 경로도 됩니다 (예: characters/Name.png, backgrounds/image.png). /imagine의 결과도 됩니다. 외부 URL은 안 됩니다.",
+            "avatarPromptResize": "올릴 때 아바타 자르기 창을 보일지 (기본값: true). 설정에서 \"아바타 크기 조절 안 함\"이 켜져 있으면 무시됩니다.",
+            "char": "캐릭터 이름 또는 아바타 키. 안 주면 지금 선택된 캐릭터",
+            "characterVersion": "캐릭터 버전",
+            "creator": "캐릭터 제작자",
+            "creatorNotes": "제작자 메모",
+            "depthPrompt": "캐릭터 전용 깊이 프롬프트 내용",
+            "depthPromptDepth": "캐릭터 전용 깊이 프롬프트의 깊이",
+            "depthPromptRole": "깊이 프롬프트의 역할",
+            "description": "캐릭터 설명(성격 정의)",
+            "favorite": "즐겨찾기로 둘지",
+            "firstMessage": "캐릭터 첫 메시지(인사말)",
+            "messageExamples": "캐릭터 예시 대화",
+            "name": "캐릭터 이름",
+            "personality": "짧은 성격 요약",
+            "postHistoryInstructions": "기록 뒤 지시문 (탈옥 프롬프트)",
+            "scenario": "대화의 상황·배경",
+            "systemPrompt": "캐릭터 시스템 프롬프트",
+            "tags": "캐릭터 카드 태그, 쉼표로 구분 (카드 안에 들어감. 실리태번의 폴더·필터 태그 아님). 실리태번 태그는 /tag-add, 카드 태그를 실리태번 태그로 가져오려면 /tag-import",
+            "talkativeness": "그룹 채팅에서 말하는 빈도 (0.0~1.0)",
+            "world": "붙일 로어북 이름"
+        },
+        "enums": {
+            "avatar": {
+                "User Avatars/...": "사용자 아바타 경로",
+                "assets/...": "에셋 파일 경로",
+                "backgrounds/...": "배경 이미지 경로",
+                "characters/...": "캐릭터 아바타 경로 (예: characters/Name.png)",
+                "prompt": "파일 선택 창을 열어 이미지 고르기",
+                "user/images/...": "사용자 이미지 경로"
+            }
+        }
+    },
+    "chat-jump": {
+        "h": 5831248591459205,
+        "help": "<div>채팅 화면을 지정한 메시지 번호로 스크롤합니다. 번호는 0부터 셉니다.</div><div><strong>예:</strong><pre><code>/chat-jump 10</code></pre>11번째 메시지(id=10)로 스크롤합니다.</div>",
+        "args": {
+            "#0": "스크롤할 메시지 번호 (0부터)"
+        }
+    },
+    "chat-manager": {
+        "h": 5189278286601509,
+        "help": "현재 캐릭터·그룹의 채팅 관리자를 엽니다."
+    },
+    "chat-reload": {
+        "h": 2547705809503151,
+        "help": "지금 채팅을 다시 불러옵니다."
+    },
+    "chat-render": {
+        "h": 7130479447996180,
+        "help": "지정한 개수만큼 메시지를 채팅 창에 그립니다. 인자가 없으면 전부 보여줍니다.",
+        "args": {
+            "#0": "메시지 개수",
+            "scroll": "그린 뒤 맨 위로 스크롤"
+        }
+    },
+    "checkpoint-create": {
+        "h": 6740705231986152,
+        "help": "<div>선택한 메시지에 주어진 이름으로 새 체크포인트를 만듭니다. 메시지 ID를 안 주면 마지막 메시지를 씁니다.<br />이름을 비워 두면 자동으로 만듭니다.</div><div>만든 체크포인트는 그 메시지에 계속 연결됩니다.<br />이미 체크포인트가 있으면 연결이 새 것으로 바뀝니다.<br />만든 뒤에는 메시지의 체크포인트 표시를 누르거나, <code>/go</code>에 체크포인트 이름을 주거나, 그 메시지에 <code>/checkpoint-go</code>를 써서 체크포인트 채팅을 열 수 있습니다.</div><div>새 채팅으로 바로 넘어가고 싶다면 분기와 <code>/branch-create</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code>/checkpoint-create mes={{lastCharMessage}} Checkpoint for char reply | /setvar key=rememberCheckpoint {{pipe}}</code></pre>현재 캐릭터의 마지막 메시지에 체크포인트를 만들고, 나중에 쓰려고 지역 변수에 저장합니다.</li></ul></div>",
+        "returns": "새 체크포인트 이름",
+        "args": {
+            "#0": "체크포인트 이름",
+            "mesId": "메시지 ID"
+        }
+    },
+    "checkpoint-exit": {
+        "h": 7675741982181303,
+        "help": "체크포인트 채팅에서 나갑니다.<br />체크포인트 채팅이 아니면 빈 문자열을 돌려줍니다.",
+        "returns": "나가서 돌아간 채팅 이름. 체크포인트 채팅이 아니면 빈 문자열"
+    },
+    "checkpoint-get": {
+        "h": 2422993964274784,
+        "help": "<div>선택한 메시지에 연결된 체크포인트 이름을 가져옵니다. 메시지 ID를 안 주면 마지막 메시지를 씁니다.<br />연결된 체크포인트가 없으면 빈 값입니다.</div>",
+        "returns": "채팅 이름",
+        "args": {
+            "#0": "메시지 ID"
+        }
+    },
+    "checkpoint-go": {
+        "h": 6851919199983045,
+        "help": "<div>선택한 메시지에 연결된 체크포인트를 엽니다. 메시지 ID를 안 주면 마지막 메시지를 씁니다.</div><div>그 메시지에 체크포인트가 있는지 먼저 확인하려면 <code>/checkpoint-get</code>을 쓰세요.</div>",
+        "returns": "체크포인트 이름",
+        "args": {
+            "#0": "메시지 ID"
+        }
+    },
+    "checkpoint-list": {
+        "h": 5535721971046466,
+        "help": "<div>이 채팅에 있는 체크포인트를 모두 보여줍니다.</div><div>체크포인트가 있는 메시지 ID 목록을 돌려줍니다. <code>links</code>를 <code>true</code>로 하면 체크포인트 링크(채팅 이름) 목록을 돌려줍니다.<br />결과는 JSON 배열입니다.</div>",
+        "returns": "이 채팅의 체크포인트 전체 (JSON 배열)",
+        "args": {
+            "links": "메시지 ID 대신 체크포인트 링크(채팅 이름) 목록을 받음"
+        }
+    },
+    "checkpoint-parent": {
+        "h": 290187354099010,
+        "help": "이 체크포인트의 부모 채팅 이름을 가져옵니다.<br />체크포인트 채팅이 아니면 빈 문자열을 돌려줍니다.",
+        "returns": "이 체크포인트의 부모 채팅 이름"
+    },
+    "clipboard-get": {
+        "h": 5293274238313288,
+        "help": "운영체제 클립보드의 텍스트를 가져옵니다. 보안 연결(HTTPS나 localhost)에서만 됩니다. 브라우저가 권한을 물을 수 있습니다.",
+        "returns": "클립보드 텍스트"
+    },
+    "clipboard-set": {
+        "h": 3994685068447343,
+        "help": "주어진 텍스트를 운영체제 클립보드에 복사합니다. 빈 문자열을 돌려줍니다.",
+        "args": {
+            "#0": "클립보드에 복사할 텍스트"
+        }
+    },
+    "closechat": {
+        "h": 1237999140460503,
+        "help": "지금 채팅을 닫습니다."
+    },
+    "closure-deserialize": {
+        "h": 3272022254921051,
+        "help": "<div>텍스트로 저장된 클로저를 다시 클로저로 되돌립니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/closure-deserialize {{getvar::myClosure}} |\n/let myClosure {{pipe}} |\n/let y bar |\n/:myClosure x=foo</code></pre></li></ul></div>",
+        "returns": "되돌린 클로저",
+        "args": {
+            "#0": "텍스트로 저장된 클로저"
+        }
+    },
+    "closure-serialize": {
+        "h": 3874589966757921,
+        "help": "<div>클로저를 전역·채팅 변수에 저장할 수 있는 텍스트로 바꿉니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/closure-serialize {: x=1 /echo x is {{var::x}} and y is {{var::y}} :} |\n/setvar key=myClosure</code></pre></li></ul></div>",
+        "returns": "텍스트로 바꾼 클로저",
+        "args": {
+            "#0": "텍스트로 바꿀 클로저"
+        }
+    },
+    "comment": {
+        "h": 2669737227814155,
+        "help": "<div>채팅 내용에 들어가지 않는 메모(코멘트) 메시지를 추가합니다.</div><div><code>compact</code>를 <code>true</code>로 하면 작은 모양으로 보냅니다.</div><div><strong>예:</strong><ul><li><pre><code>/comment This is a comment</code></pre></li><li><pre><code>/comment compact=true This is a compact comment</code></pre></li></ul></div>",
+        "returns": "\"return\" 인자로 지정했다면 보낸 메시지의 텍스트",
+        "args": {
+            "#0": "텍스트",
+            "at": "메시지를 넣을 위치 (메시지 ID와 같은 번호). 안 주면 채팅 맨 끝에 넣습니다.\n음수(-0 포함)도 되고 보통의 '깊이'처럼 동작합니다. 예를 들어 -1이면 마지막 메시지 바로 앞에 넣습니다.",
+            "compact": "작은 모양으로 보낼지",
+            "raw": "true면 따옴표로 감싼 이름 없는 인자를 손대지 않음",
+            "return": "결과를 돌려받을 방식"
+        }
+    },
+    "context": {
+        "h": 1464548665561426,
+        "help": "컨텍스트 템플릿을 이름으로 고릅니다. 이름을 안 주면 현재 템플릿을 돌려줍니다",
+        "returns": "템플릿 이름",
+        "args": {
+            "#0": "컨텍스트 템플릿 이름",
+            "quiet": "템플릿이 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "continue": {
+        "h": 6826951173598916,
+        "help": "<div>채팅의 마지막 메시지를 이어서 씁니다. 추가 프롬프트를 줄 수 있습니다.</div><div><code>await=true</code>를 주면 이어 쓰기가 끝날 때까지 기다렸다가 다음으로 넘어갑니다.</div><div><strong>예:</strong><ul><li><pre><code>/continue</code></pre>추가 프롬프트 없이 이어 쓰고 바로 다음 명령어로 넘어갑니다.</li><li><pre><code>/continue await=true Let's explore this further...</code></pre>주어진 프롬프트로 이어 쓰고 생성이 끝날 때까지 기다립니다.</li></ul></div>",
+        "args": {
+            "#0": "프롬프트",
+            "await": "이어 쓰기가 끝날 때까지 기다린 뒤 넘어갈지"
+        }
+    },
+    "cos": {
+        "h": 8127875974520731,
+        "help": "<div>값의 코사인을 구해 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/cos i</code></pre></li></ul></div>",
+        "returns": "값의 코사인"
+    },
+    "count": {
+        "h": 3512639852019087,
+        "help": "지금 채팅의 토큰 수를 셉니다.",
+        "returns": "토큰 수"
+    },
+    "createentry": {
+        "h": 1976476197023995,
+        "help": "<div>지정한 로어북에 키와 내용(둘 다 생략 가능)으로 새 항목을 만들고, 그 UID를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code>/createentry file=chatLore key=Shadowfang The sword of the king</code></pre></li></ul></div>",
+        "returns": "새 항목의 UID",
+        "args": {
+            "#0": "내용",
+            "key": "항목 키"
+        }
+    },
+    "css-var": {
+        "h": 2930019479624553,
+        "help": "<div>대상 요소에 CSS 변수 값을 정합니다.<br />변수 이름만 정할 수 있고, 앞에 대시 두 개를 붙여야 합니다 (\"--exampleVar\"). 실제 CSS 속성은 정할 수 없습니다. 그건 테마 설정의 사용자 CSS를 쓰세요.<br /><br /><b>페이지를 새로고침하면 이 값은 사라집니다!</b></div><div><strong>예:</strong><ul><li><pre><code>/css-var varname=\"--SmartThemeBodyColor\" #ff0000</code></pre>채팅 글자색을 빨간색으로 바꿉니다</li><li><pre><code>/css-var to=zoomedAvatar varname=\"--SmartThemeBlurStrength\" 0</code></pre>크게 본 아바타의 흐림을 없앱니다</li></ul></div>",
+        "args": {
+            "#0": "CSS 변수 값",
+            "to": "CSS 변수를 적용할 대상 요소",
+            "varname": "CSS 변수 이름 (대시 두 개로 시작)"
+        }
+    },
+    "custom-css": {
+        "h": 8580692344332441,
+        "help": "<div>사용자 설정의 사용자 CSS를 켜거나 끄고, 또는 적용 중인지 돌려줍니다. CSS 내용 자체는 그대로 남습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/custom-css off</code></pre></li><li><pre><code class=\"language-stscript\">/custom-css toggle</code></pre></li><li><pre><code class=\"language-stscript\">/custom-css | /echo</code></pre></li></ul></div>",
+        "returns": "사용자 CSS 적용 여부: true 또는 false",
+        "args": {
+            "#0": "정할 상태. 안 주면 현재 상태만 돌려줌"
+        }
+    },
+    "cut": {
+        "h": 4844758046862496,
+        "help": "<div>지정한 메시지나 이어진 메시지 묶음을 채팅에서 잘라냅니다.</div><div>범위는 양 끝을 포함합니다!</div><div><strong>예:</strong><ul><li><pre><code>/cut 0-10</code></pre></li></ul></div>",
+        "returns": "잘라낸 메시지 텍스트 (줄바꿈으로 구분)",
+        "args": {
+            "#0": "번호 또는 범위",
+            "toolcalls": "딸린 도구 호출 메시지도 지움"
+        }
+    },
+    "db": {
+        "h": 4811237091304191,
+        "help": "데이터 뱅크를 엽니다"
+    },
+    "db-add": {
+        "h": 1061182246606107,
+        "help": "데이터 뱅크에 첨부 파일을 추가합니다. 이름을 안 주면 자동으로 만듭니다. 첨부 파일의 URL을 돌려줍니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "첨부 파일 내용",
+            "name": "첨부 파일 이름",
+            "source": "첨부 파일을 넣을 곳"
+        }
+    },
+    "db-delete": {
+        "h": 2676171889279841,
+        "help": "데이터 뱅크에서 첨부 파일을 지웁니다.",
+        "args": {
+            "#0": "첨부 파일 이름 또는 URL",
+            "source": "첨부 파일이 있는 곳"
+        }
+    },
+    "db-disable": {
+        "h": 2884496570447466,
+        "help": "데이터 뱅크의 첨부 파일을 이름이나 URL로 찾아 끕니다. 있는 곳(source)도 지정할 수 있습니다.",
+        "args": {
+            "#0": "첨부 파일 이름 또는 URL",
+            "source": "첨부 파일이 있는 곳"
+        }
+    },
+    "db-enable": {
+        "h": 66510804123462,
+        "help": "데이터 뱅크의 첨부 파일을 이름이나 URL로 찾아 켭니다. 있는 곳(source)도 지정할 수 있습니다.",
+        "args": {
+            "#0": "첨부 파일 이름 또는 URL",
+            "source": "첨부 파일이 있는 곳"
+        }
+    },
+    "db-get": {
+        "h": 6549121316590168,
+        "help": "데이터 뱅크에서 첨부 파일의 텍스트를 가져옵니다. 이름이나 URL 중 하나를 주세요. 있는 곳(source)도 지정할 수 있습니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "첨부 파일 이름 또는 URL",
+            "source": "첨부 파일이 있는 곳"
+        }
+    },
+    "db-ingest": {
+        "h": 1368653763044243,
+        "help": "데이터 뱅크의 첨부 파일을 모두 강제로 벡터화(수집)합니다."
+    },
+    "db-list": {
+        "h": 8366264432910480,
+        "help": "데이터 뱅크의 첨부 파일 목록을 JSON 배열로 돌려줍니다. 있는 곳(source)과 목록에 쓸 항목(field)을 지정할 수 있습니다.",
+        "returns": "목록",
+        "args": {
+            "field": "목록에 쓸 항목",
+            "source": "첨부 파일이 있는 곳"
+        }
+    },
+    "db-purge": {
+        "h": 5246875016061376,
+        "help": "데이터 뱅크 첨부 파일의 벡터 인덱스를 모두 지웁니다."
+    },
+    "db-search": {
+        "h": 2731655214727532,
+        "help": "벡터 유사도로 데이터 뱅크에서 검색합니다. 가장 관련 있는 내용이 든 파일 URL 목록을 돌려줍니다.",
+        "returns": "목록",
+        "args": {
+            "#0": "검색할 내용",
+            "count": "돌려줄 결과의 최대 개수",
+            "return": "결과를 돌려받을 방식",
+            "source": "첨부 파일을 있는 곳으로 거름 (생략 가능)",
+            "threshold": "유사도 점수 기준값 (0~1). 안 주면 전역 설정 값"
+        },
+        "enums": {
+            "return": {
+                "chunks": "실제 내용 조각을 돌려줌"
+            }
+        }
+    },
+    "db-update": {
+        "h": 8242345871077076,
+        "help": "데이터 뱅크의 첨부 파일 내용을 바꿉니다. 이름은 그대로 두고 새 URL을 돌려줍니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "첨부 파일 내용",
+            "name": "첨부 파일 이름",
+            "source": "첨부 파일을 넣을 곳",
+            "url": "첨부 파일 URL"
+        }
+    },
+    "decglobalvar": {
+        "h": 7949909097876127,
+        "help": "<div>전역 변수를 1 줄이고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/decglobalvar score</code></pre></li></ul></div>",
+        "returns": "변수의 새 값"
+    },
+    "decvar": {
+        "h": 15191379910308,
+        "help": "<div>지역 변수를 1 줄이고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/decvar score</code></pre></li></ul></div>",
+        "returns": "변수의 새 값"
+    },
+    "del": {
+        "h": 4617202472963246,
+        "help": "메시지 삭제 모드로 들어갑니다. 숫자를 주면 마지막 N개 메시지를 바로 지웁니다.",
+        "returns": "지운 메시지 텍스트",
+        "args": {
+            "#0": "숫자 (생략 가능)",
+            "toolcalls": "딸린 도구 호출 메시지도 지움"
+        }
+    },
+    "delay": {
+        "h": 5245328840203648,
+        "help": "<div>파이프의 다음 명령어를 지정한 밀리초만큼 늦게 실행합니다.</div><div><strong>예:</strong><ul><li><pre><code>/delay 1000</code></pre></li></ul></div>",
+        "args": {
+            "#0": "밀리초"
+        }
+    },
+    "delchat": {
+        "h": 1873871071597870,
+        "help": "지금 채팅을 지웁니다."
+    },
+    "delname": {
+        "h": 7952233997739027,
+        "help": "<div>지정한 이름으로 된 메시지를 모두 지웁니다.</div><div><strong>예:</strong><ul><li><pre><code>/delname John</code></pre></li></ul></div>",
+        "args": {
+            "#0": "캐릭터 이름 또는 고유 식별자(아바타 키)"
+        }
+    },
+    "delswipe": {
+        "h": 2929483206340133,
+        "help": "<div>마지막 채팅 메시지에서 스와이프를 지웁니다. 스와이프 번호를 안 주면 지금 보이는 스와이프를 지웁니다.</div><div><strong>예:</strong><ul><li><pre><code>/delswipe</code></pre>지금 스와이프를 지웁니다.</li><li><pre><code>/delswipe 2</code></pre>마지막 메시지의 두 번째 스와이프를 지웁니다.</li></ul></div>",
+        "returns": "지운 뒤 새로 선택된 스와이프 번호",
+        "args": {
+            "#0": "스와이프 번호 (1부터)"
+        }
+    },
+    "div": {
+        "h": 8604187067518312,
+        "help": "<div>두 값을 나눠서 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/div 10 i</code></pre></li></ul></div>",
+        "returns": "나눈 결과",
+        "args": {
+            "#0": "나뉠 수",
+            "#1": "나누는 수"
+        }
+    },
+    "echo": {
+        "h": 6191024712135404,
+        "help": "<div>주어진 텍스트를 토스트 알림으로 띄웁니다. 안내 메시지를 보이거나 파이프를 디버깅할 때 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/echo title=\"My Message\" severity=warning This is a warning message</code></pre></li><li><pre><code>/echo color=purple This message is purple</code></pre></li><li><pre><code>/echo onClick={: /echo escapeHtml=false color=transparent cssClass=wider_dialogue_popup &lt;img src=\"/img/five.png\" /&gt; :} timeout=5000 Clicking on this message within 5 seconds will open the image.</code></pre></li></ul></div>",
+        "returns": "그 텍스트",
+        "args": {
+            "#0": "텍스트",
+            "awaitDismissal": "토스트가 닫힐 때까지 기다린 뒤 넘어감",
+            "color": "토스트 색 (CSS 색 값: 'red', '#FF0000', 'rgb(255, 0, 0)' 등).<br />'cssClass' 인자와 사용자 클래스로 더 꾸밀 수 있습니다.",
+            "cssClass": "토스트에 붙일 CSS 클래스 (직접 꾸밀 때)",
+            "escapeHtml": "토스트 안의 HTML을 글자 그대로 보일지",
+            "extendedTimeout": "토스트를 보일 시간(밀리초). 이 값과 'timeout'을 둘 다 0으로 하면 닫을 때까지 계속 보임",
+            "onClick": "토스트를 누르면 실행할 클로저. 스크립트의 스코프를 그대로 받으므로 변수를 바꿀 때는 부작용에 주의하세요.",
+            "preventDuplicates": "같은 내용의 토스트가 겹쳐 뜨지 않게 함",
+            "raw": "true면 따옴표로 감싼 이름 없는 인자를 손대지 않음",
+            "severity": "토스트 종류(심각도)",
+            "timeout": "토스트를 보일 시간(밀리초). 이 값과 'extendedTimeout'을 둘 다 0으로 하면 닫을 때까지 계속 보임",
+            "title": "토스트 제목"
+        }
+    },
+    "expression-classify": {
+        "h": 3727173854173426,
+        "help": "<div>주어진 텍스트의 감정을 분류해서 표정 이름을 돌려줍니다.</div><div>어떤 분류 API로 분류할지 고를 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code>/classify I am so happy today!</code></pre></li></ul></div>",
+        "returns": "텍스트의 감정 분류 결과(표정 이름)",
+        "args": {
+            "#0": "텍스트",
+            "api": "분류에 쓸 API. 안 주면 설정에 있는 것을 씁니다.",
+            "filter": "현재 캐릭터에게 스프라이트가 있는 표정만 남깁니다.",
+            "prompt": "분류용 프롬프트. 분류 API가 LLM일 때만 쓰입니다."
+        }
+    },
+    "expression-fallback": {
+        "h": 5173133796635666,
+        "help": "<div>지금 설정된 전역 대체 표정을 가져옵니다.<br />올바른 표정 이름을 주면 그것을 새 대체 표정으로 정합니다.</div><div><strong>예:</strong><ul><li><pre><code>/expression-fallback | /echo</code></pre><small>지금 대체 표정을 돌려줍니다.</small></li><li><pre><code>/expression-fallback admiration</code></pre><small>새 대체 표정을 정합니다.</small></li></ul></div>",
+        "returns": "설정 후의 표정 이름",
+        "args": {
+            "#0": "정할 표정 이름"
+        }
+    },
+    "expression-folder-override": {
+        "h": 5160468202067594,
+        "help": "<div>현재 캐릭터의 스프라이트 폴더를 다른 폴더로 바꿉니다.<br />그룹에서는 마지막으로 메시지를 보낸 캐릭터에 적용됩니다.</div><div>이름이 / 또는 \\로 시작하면 캐릭터 이름 폴더 안의 하위 폴더를 고릅니다. 비워 두면 기본값으로 되돌립니다.</div>",
+        "args": {
+            "#0": "폴더 (생략 가능)",
+            "name": "하위 폴더를 정할 캐릭터 이름. 안 주면 마지막으로 메시지를 보낸 캐릭터"
+        }
+    },
+    "expression-last": {
+        "h": 7711596624484555,
+        "help": "지정한 캐릭터에게 마지막으로 설정된 표정을 돌려줍니다.",
+        "returns": "그 캐릭터의 마지막 표정",
+        "args": {
+            "#0": "캐릭터 이름 또는 고유 식별자(아바타 키). 안 주면 이 채팅의 현재 캐릭터 (그룹 채팅에서는 안 됨)"
+        }
+    },
+    "expression-list": {
+        "h": 3113013678248563,
+        "help": "쓸 수 있는 표정 목록을 돌려줍니다. 사용자 정의 표정도 들어갑니다.",
+        "returns": "쓸 수 있는 표정 목록 (쉼표로 구분, 사용자 정의 표정 포함)",
+        "args": {
+            "custom": "사용자 정의 표정을 넣을지, 뺄지, 그것만 돌려줄지",
+            "filter": "현재 캐릭터에게 스프라이트가 있는 표정만 남깁니다.",
+            "return": "결과를 돌려받을 방식"
+        },
+        "enums": {
+            "custom": {
+                "false": "사용자 정의 표정을 빼고 돌려줌",
+                "only": "사용자 정의 표정만 돌려줌",
+                "true": "(기본값) 사용자 정의 표정도 넣어서 돌려줌"
+            },
+            "return": {
+                "console": "결과를 콘솔에 기록 (가능하면 객체로)",
+                "none": "돌려주지 않음",
+                "object": "객체(또는 배열)로 다음 명령어에 넘김",
+                "pipe": "다음 명령어에 넘김",
+                "popup-html": "팝업으로 보여줌 - HTML 표시 가능",
+                "popup-text": "팝업으로 보여줌 - 텍스트로만 표시",
+                "toast-html": "토스트 알림으로 보여줌 - HTML 표시 가능",
+                "toast-text": "토스트 알림으로 보여줌 - 텍스트로만 표시"
+            }
+        }
+    },
+    "expression-set": {
+        "h": 6405650138379139,
+        "help": "현재 캐릭터의 표정을 강제로 정합니다.",
+        "returns": "설정 후의 표정 이름",
+        "args": {
+            "#0": "정할 표정 이름",
+            "type": "표정으로 정할지, 특정 스프라이트로 정할지"
+        }
+    },
+    "expression-upload": {
+        "h": 3738161551976378,
+        "help": "<div>URL에서 스프라이트를 올립니다.</div><div><strong>예:</strong><ul><li><pre><code>/uploadsprite name=Seraphina label=joy /user/images/Seraphina/Seraphina_2024-12-22@12h37m57s.png</code></pre></li></ul></div>",
+        "returns": "올린 스프라이트 이름",
+        "args": {
+            "#0": "올릴 이미지 URL",
+            "folder": "올릴 폴더 (기본 폴더 대신)",
+            "label": "스프라이트 라벨(표정 이름)",
+            "name": "캐릭터 이름 또는 아바타 키 (기본값은 현재 캐릭터)",
+            "spriteName": "표정 하나에 스프라이트를 여러 개 두려고 쓰는 스프라이트 이름. 이름 규칙을 따라야 합니다. 안 주면 라벨을 이름으로 씁니다."
+        }
+    },
+    "extension-disable": {
+        "h": 5323349646091598,
+        "help": "<div>지정한 확장을 끕니다.</div><div>기본으로는 페이지가 자동으로 새로고침되고, 뒤에 있는 명령어는 실행되지 않습니다.<br /><code>reload=false</code>를 주면 새로고침하지 않고, 새로고침 전까지는 확장이 켜진 채로 있습니다. 직접 새로고침하거나 <code>/reload-page</code>를 불러야 합니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/extension-disable Summarize</code></pre></li></ul></div>",
+        "returns": "확장의 내부 이름",
+        "args": {
+            "#0": "확장 이름",
+            "reload": "확장을 끈 뒤 페이지를 새로고침할지"
+        }
+    },
+    "extension-enable": {
+        "h": 7928033981332550,
+        "help": "<div>지정한 확장을 켭니다.</div><div>기본으로는 페이지가 자동으로 새로고침되고, 뒤에 있는 명령어는 실행되지 않습니다.<br /><code>reload=false</code>를 주면 새로고침하지 않고, 새로고침 전까지는 확장이 꺼진 채로 있습니다. 직접 새로고침하거나 <code>/reload-page</code>를 불러야 합니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/extension-enable Summarize</code></pre></li></ul></div>",
+        "returns": "확장의 내부 이름",
+        "args": {
+            "#0": "확장 이름",
+            "reload": "확장을 켠 뒤 페이지를 새로고침할지"
+        }
+    },
+    "extension-exists": {
+        "h": 5454405614562094,
+        "help": "<div>지정한 확장이 있는지 확인합니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/extension-exists SillyTavern-LALib</code></pre></li></ul></div>",
+        "returns": "확장이 설치되어 있는지 여부",
+        "args": {
+            "#0": "확장 이름"
+        }
+    },
+    "extension-state": {
+        "h": 107570600868336,
+        "help": "<div>지정한 확장의 상태를 돌려줍니다 (켜짐이면 true, 꺼짐이면 false).</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/extension-state Summarize</code></pre></li></ul></div>",
+        "returns": "확장이 켜져 있는지 여부",
+        "args": {
+            "#0": "확장 이름"
+        }
+    },
+    "extension-toggle": {
+        "h": 5495265827236287,
+        "help": "<div>지정한 확장을 켜고 끕니다.</div><div>기본으로는 페이지가 자동으로 새로고침되고, 뒤에 있는 명령어는 실행되지 않습니다.<br /><code>reload=false</code>를 주면 새로고침하지 않고, 새로고침 전까지는 확장이 지금 상태 그대로 있습니다. 직접 새로고침하거나 <code>/reload-page</code>를 불러야 합니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/extension-toggle Summarize</code></pre></li><li><pre><code class=\"language-stscript\">/extension-toggle Summarize state=true</code></pre></li></ul></div>",
+        "returns": "확장의 내부 이름",
+        "args": {
+            "#0": "확장 이름",
+            "reload": "확장을 켜고 끈 뒤 페이지를 새로고침할지",
+            "state": "상태를 직접 정함 (true는 켜기, false는 끄기). 안 주면 지금 상태의 반대로 바꿈"
+        }
+    },
+    "findentry": {
+        "h": 1816097489436723,
+        "help": "<div>지정한 로어북에서 항목 값(기본값: key)을 비슷한 것까지 찾아(퍼지 매칭) 맞는 항목의 UID를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code>/findentry file=chatLore field=key Shadowfang</code></pre></li></ul></div>",
+        "returns": "UID",
+        "args": {
+            "#0": "찾을 텍스트",
+            "field": "비교할 항목 (기본값: key)"
+        }
+    },
+    "flat": {
+        "h": 6183150521906342,
+        "help": "메시지 스타일을 평면(flat) 모드로 바꿉니다."
+    },
+    "flushglobalvar": {
+        "h": 385709250538199,
+        "help": "<div>지정한 전역 변수를 지웁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/flushglobalvar score</code></pre>전역 변수 <code>score</code>를 지웁니다.</li></ul></div>",
+        "args": {
+            "#0": "변수 이름, 또는 변수 이름을 돌려주는 클로저"
+        }
+    },
+    "flushinject": {
+        "h": 3566804184000043,
+        "help": "지금 채팅의 스크립트 주입(/inject)을 지웁니다. ID를 안 주면 모두 지웁니다.",
+        "args": {
+            "#0": "주입 ID 또는 ID가 든 변수 이름"
+        }
+    },
+    "flushvar": {
+        "h": 3800963250669930,
+        "help": "<div>지역 변수를 지웁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/flushvar score</code></pre></li></ul></div>",
+        "args": {
+            "#0": "변수 이름, 또는 변수 이름을 돌려주는 클로저"
+        }
+    },
+    "forcesave": {
+        "h": 5983589609643204,
+        "help": "지금 채팅과 설정을 강제로 저장합니다"
+    },
+    "fuzzy": {
+        "h": 7449635268181422,
+        "help": "<div><code>list</code>의 각 항목을 <code>찾을 텍스트</code>와 비슷한지(퍼지 매칭) 비교합니다. 맞는 항목이 있으면 그 이름을 돌려주고, 없으면 아무것도 돌려주지 않습니다.</div><div><code>threshold</code>(기본값 0.4)로 얼마나 엄격하게 비교할지 정합니다. 낮을수록(최소 0.0) 엄격하고, 1.0(최대)이면 아주 느슨해서 뭐든 맞습니다.</div><div><code>mode</code>로 여러 항목이 맞을 때 어떻게 할지 정합니다.<ul><li><code>first</code>(기본값) 기준 안에서 처음 맞는 항목</li><li><code>best</code> 기준 안에서 가장 잘 맞는 항목</li></ul></div><div>결과는 파이프로 다음 명령어에 넘어갑니다.</div><div><strong>예:</strong><ul><li><pre><code>/fuzzy list=[\"a\",\"b\",\"c\"] threshold=0.4 abc</code></pre></li></ul></div>",
+        "returns": "맞는 항목",
+        "args": {
+            "#0": "찾을 텍스트",
+            "list": "비교할 항목 목록",
+            "mode": "비교 방식",
+            "threshold": "비교 기준값 (0.0~1.0)"
+        },
+        "enums": {
+            "mode": {
+                "best": "기준 안에서 가장 잘 맞는 항목",
+                "first": "기준 안에서 처음 맞는 항목"
+            }
+        }
+    },
+    "gen": {
+        "h": 2662122289551847,
+        "help": "<div>주어진 프롬프트로 글을 생성해 파이프로 다음 명령어에 넘깁니다. 생성 중에 입력을 막을 수 있고, 인스트럭트 모드에서 프롬프트에 들어갈 이름을 정할 수 있습니다 (기본값 = \"System\").</div><div>\"as\"로 출력 프롬프트의 역할을 정합니다: system(기본값) 또는 char. \"length\"에 토큰 수를 주면 API 응답 길이를 이번만 바꿉니다.</div>",
+        "returns": "생성된 텍스트",
+        "args": {
+            "#0": "프롬프트",
+            "as": "출력 프롬프트의 역할",
+            "length": "API 응답 길이(토큰)",
+            "lock": "생성 중에 입력을 막음",
+            "name": "인스트럭트 모드에서 프롬프트에 들어갈 캐릭터 이름 (또는 아바타 키 - 그 캐릭터 이름을 씀)",
+            "trim": "마지막 문장 끝에서 출력을 자름"
+        }
+    },
+    "genraw": {
+        "h": 8629428659194767,
+        "help": "<div>주어진 프롬프트로 글을 생성해 파이프로 다음 명령어에 넘깁니다. 생성 중에 입력을 막을 수 있습니다. 채팅 기록이나 캐릭터 카드는 넣지 않습니다.</div><div>인스트럭트 서식을 빼려면 instruct=off를 쓰세요. 예: <pre><code>/genraw instruct=off Why is the sky blue?</code></pre></div><div>이번만 쓸 중지 문자열은 stop=...에 JSON 배열로 줍니다. 예: <pre><code>/genraw stop=[\"\\n\"] Say hi</code></pre></div><div>\"as\"로 출력 프롬프트의 역할을 정합니다: system(기본값) 또는 char. \"system\"은 맨 앞에 시스템 프롬프트를 넣습니다(선택).</div><div>\"length\"에 토큰 수를 주면 API 응답 길이를 이번만 바꿉니다.</div>",
+        "returns": "생성된 텍스트",
+        "args": {
+            "as": "출력 프롬프트의 역할",
+            "instruct": "인스트럭트 모드 사용",
+            "length": "API 응답 길이(토큰)",
+            "lock": "생성 중에 입력을 막음",
+            "prefill": "맨 끝에 미리 채울 프롬프트",
+            "stop": "이번만 쓸 중지 문자열",
+            "system": "맨 앞에 넣을 시스템 프롬프트",
+            "trim": "출력에서 {{user}}와 {{char}} 이름 접두어를 잘라냄"
+        }
+    },
+    "getcharbook": {
+        "h": 2507708379790866,
+        "help": "캐릭터에 연결된 로어북 이름을 다음 명령어로 넘깁니다. 캐릭터 로어북이 없으면 빈 문자열을 돌려줍니다. 그룹 채팅에서는 캐릭터 아바타 이름을 줘야 동작합니다.",
+        "returns": "로어북 이름 또는 로어북 이름 목록",
+        "args": {
+            "#0": "캐릭터 이름 또는 고유 식별자(아바타 키). 안 주면 현재 캐릭터",
+            "create": "로어북이 없으면 새로 만듦",
+            "name": "새로 만들 때 쓸 로어북 이름 (안 주면 자동으로 정함)",
+            "type": "가져올 로어북 종류. \"all\"과 \"additional\"은 목록으로 돌려줌"
+        }
+    },
+    "getchatbook": {
+        "h": 4241958242380846,
+        "help": "채팅에 연결된 로어북 이름을 다음 명령어로 넘깁니다. 연결된 게 없으면 새로 만듭니다.",
+        "returns": "로어북 이름",
+        "args": {
+            "create": "로어북이 없으면 새로 만듦",
+            "name": "새로 만들 때 쓸 로어북 이름 (안 주면 자동으로 정함)"
+        }
+    },
+    "getchatname": {
+        "h": 1651534891093647,
+        "help": "지금 채팅 파일 이름을 파이프로 넘깁니다.",
+        "returns": "채팅 파일 이름"
+    },
+    "getentryfield": {
+        "h": 300166190340715,
+        "help": "<div>지정한 로어북에서 UID로 항목을 찾아 그 값(기본값: content)을 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code>/getentryfield file=chatLore field=content 123</code></pre></li></ul></div>",
+        "returns": "항목 값",
+        "args": {
+            "field": "가져올 항목 (기본값: content)"
+        }
+    },
+    "getglobalbooks": {
+        "h": 2056232041307236,
+        "help": "선택된 전역 로어북 이름 목록을 다음 명령어로 넘깁니다.",
+        "returns": "선택된 로어북 이름 목록"
+    },
+    "getglobalvar": {
+        "h": 8790070817394287,
+        "help": "<div>전역 변수 값을 가져와 다음 명령어로 넘깁니다. <code>index</code>는 생략할 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/getglobalvar height</code></pre></li><li><pre><code class=\"language-stscript\">/getglobalvar key=height</code></pre></li><li><pre><code class=\"language-stscript\">/getglobalvar index=3 costumes</code></pre></li></ul></div>",
+        "returns": "전역 변수 값",
+        "args": {
+            "#0": "키"
+        }
+    },
+    "getpersonabook": {
+        "h": 570622670348285,
+        "help": "현재 페르소나에 연결된 로어북 이름을 다음 명령어로 넘깁니다. 페르소나 로어북이 없으면 빈 문자열을 돌려줍니다.",
+        "returns": "로어북 이름",
+        "args": {
+            "create": "로어북이 없으면 새로 만듦",
+            "name": "새로 만들 때 쓸 로어북 이름 (안 주면 자동으로 정함)"
+        }
+    },
+    "getpromptentry": {
+        "h": 6535101945186383,
+        "help": "<div>지정한 프롬프트 항목들이 켜져 있는지 가져옵니다.</div><div><code>return</code>이 <code>simple</code>(기본값)이면 값이 하나일 때는 그 값만 돌려주고, 여러 개면 딕셔너리(identifier를 썼을 때)나 목록으로 돌려줍니다.</div>",
+        "returns": "프롬프트 항목의 켜짐(true)/꺼짐(false) 상태",
+        "args": {
+            "identifier": "가져올 프롬프트 항목 식별자 (하나 이상)",
+            "name": "가져올 프롬프트 항목 이름 (하나 이상)",
+            "return": "결과를 단일 값, 목록, 딕셔너리 중 어떻게 받을지"
+        }
+    },
+    "getvar": {
+        "h": 7514664195225156,
+        "help": "<div>지역 변수 값을 가져와 다음 명령어로 넘깁니다. <code>index</code>는 생략할 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/getvar height</code></pre></li><li><pre><code class=\"language-stscript\">/getvar key=height</code></pre></li><li><pre><code class=\"language-stscript\">/getvar index=3 costumes</code></pre></li></ul></div>",
+        "returns": "변수 값",
+        "args": {
+            "#0": "키"
+        }
+    },
+    "go": {
+        "h": 1829644216068359,
+        "help": "이름으로 캐릭터나 그룹을 찾아 채팅을 엽니다",
+        "returns": "캐릭터·그룹 이름"
+    },
+    "hide": {
+        "h": 3269705906095143,
+        "help": "채팅 메시지를 프롬프트에서 숨깁니다.",
+        "args": {
+            "#0": "메시지 번호(0부터) 또는 범위. 안 주면 마지막 메시지",
+            "name": "특정 캐릭터나 페르소나의 메시지만 숨김"
+        }
+    },
+    "if": {
+        "h": 3386168304941801,
+        "help": "<div>왼쪽 값 <code>a</code>와 오른쪽 값 <code>b</code>를 비교해서 조건이 참이면, 따옴표로 감싼 슬래시 명령어를 실행하고 그 결과를 다음 명령어로 넘깁니다.</div><div>왼쪽·오른쪽 값에는 숫자와 문자열을 쓸 수 있습니다.</div><div>rule을 안 주면 <code>eq</code>로 봅니다.</div><div>오른쪽 값을 안 주면 <code>left</code> 값이 참 같은 값인지 확인합니다. 빈 문자열이 아닌 문자열, 0이 아닌 숫자, <code>true</code>, <code>on</code>이 참입니다.<br />오른쪽 값이 없을 때 쓸 수 있는 rule은 <code>not</code>과 생략뿐입니다 - 각각 참이 아닌지, 참인지를 봅니다.</div><div><strong>쓸 수 있는 rule:</strong><ul><li><code>eq</code> => a == b <small>(문자열·숫자)</small></li><li><code>neq</code> => a !== b <small>(문자열·숫자)</small></li><li><code>in</code> => a에 b가 들어 있음 <small>(문자열, 숫자는 문자열로)</small></li><li><code>nin</code> => a에 b가 없음 <small>(문자열, 숫자는 문자열로)</small></li><li><code>gt</code> => a > b <small>(숫자)</small></li><li><code>gte</code> => a >= b <small>(숫자)</small></li><li><code>lt</code> => a < b <small>(숫자)</small></li><li><code>lte</code> => a <= b <small>(숫자)</small></li><li><code>not</code> => !a <small>(참 같은 값인지)</small></li></ul></div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/if left=score right=10 rule=gte \"/speak You win\"</code></pre>\"score\" 값이 10 이상이면 /speak를 실행합니다.</li><li><pre><code class=\"language-stscript\">/if left={{lastMessage}} rule=in right=surprise {: /echo SURPISE! :}</code></pre>값에 지정한 단어가 들어 있으면 클로저로 된 하위 명령어를 실행합니다.</li><li><pre><code class=\"language-stscript\">/if left=myContent {: /echo My content had some content. :}</code></pre>left 값이 참 같은 값이면(비어 있지 않고 false가 아님) 하위 명령어를 실행합니다.</li><li><pre><code class=\"language-stscript\">/if left=tree right={{getvar::object}} {: /echo The object is a tree! :}</code></pre>left와 right 값이 같으면 하위 명령어를 실행합니다.</li></ul></div>",
+        "returns": "실행한 명령어(\"then\" 또는 \"else\")의 결과",
+        "args": {
+            "#0": "참일 때 실행할 명령어",
+            "else": "참이 아닐 때 실행할 명령어",
+            "left": "왼쪽 값",
+            "right": "오른쪽 값",
+            "rule": "비교 규칙"
+        },
+        "enums": {
+            "rule": {
+                "eq": "a == b (문자열·숫자)",
+                "gt": "a > b (숫자)",
+                "gte": "a >= b (숫자)",
+                "in": "a에 b가 들어 있음 (문자열, 숫자는 문자열로)",
+                "lt": "a < b (숫자)",
+                "lte": "a <= b (숫자)",
+                "neq": "a !== b (문자열·숫자)",
+                "nin": "a에 b가 없음 (문자열, 숫자는 문자열로)",
+                "not": "!a (참 같은 값인지)"
+            }
+        }
+    },
+    "imagine": {
+        "h": 3583750344023072,
+        "help": "<div>이미지 생성을 요청하고 채팅에 올립니다 (<code>quiet=true</code>면 안 올림). 이미지는 기본으로 캐릭터 갤러리에 저장되고, <code>gallery=false</code>면 사용자 이미지 폴더 맨 위에 저장됩니다.</div><div>쓸 수 있는 인자: <code>you, me, scene, raw_last, last, face, background</code>.</div><div>그 밖의 내용은 \"자유 모드\"로, 적은 내용 그대로 그립니다. 예: <code>/imagine apple tree</code>는 사과나무 그림을 만듭니다. 만든 이미지의 링크를 돌려줍니다.</div>",
+        "returns": "만든 이미지의 URL. 생성에 실패하면 빈 문자열",
+        "args": {
+            "#0": "인자",
+            "2ndpass": "2차 패스 스텝 수",
+            "cfg": "CFG 스케일",
+            "denoise": "디노이즈 강도",
+            "edit": "생성 전에 프롬프트를 고침",
+            "extend": "자유 모드 프롬프트를 LLM으로 자동 확장",
+            "faces": "얼굴 복원",
+            "gallery": "만든 이미지를 캐릭터 갤러리에 저장할지",
+            "height": "이미지 높이",
+            "hires": "고해상도 보정(hires fix) 켜기",
+            "model": "대신 쓸 모델",
+            "multimodal": "멀티모달 캡션 사용 (초상화만)",
+            "negative": "네거티브 프롬프트 앞에 붙일 내용",
+            "processing": "LLM이 돌려준 프롬프트를 얼마나 가공할지",
+            "quiet": "만든 이미지를 채팅에 올릴지",
+            "sampler": "대신 쓸 샘플러",
+            "scale": "업스케일 배율",
+            "scheduler": "대신 쓸 스케줄러",
+            "seed": "랜덤 시드",
+            "skip": "CLIP 스킵 레이어 수",
+            "snap": "자동으로 맞춘 크기를 가장 가까운 알려진 해상도로 맞춤 (초상화·배경만)",
+            "steps": "스텝 수",
+            "upscaler": "대신 쓸 업스케일러",
+            "vae": "대신 쓸 VAE 이름",
+            "width": "이미지 너비"
+        },
+        "enums": {
+            "processing": {
+                "minimal": "최소한으로 가공",
+                "standard": "보통으로 가공"
+            }
+        }
+    },
+    "imagine-comfy-workflow": {
+        "h": 6838765430981728,
+        "help": "(워크플로 이름) - ComfyUI로 이미지를 만들 때 쓸 워크플로를 바꿉니다. 예: <pre><code>/imagine-comfy-workflow MyWorkflow</code></pre>",
+        "args": {
+            "#0": "워크플로 이름"
+        }
+    },
+    "imagine-source": {
+        "h": 3805755486860229,
+        "help": "인자를 주면 이미지 생성 소스를 바꿉니다. 예: <code>/imagine-source comfy</code>. 현재 소스를 돌려줍니다.",
+        "returns": "현재 생성 소스 이름",
+        "args": {
+            "#0": "소스 이름"
+        }
+    },
+    "imagine-style": {
+        "h": 39555029228524,
+        "help": "인자를 주면 이미지 생성 스타일을 바꿉니다. 예: <code>/imagine-style MyStyle</code>. 현재 스타일을 돌려줍니다.",
+        "returns": "현재 스타일 이름",
+        "args": {
+            "#0": "스타일 이름"
+        }
+    },
+    "impersonate": {
+        "h": 1810153139253852,
+        "help": "<div>사칭(impersonate) 응답을 생성합니다. 추가 프롬프트를 줄 수 있습니다.</div><div><code>await=true</code>를 주면 사칭이 끝날 때까지 기다린 뒤 넘어갑니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/impersonate What is the meaning of life?</code></pre></li></ul></div>",
+        "args": {
+            "await": "시작된 생성이 끝날 때까지 기다린 뒤 넘어갈지"
+        }
+    },
+    "import": {
+        "h": 2576051230488668,
+        "help": "<div>다른 빠른 답장(Quick Reply)에서 클로저를 하나 이상 가져옵니다.</div><div><code>/let</code>이나 <code>/var</code>로 스코프 변수에 바로 넣은 클로저만 가져옵니다.</div><div><strong>예:</strong><ul><li><pre><code>/import from=LibraryQrSet.FooBar foo |\n/:foo</code></pre></li><li><pre><code>/import from=LibraryQrSet.FooBar\n\tfoo\n\tbar\n|\n/:foo |\n/:bar</code></pre></li><li><pre><code>/import from=LibraryQrSet.FooBar\n\tfoo as x\n\tbar as y\n|\n/:x |\n/:y</code></pre></li></ul></div>",
+        "args": {
+            "#0": "가져올 것 (x 또는 x as y)",
+            "from": "가져올 빠른 답장 (QR세트.QR라벨)"
+        }
+    },
+    "incglobalvar": {
+        "h": 6570791891367520,
+        "help": "<div>전역 변수를 1 늘리고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/incglobalvar score</code></pre></li></ul></div>",
+        "returns": "변수의 새 값"
+    },
+    "incvar": {
+        "h": 4681282745832682,
+        "help": "<div>지역 변수를 1 늘리고 결과를 다음 명령어로 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/incvar score</code></pre></li></ul></div>",
+        "returns": "변수의 새 값"
+    },
+    "inject": {
+        "h": 8761126692235469,
+        "help": "지금 채팅의 LLM 프롬프트에 텍스트를 끼워 넣습니다. 고유한 주입 ID가 필요합니다(안 주면 자동으로 만듦). 위치(position): 메인 프롬프트 \"before\"(앞), \"after\"(뒤), 채팅 안 \"chat\", 숨김 \"none\" (기본값: after). 깊이(depth): 프롬프트에 넣을 깊이 (기본값: 4). 역할(role): 채팅 안에 넣을 때의 역할 (기본값: system). 스캔(scan): 주입 내용을 월드 인포 스캔에 포함 (기본값: false). \"none\" 위치의 숨긴 주입은 프롬프트에 들어가지 않지만 월드 인포 항목을 발동시키는 데 쓸 수 있습니다. 주입 ID를 돌려줍니다.",
+        "returns": "주입 ID",
+        "args": {
+            "depth": "주입 깊이",
+            "ephemeral": "생성이 끝나면 주입을 지움",
+            "filter": "필터를 정하면 그 클로저가 true를 돌려줄 때만 주입함",
+            "id": "주입 ID",
+            "position": "주입 위치",
+            "role": "채팅 안에 넣을 때의 역할",
+            "scan": "주입 내용을 월드 인포 스캔에 포함"
+        }
+    },
+    "input": {
+        "h": 8992729607456108,
+        "help": "<div>주어진 텍스트와 입력칸이 있는 팝업을 띄웁니다. <code>default</code>는 입력칸에 미리 들어갈 값이고, 텍스트 인자는 보여줄 문구입니다.</div><div><strong>예:</strong><ul><li><pre><code>/input default=\"John\" placeholder=\"Enter your name\" tooltip=\"Your display name\" What is your name?</code></pre></li></ul></div>",
+        "returns": "사용자가 입력한 값",
+        "args": {
+            "#0": "보여줄 텍스트",
+            "default": "입력칸에 미리 들어갈 값",
+            "large": "팝업 창을 세로로 크게 띄움 (입력칸 높이는 'rows'로 정해야 함)",
+            "okButton": "확인 버튼 글씨",
+            "onCancel": "취소 버튼을 누르거나 취소로 닫힐 때(Esc 등) 실행할 클로저",
+            "onSuccess": "확인 버튼을 누르거나 확인으로 닫힐 때(Enter 등) 실행할 클로저",
+            "placeholder": "입력칸이 비었을 때 보일 안내 문구",
+            "rows": "입력칸의 줄 수 (보이는 줄)",
+            "tooltip": "입력칸에 마우스를 올렸을 때 보일 문구",
+            "wide": "팝업 창과 입력칸을 가로로 넓게 띄움"
+        }
+    },
+    "instruct": {
+        "h": 6331233656557310,
+        "help": "<div>인스트럭트 모드 템플릿을 이름으로 고릅니다. 인스트럭트 모드가 꺼져 있으면 켭니다. 이름을 안 주면, 인스트럭트 모드가 켜져 있거나 <code>forceGet=true</code>일 때 현재 템플릿을 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/instruct creative</code></pre></li></ul></div>",
+        "returns": "현재 템플릿",
+        "args": {
+            "#0": "인스트럭트 템플릿 이름",
+            "forceGet": "인스트럭트 모드가 꺼져 있어도 이름을 가져옴",
+            "quiet": "템플릿이 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "instruct-off": {
+        "h": 8026601810117548,
+        "help": "인스트럭트 모드를 끕니다"
+    },
+    "instruct-on": {
+        "h": 4533809640518252,
+        "help": "인스트럭트 모드를 켭니다."
+    },
+    "instruct-state": {
+        "h": 125836690420089,
+        "help": "지금 인스트럭트 모드 상태를 가져옵니다. 인자를 주면 그 상태로 정합니다.",
+        "args": {
+            "#0": "인스트럭트 모드 상태"
+        }
+    },
+    "is-mobile": {
+        "h": 3769969746525489,
+        "help": "지금 기기가 모바일이면 true, 아니면 false를 돌려줍니다. <code>{{isMobile}}</code> 매크로와 같습니다.",
+        "returns": "불리언"
+    },
+    "len": {
+        "h": 7770863503641966,
+        "help": "<div>값의 길이를 구해 다음 명령어로 넘깁니다.<ul><li>문자열은 글자 수</li><li>목록과 딕셔너리는 요소 수</li><li>숫자는 자릿수 (부호와 소수점 포함)</li></ul></div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/len Lorem ipsum | /echo</code></pre></li></ul></div>",
+        "returns": "값의 길이"
+    },
+    "let": {
+        "h": 5281471044108120,
+        "help": "<div>지금 스코프에 새 변수를 만듭니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x foo bar | /echo {{var::x}}</code></pre></li><li><pre><code class=\"language-stscript\">/let key=x foo bar | /echo {{var::x}}</code></pre></li><li><pre><code class=\"language-stscript\">/let y</code></pre></li></ul></div>",
+        "returns": "변수 값",
+        "args": {
+            "#1": "변수 값"
+        }
+    },
+    "list-gallery": {
+        "h": 8161949123398200,
+        "help": "현재 캐릭터·그룹 또는 지정한 캐릭터·그룹의 갤러리 이미지 목록을 돌려줍니다.",
+        "returns": "이미지 목록",
+        "args": {
+            "char": "캐릭터 이름",
+            "group": "그룹 이름"
+        }
+    },
+    "listinjects": {
+        "h": 6378859252633575,
+        "help": "지금 채팅의 스크립트 주입을 모두 보여줍니다. 기본으로는 팝업에 보여줍니다. 결과 형식을 바꾸려면 <code>return</code> 인자를 쓰세요.",
+        "returns": "(지정했다면) 스크립트 주입의 JSON 객체",
+        "enums": {
+            "return": {
+                "chat-html": "결과를 채팅 메시지로 보냄 - HTML 표시 가능"
+            }
+        }
+    },
+    "listvar": {
+        "h": 1566725621360887,
+        "help": "등록된 채팅 변수를 보여줍니다. 기본으로는 팝업에 보여줍니다. 결과 형식을 바꾸려면 <code>return</code> 인자를 쓰세요.",
+        "returns": "지역 변수의 JSON 목록",
+        "args": {
+            "scope": "범위로 변수를 거름"
+        },
+        "enums": {
+            "return": {
+                "chat-html": "결과를 채팅 메시지로 보냄 - HTML 표시 가능"
+            },
+            "scope": {
+                "all": "모든 변수",
+                "global": "전역 변수",
+                "local": "지역 변수"
+            }
+        }
+    },
+    "loader-hide": {
+        "h": 8382154666924543,
+        "help": "<div><code>/loader-show</code>로 띄운 로딩 표시를 숨깁니다. 핸들을 안 주면 떠 있는 로딩 표시를 <strong>모두</strong> 숨깁니다.</div><div><strong>예:</strong><pre><code class=\"language-stscript\">/loader-hide handle={{getvar::myLoader}}</code></pre></div>",
+        "returns": "숨긴 로딩 표시가 있으면 true, 없으면 false",
+        "args": {
+            "handle": "/loader-show가 돌려준 핸들 ID. 안 주면 모든 로딩 표시를 숨김"
+        }
+    },
+    "loader-show": {
+        "h": 7120868659046913,
+        "help": "<div>로딩 표시를 직접 띄웁니다. <code>/loader-hide</code>로 숨길 때 쓰는 핸들 ID를 돌려줍니다. 원하는 시점에 정확히 띄우고 숨길 때 씁니다. 여러 개를 겹쳐 띄울 수 있습니다 - 토스트는 각각 뜨지만 화면 가림막은 하나만 생깁니다.</div><div><strong>토스트 방식:</strong><ul><li><code>stoppable</code> - 멈춤 버튼이 있는 토스트 (기본값)</li><li><code>static</code> - 멈춤 버튼이 없는 토스트</li><li><code>none</code> - 토스트 없이 가림막만</li></ul></div><div><code>blocking=false</code>로 하면 화면을 막지 않고 토스트만 띄웁니다. 이미지 캡션이나 생성처럼 뒤에서 도는 작업에 좋습니다.</div><div>멈춤 버튼은 기본으로 <code>stopGeneration()</code>을 부릅니다. 감싼 작업이 생성이 아니라면 멈출 때 실행할 클로저를 따로 줄 수 있습니다.</div><div><strong>예:</strong><pre>\n                    <code class=\"language-stscript\">\n/loader-show message=\"Loading...\" |\n/setvar key=myLoader |\n/some-operation |\n/loader-hide handle={{getvar::myLoader}}\n                    </code>\n                </pre></div>",
+        "returns": "로딩 표시 핸들 ID (/loader-hide에 씀)",
+        "args": {
+            "blocking": "화면을 막는 가림막을 띄울지. false면 막지 않고 토스트만",
+            "message": "토스트 알림에 보일 문구",
+            "onHide": "로딩 표시가 숨겨질 때 실행할 클로저 (멈춤은 해당 안 됨)",
+            "onStop": "멈춤 버튼을 누르면 실행할 클로저",
+            "slug": "로딩 표시의 고유 이름 (코드나 CSS로 찾기 쉽게)",
+            "stopTooltip": "멈춤 버튼에 마우스를 올렸을 때 보일 문구 (toast=stoppable일 때만)",
+            "title": "토스트 알림 제목 (생략 가능)",
+            "toast": "토스트 방식: stoppable(멈춤 버튼 있음), static(버튼 없음), none(토스트 없음)"
+        },
+        "enums": {
+            "toast": {
+                "none": "토스트를 띄우지 않음",
+                "static": "멈춤 버튼 없는 토스트",
+                "stoppable": "멈춤 버튼 있는 토스트 (기본값)"
+            }
+        }
+    },
+    "loader-stop": {
+        "h": 5751472993633136,
+        "help": "<div>지정한 로딩 표시에 멈춤을 실행합니다. 사용자가 멈춤 버튼을 누른 것과 같습니다. <code>/loader-hide</code>와 달리 핸들을 꼭 줘야 합니다 - 어떤 걸 멈출지 지정하세요.</div><div><strong>예:</strong><pre><code class=\"language-stscript\">/loader-stop handle={{getvar::myLoader}}</code></pre></div>",
+        "returns": "멈춘 로딩 표시가 있으면 true, 없으면 false",
+        "args": {
+            "handle": "/loader-show가 돌려준 핸들 ID"
+        }
+    },
+    "loader-wrap": {
+        "h": 6498175616632848,
+        "help": "<div>클로저를 실행하는 동안 로딩 가림막과 토스트 알림(선택)을 띄웁니다. 기본으로는 클로저가 끝날 때까지 화면 조작을 막습니다. 여러 개를 겹쳐 띄울 수 있습니다 - 토스트는 각각 뜨지만 가림막은 하나만 생깁니다.</div><div><strong>토스트 방식:</strong><ul><li><code>stoppable</code> - 멈춤 버튼이 있는 토스트 (기본값)</li><li><code>static</code> - 멈춤 버튼이 없는 토스트</li><li><code>none</code> - 토스트 없이 가림막만</li></ul></div><div><code>blocking=false</code>로 하면 화면을 막지 않고 토스트만 띄웁니다. 이미지 캡션이나 생성처럼 뒤에서 도는 작업에 좋습니다.</div><div>멈춤 버튼은 기본으로 <code>stopGeneration()</code>을 부릅니다. 감싼 작업이 생성이 아니라면 멈출 때 실행할 클로저를 따로 줄 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/loader-wrap message=\"Generating summary...\" {: /gen Summary of the last message | /echo Done :}</code></pre></li><li><pre><code class=\"language-stscript\">/loader-wrap blocking=false message=\"Captioning...\" {: /caption :}</code></pre></li><li><pre><code class=\"language-stscript\">/loader-wrap toast=stoppable onStop={: /echo \"Stopped by user\" :} {: /delay 10000 :}</code></pre></li></ul></div>",
+        "returns": "클로저 실행 결과",
+        "args": {
+            "#0": "로딩 표시 중에 실행할 클로저",
+            "blocking": "화면을 막는 가림막을 띄울지. false면 막지 않고 토스트만",
+            "message": "토스트 알림에 보일 문구",
+            "onStop": "멈춤 버튼을 누르면 실행할 클로저. 안 주면 기본 멈춤 동작",
+            "slug": "로딩 표시의 고유 이름 (코드나 CSS로 찾기 쉽게)",
+            "stopTooltip": "멈춤 버튼에 마우스를 올렸을 때 보일 문구 (toast=stoppable일 때만)",
+            "title": "토스트 알림 제목 (생략 가능)",
+            "toast": "토스트 방식: stoppable(멈춤 버튼 있음), static(버튼 없음), none(토스트 없음)"
+        },
+        "enums": {
+            "toast": {
+                "none": "토스트를 띄우지 않음",
+                "static": "멈춤 버튼 없는 토스트",
+                "stoppable": "멈춤 버튼 있는 토스트 (기본값)"
+            }
+        }
+    },
+    "lockbg": {
+        "h": 7403865005020302,
+        "help": "지금 채팅의 배경을 고정합니다"
+    },
+    "log": {
+        "h": 1386621439087035,
+        "help": "<div>값의 로그를 구해 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/log i</code></pre></li></ul></div>",
+        "returns": "값의 로그"
+    },
+    "lower": {
+        "h": 8196406886251071,
+        "help": "주어진 문자열을 소문자로 바꿉니다.",
+        "returns": "소문자 문자열"
+    },
+    "match": {
+        "h": 1696533774118131,
+        "help": "<div>주어진 텍스트에서 정규식에 맞는 부분을 가져옵니다.</div><div>그룹 배열을 돌려줍니다 (첫 번째 그룹은 맞은 전체). 정규식에 전역 플래그(<code>/g</code>)가 있으면 맞은 것마다 배열을 하나씩 담은 중첩 배열을 돌려줍니다. 맞는 게 없으면 전역일 때는 <code>[]</code>, 아니면 빈 문자열을 돌려줍니다.</div><div><strong>예:</strong><pre><code class=\"language-stscript\">/let x color_green green lamp color_blue                                                                            ||</code></pre><pre><code class=\"language-stscript\">/match pattern=\"green\" {{var::x}}            | /echo  |/# [ \"green\" ]                                               ||</code></pre><pre><code class=\"language-stscript\">/match pattern=\"color_(\\w+)\" {{var::x}}      | /echo  |/# [ \"color_green\", \"green\" ]                                ||</code></pre><pre><code class=\"language-stscript\">/match pattern=\"/color_(\\w+)/g\" {{var::x}}   | /echo  |/# [ [ \"color_green\", \"green\" ], [ \"color_blue\", \"blue\" ] ]  ||</code></pre><pre><code class=\"language-stscript\">/match pattern=\"orange\" {{var::x}}           | /echo  |/#                                                           ||</code></pre><pre><code class=\"language-stscript\">/match pattern=\"/orange/g\" {{var::x}}        | /echo  |/# []                                                        ||</code></pre></div>",
+        "returns": "맞은 것마다의 그룹 배열",
+        "args": {
+            "#0": "검사할 텍스트",
+            "pattern": "찾을 패턴"
+        }
+    },
+    "max": {
+        "h": 3157268644901919,
+        "help": "<div>값들 중 가장 큰 값을 다음 명령어로 넘깁니다.</div><div>변수 이름을 쓸 수 있고, 숫자와 변수(따옴표로 감쌈)로 된 JSON 배열도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/max 10 i 30 j</code></pre></li><li><pre><code class=\"language-stscript\">/max [\"count\", 15, 2, \"i\"]</code></pre></li></ul></div>",
+        "returns": "값들 중 최댓값",
+        "args": {
+            "#0": "최댓값을 찾을 값들"
+        }
+    },
+    "member-add": {
+        "h": 748943090885099,
+        "help": "<div>그룹 채팅에 새 멤버를 추가합니다.</div><div><strong>예:</strong><ul><li><pre><code>/member-add John Doe</code></pre></li></ul></div>"
+    },
+    "member-count": {
+        "h": 2183685925270281,
+        "help": "그룹 채팅 목록에 있는 멤버 수를 돌려줍니다."
+    },
+    "member-disable": {
+        "h": 2906516891664090,
+        "help": "그룹 멤버가 답장 차례로 뽑히지 않게 합니다."
+    },
+    "member-down": {
+        "h": 868712241771179,
+        "help": "그룹 채팅 목록에서 멤버를 한 칸 아래로 옮깁니다."
+    },
+    "member-enable": {
+        "h": 1461204855987870,
+        "help": "그룹 멤버가 다시 답장 차례로 뽑히게 합니다."
+    },
+    "member-get": {
+        "h": 349947190768127,
+        "help": "그룹 멤버의 이름, 순서, ID, 아바타 중 하나를 가져옵니다.",
+        "args": {
+            "#0": "멤버 번호(0부터), 이름 또는 아바타",
+            "field": "이름, 순서, ID, 아바타 중 무엇을 가져올지"
+        },
+        "enums": {
+            "field": {
+                "avatar": "캐릭터 아바타",
+                "id": "캐릭터 번호",
+                "index": "그룹 멤버 순서",
+                "name": "캐릭터 이름"
+            }
+        }
+    },
+    "member-peek": {
+        "h": 8400185456733884,
+        "help": "<div>채팅을 바꾸지 않고 그룹 멤버의 캐릭터 카드를 봅니다.</div><div><strong>예:</strong><ul><li><pre><code>/peek Gloria</code></pre>\"Gloria\"라는 캐릭터의 카드를 보여줍니다.</li></ul></div>"
+    },
+    "member-remove": {
+        "h": 4232373593796606,
+        "help": "<div>그룹 채팅에서 멤버를 뺍니다.</div><div><strong>예:</strong><ul><li><pre><code>/member-remove 2</code></pre><pre><code>/member-remove John Doe</code></pre></li></ul></div>"
+    },
+    "member-up": {
+        "h": 8469973886091212,
+        "help": "그룹 채팅 목록에서 멤버를 한 칸 위로 옮깁니다."
+    },
+    "message-name": {
+        "h": 4233354211193328,
+        "help": "<div>메시지를 보낸 사람의 이름을 원하는 이름으로 바꿉니다. 이름을 안 주면 현재 이름만 가져옵니다. 번호를 안 주면 마지막 메시지를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/message-name | /echo</code></pre>마지막 메시지를 보낸 사람 이름을 보여줍니다.</li><li><pre><code>/message-name at=-2 \"Chloe\"</code></pre>아래에서 세 번째 메시지를 \"Chloe\"가 보낸 것으로 바꿉니다.</li></ul></div>",
+        "returns": "메시지 보낸 사람 이름",
+        "args": {
+            "#0": "페르소나 이름, 캐릭터 이름, 또는 고유 식별자(아바타 키)",
+            "at": "바꿀 메시지 ID (메시지 ID와 같은 번호). 안 주면 마지막 메시지.\n음수도 되고 보통의 '깊이'처럼 동작합니다. 예를 들어 -1이면 마지막 메시지 바로 앞 메시지를 바꿉니다. 0은 안 됩니다."
+        }
+    },
+    "message-role": {
+        "h": 838241686052253,
+        "help": "<div>메시지를 보낸 쪽의 역할을 원하는 역할로 바꿉니다. 역할을 안 주면 현재 역할만 가져옵니다. 번호를 안 주면 마지막 메시지를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/message-role | /echo</code></pre>마지막 메시지를 보낸 쪽의 역할을 보여줍니다.</li><li><pre><code>/message-role at=-2 assistant</code></pre>아래에서 세 번째 메시지를 assistant가 보낸 것으로 바꿉니다.</li></ul></div>",
+        "returns": "메시지 보낸 쪽의 역할",
+        "args": {
+            "#0": "정할 역할 (user, assistant, system)",
+            "at": "바꿀 메시지 ID (메시지 ID와 같은 번호). 안 주면 마지막 메시지.\n음수도 되고 보통의 '깊이'처럼 동작합니다. 예를 들어 -1이면 마지막 메시지 바로 앞 메시지를 바꿉니다. 0은 안 됩니다."
+        }
+    },
+    "messages": {
+        "h": 6193554903203548,
+        "help": "<div>지정한 메시지나 메시지 범위를 문자열로 돌려줍니다.</div><div>숨긴 메시지를 빼려면 <code>hidden=off</code>를 쓰세요.</div><div>역할로 거르려면 <code>role</code>을 쓰세요. 값: system, assistant, user.</div><div><strong>예:</strong><ul><li><pre><code>/messages 10</code></pre>10번 메시지를 돌려줍니다.</li><li><pre><code>/messages names=on 5-10</code></pre>5번부터 10번까지 보낸 사람 이름과 함께 돌려줍니다.</li></ul></div>",
+        "returns": "지정한 메시지(또는 범위)의 문자열",
+        "args": {
+            "#0": "메시지 번호(0부터) 또는 범위",
+            "hidden": "숨긴 메시지도 포함",
+            "names": "보낸 사람 이름을 보여줌",
+            "role": "역할로 메시지를 거름"
+        }
+    },
+    "min": {
+        "h": 4206333969363866,
+        "help": "<div>값들 중 가장 작은 값을 다음 명령어로 넘깁니다.</div><div>변수 이름을 쓸 수 있고, 숫자와 변수(따옴표로 감쌈)로 된 JSON 배열도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/min 10 i 30 j</code></pre></li><li><pre><code class=\"language-stscript\">/min [\"count\", 15, 2, \"i\"]</code></pre></li></ul></div>",
+        "returns": "값들 중 최솟값",
+        "args": {
+            "#0": "최솟값을 찾을 값들"
+        }
+    },
+    "mod": {
+        "h": 1653866868494771,
+        "help": "<div>두 값을 나눈 나머지를 구해 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/mod i 2</code></pre></li></ul></div>",
+        "returns": "나머지",
+        "args": {
+            "#0": "나뉠 수",
+            "#1": "나누는 수"
+        }
+    },
+    "model": {
+        "h": 5266986687877495,
+        "help": "현재 API의 모델을 정합니다. 인자가 없으면 현재 모델 이름을 돌려줍니다.",
+        "returns": "현재 모델",
+        "args": {
+            "#0": "모델 이름",
+            "quiet": "모델이 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "movingui": {
+        "h": 6137052675885059,
+        "help": "MovingUI 프리셋을 이름으로 적용합니다",
+        "args": {
+            "#0": "이름"
+        }
+    },
+    "mul": {
+        "h": 4990178441344505,
+        "help": "<div>값들을 모두 곱해서 결과를 다음 명령어로 넘깁니다.</div><div>변수 이름을 쓸 수 있고, 숫자와 변수(따옴표로 감쌈)로 된 JSON 배열도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/mul 10 i 30 j</code></pre></li><li><pre><code class=\"language-stscript\">/mul [\"count\", 15, 2, \"i\"]</code></pre></li></ul></div>",
+        "returns": "값들의 곱",
+        "args": {
+            "#0": "곱할 값들"
+        }
+    },
+    "newchat": {
+        "h": 1730920911560287,
+        "help": "현재 캐릭터와 새 채팅을 시작합니다",
+        "args": {
+            "delete": "지금 채팅을 지움"
+        }
+    },
+    "note": {
+        "h": 3979946006339502,
+        "help": "<div>값을 주면 지금 채팅의 작가 노트(Author's Note)를 정하고, 현재 노트를 돌려줍니다.</div>",
+        "returns": "현재 작가 노트",
+        "args": {
+            "#0": "텍스트"
+        }
+    },
+    "note-depth": {
+        "h": 5213289804913250,
+        "help": "<div>값을 주면 채팅 안에 넣을 작가 노트의 깊이를 정하고, 현재 깊이를 돌려줍니다.</div>",
+        "returns": "현재 작가 노트 깊이",
+        "args": {
+            "#0": "숫자"
+        }
+    },
+    "note-frequency": {
+        "h": 3117355097328039,
+        "help": "<div>값을 주면 작가 노트를 넣는 빈도를 정하고, 현재 빈도를 돌려줍니다.</div>",
+        "returns": "현재 작가 노트 삽입 빈도",
+        "args": {
+            "#0": "숫자"
+        }
+    },
+    "note-position": {
+        "h": 8074015982550478,
+        "help": "<div>값을 주면 작가 노트 위치를 정하고, 현재 위치를 돌려줍니다.</div>",
+        "returns": "현재 작가 노트 삽입 위치",
+        "args": {
+            "#0": "위치"
+        }
+    },
+    "note-role": {
+        "h": 8269067286311772,
+        "help": "<div>값을 주면 채팅 안에 넣을 작가 노트의 역할(role)을 정하고, 현재 역할을 돌려줍니다.</div>",
+        "returns": "현재 작가 노트 삽입 역할",
+        "args": {
+            "#0": "역할"
+        }
+    },
+    "panels": {
+        "h": 8643728242090548,
+        "help": "UI 패널을 켜고 끕니다"
+    },
+    "parser-flag": {
+        "h": 5336589430609128,
+        "help": "파서 플래그를 정합니다.",
+        "args": {
+            "#0": "바꿀 파서 플래그",
+            "#1": "정할 파서 플래그 상태"
+        },
+        "enums": {
+            "#0": {
+                "REPLACE_GETVAR": "{{getvar::}}와 {{getglobalvar::}} 매크로를 모두 스코프 변수로 바꿔서 매크로가 두 번 치환되는 것을 막습니다.",
+                "STRICT_ESCAPING": "모든 구분 기호를 역슬래시로 이스케이프할 수 있고, 역슬래시 자체도 이스케이프할 수 있게 합니다."
+            }
+        }
+    },
+    "pass": {
+        "h": 6981903764116590,
+        "help": "<div><pre><span class=\"monospace\">/pass (텍스트)</span> – 텍스트를 파이프로 다음 명령어에 넘깁니다.</pre></div><div><strong>예:</strong><ul><li><pre><code>/pass Hello world</code></pre></li></ul></div>",
+        "returns": "준 값 그대로"
+    },
+    "persona-create": {
+        "h": 1117218704926822,
+        "help": "<div>지정한 속성으로 새 페르소나를 만듭니다. 만든 페르소나의 아바타 키를 돌려줍니다.</div><div><strong>꼭 줘야 하는 인자:</strong><ul><li><code>name</code> – 페르소나에 보일 이름</li></ul></div><div><strong>아바타 참고:</strong> <code>avatar</code>에는 파일 선택 창을 여는 <code>prompt</code>, 실리태번 안의 파일 경로, base64 데이터 URL을 넣을 수 있습니다. <code>/imagine</code>의 결과를 넣어도 됩니다. 안 주면 기본 아바타를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-create name=\"Alice\" description=\"A curious adventurer\"</code></pre></li><li><pre><code>/persona-create name=\"Bob\" avatar=prompt lorebook=\"detective_lore\" select=false</code></pre></li><li><pre><code>/imagine portrait of an elf | /persona-create name=\"Elf\" avatar=\"{{pipe}}\"</code></pre></li></ul></div>",
+        "returns": "만든 페르소나의 아바타 키(고유 식별자)",
+        "args": {
+            "avatar": "아바타 이미지. \"prompt\"면 파일 선택 창을 열고, 실리태번 안의 파일 경로나 base64 데이터 URL도 됩니다. /imagine의 결과도 됩니다.",
+            "avatarPromptResize": "올릴 때 아바타 자르기 창을 보일지. 설정에서 \"아바타 크기 조절 안 함\"이 켜져 있으면 무시됩니다.",
+            "description": "페르소나 설명 (AI에게 맥락으로 보내짐)",
+            "descriptionDepth": "페르소나 설명의 깊이 (위치가 \"atDepth\"일 때)",
+            "descriptionPosition": "프롬프트에서 페르소나 설명을 넣을 위치",
+            "descriptionRole": "페르소나 설명의 역할 (위치가 \"atDepth\"일 때)",
+            "lorebook": "이 페르소나에 붙일 로어북(월드 인포) 이름",
+            "name": "페르소나 이름",
+            "select": "만든 뒤 바로 이 페르소나를 고를지",
+            "title": "페르소나 표시용 제목 (AI에게는 안 보내고 화면에만 보임)"
+        },
+        "enums": {
+            "avatar": {
+                "User Avatars/...": "사용자 아바타 경로",
+                "assets/...": "에셋 파일 경로",
+                "backgrounds/...": "배경 이미지 경로",
+                "characters/...": "캐릭터 아바타 경로 (예: characters/Name.png)",
+                "prompt": "파일 선택 창을 열어 이미지 고르기",
+                "user/images/...": "사용자 이미지 경로"
+            },
+            "descriptionPosition": {
+                "atDepth": "지정한 깊이에 (descriptionDepth와 descriptionRole 사용)",
+                "bottomAN": "작가 노트 아래",
+                "inPrompt": "프롬프트 안 (기본값)",
+                "none": "없음 (넣지 않음)",
+                "topAN": "작가 노트 위"
+            }
+        }
+    },
+    "persona-delete": {
+        "h": 3430803306348060,
+        "help": "<div>페르소나와 그 아바타를 지웁니다.</div><div><code>persona</code> 인자를 안 주면 지금 쓰는 페르소나를 지웁니다.</div><div><strong>⚠️ 주의:</strong> 되돌릴 수 없습니다. 페르소나에 딸린 데이터가 모두 사라집니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-delete</code></pre>지금 페르소나를 지웁니다 (확인 창이 뜸).</li><li><pre><code>/persona-delete persona=\"Bob\" silent=true</code></pre>확인 없이 Bob을 지웁니다.</li></ul></div>",
+        "returns": "지웠으면 true, 아니면 false",
+        "args": {
+            "persona": "페르소나 이름 또는 아바타 키. 안 주면 지금 쓰는 페르소나",
+            "silent": "확인 창을 건너뜀"
+        }
+    },
+    "persona-duplicate": {
+        "h": 8365140452976342,
+        "help": "<div>페르소나를 데이터와 아바타까지 통째로 복제합니다. 새 페르소나의 아바타 키를 돌려줍니다.</div><div>복제한 뒤 이름이나 내용을 바꾸려면 <code>/persona-update</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code>/persona-duplicate</code></pre>지금 쓰는 페르소나를 복제합니다.</li><li><pre><code>/persona-duplicate persona=\"Alice\" select=true</code></pre>Alice를 복제하고 새 페르소나를 고릅니다.</li><li><pre><code>/persona-duplicate | /persona-update persona=\"{{pipe}}\" name=\"Clone\"</code></pre>지금 페르소나를 복제한 뒤 복제본 이름을 바꿉니다.</li></ul></div>",
+        "returns": "복제한 페르소나의 아바타 키(고유 식별자)",
+        "args": {
+            "persona": "페르소나 이름 또는 아바타 키. 안 주면 지금 쓰는 페르소나",
+            "select": "복제한 뒤 새 페르소나를 고를지"
+        }
+    },
+    "persona-get": {
+        "h": 3509841892476901,
+        "help": "<div>페르소나 데이터를 가져옵니다. 전체를 JSON으로 받거나 특정 항목 값만 받을 수 있습니다.</div><div><code>persona</code> 인자를 안 주면 지금 쓰는 페르소나를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-get field=description | /echo</code></pre>지금 페르소나의 설명을 보여줍니다.</li><li><pre><code>/persona-get persona=\"Alice\" field=name</code></pre>Alice 페르소나의 이름을 돌려줍니다.</li><li><pre><code>/persona-get return=object | /json-get key=avatar</code></pre>지금 페르소나 전체를 객체로 받은 뒤 아바타 키만 꺼냅니다.</li></ul></div>",
+        "returns": "페르소나 데이터(JSON) 또는 특정 항목 값",
+        "args": {
+            "field": "가져올 항목. 안 주면 페르소나 전체를 JSON으로 돌려줌",
+            "persona": "페르소나 이름 또는 아바타 키. 안 주면 지금 쓰는 페르소나",
+            "return": "결과를 돌려받을 방식"
+        },
+        "enums": {
+            "field": {
+                "avatar": "아바타 파일 이름 (고유 키)",
+                "connections": "연결된 캐릭터·그룹 (배열)",
+                "default": "기본 페르소나인지",
+                "depth": "설명 깊이",
+                "description": "페르소나 설명",
+                "lorebook": "붙은 로어북 이름",
+                "name": "페르소나 이름",
+                "position": "설명 위치 (숫자)",
+                "role": "설명 역할 (숫자)",
+                "title": "표시용 제목"
+            },
+            "return": {
+                "console": "결과를 콘솔에 기록 (가능하면 객체로)",
+                "none": "돌려주지 않음",
+                "object": "객체(또는 배열)로 다음 명령어에 넘김",
+                "pipe": "다음 명령어에 넘김",
+                "popup-html": "팝업으로 보여줌 - HTML 표시 가능",
+                "toast-html": "토스트 알림으로 보여줌 - HTML 표시 가능"
+            }
+        }
+    },
+    "persona-lock": {
+        "h": 1813597982304811,
+        "help": "<div>지금 페르소나를 채팅이나 캐릭터에 고정하거나 기본 페르소나로 정합니다(또는 풉니다). 값을 안 주면 고정 상태를 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-lock on</code></pre>페르소나를 이 채팅에 고정합니다.</li><li><pre><code>/persona-lock type=character on</code></pre>페르소나를 현재 캐릭터에 고정합니다.</li><li><pre><code>/persona-lock type=default on</code></pre>새 채팅의 기본 페르소나로 정합니다.</li><li><pre><code>/persona-lock</code></pre>페르소나가 이 채팅에 고정됐는지 돌려줍니다.</li></ul></div>",
+        "returns": "지정한 종류의 현재 고정 상태",
+        "args": {
+            "#0": "상태",
+            "type": "고정 종류 (어디에 고정할지)"
+        },
+        "enums": {
+            "type": {
+                "character": "이 페르소나를 지금 고른 캐릭터에 고정합니다. 설정이 켜져 있으면 한 캐릭터에 여러 페르소나를 고정할 수 있습니다.",
+                "chat": "페르소나를 지금 채팅에 고정합니다.",
+                "default": "이 페르소나를 모든 새 채팅의 기본 페르소나로 정합니다."
+            }
+        }
+    },
+    "persona-set": {
+        "h": 7525625713132658,
+        "help": "<div>있는 페르소나를 이름이나 아바타 키로 고르거나, 임시 사용자 이름을 정합니다.</div><div>맞는 페르소나가 있으면 그 이름과 아바타로 바뀝니다. 없으면(\"all\"이나 \"temp\" 모드일 때) 보이는 이름만 잠시 바뀝니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-set Alice</code></pre>\"Alice\" 페르소나를 고르고, 없으면 이름만 \"Alice\"로 바꿉니다.</li><li><pre><code>/persona-set mode=lookup Alice</code></pre>\"Alice\" 페르소나가 있을 때만 고릅니다.</li></ul></div>",
+        "args": {
+            "#0": "페르소나 이름",
+            "mode": "페르소나를 고르는 방식"
+        },
+        "enums": {
+            "mode": {
+                "all": "페르소나를 먼저 찾고, 없으면 임시 이름으로",
+                "lookup": "있는 페르소나만 찾음",
+                "temp": "임시 이름만 정함 (페르소나는 안 찾음)"
+            }
+        }
+    },
+    "persona-sync": {
+        "h": 6371638054948394,
+        "help": "<div>지금 채팅의 사용자 메시지에 사용자 페르소나(이름과 아바타)를 맞춥니다.</div><div><code>from</code>을 주면 그 페르소나 이름의 메시지만 맞춥니다. 한 채팅에서 여러 페르소나를 썼을 때 좋습니다.</div><div><code>quiet</code>를 <code>false</code>로 하면 맞추기 전에 확인 창이 뜹니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-sync</code></pre> - 사용자 메시지 전부</li><li><pre><code>/persona-sync 5</code></pre> - 5번 메시지만</li><li><pre><code>/persona-sync 0-10</code></pre> - 0번부터 10번까지</li><li><pre><code>/persona-sync from=OldPersona 0-20</code></pre> - 0~20번 중 이름이 \"OldPersona\"인 메시지만</li><li><pre><code>/persona-sync quiet=false</code></pre> - 확인 창을 띄우고 전부</li><li><pre><code>/persona-sync from=TempName quiet=false 5-15</code></pre> - 확인 창을 띄우고 5~15번 중 이름이 \"TempName\"인 메시지만</li></ul></div>",
+        "args": {
+            "#0": "메시지 번호(0부터) 또는 범위. 안 주면 사용자 메시지 전부",
+            "from": "이 페르소나 이름의 메시지만 맞춤",
+            "quiet": "확인 창을 띄우지 않음"
+        }
+    },
+    "persona-update": {
+        "h": 378139793631086,
+        "help": "<div>있는 페르소나의 속성을 바꿉니다. 준 항목만 바뀌고 나머지는 그대로입니다.</div><div><code>persona</code> 인자를 안 주면 지금 쓰는 페르소나를 바꿉니다.</div><div><strong>예:</strong><ul><li><pre><code>/persona-update description=\"An updated description\"</code></pre>지금 페르소나의 설명을 바꿉니다.</li><li><pre><code>/persona-update persona=\"Alice\" name=\"Alice 2.0\" descriptionPosition=atDepth descriptionDepth=3</code></pre>Alice의 이름을 바꾸고 설명을 깊이 3에 넣게 합니다.</li><li><pre><code>/imagine portrait | /persona-update avatar=\"{{pipe}}\"</code></pre>이미지를 만들어 지금 페르소나의 아바타로 씁니다.</li></ul></div>",
+        "returns": "바꾼 페르소나의 아바타 키",
+        "args": {
+            "avatar": "아바타 이미지. \"prompt\"면 파일 선택 창을 열고, 실리태번 안의 파일 경로나 base64 데이터 URL도 됩니다. /imagine의 결과도 됩니다.",
+            "avatarPromptResize": "올릴 때 아바타 자르기 창을 보일지. 설정에서 \"아바타 크기 조절 안 함\"이 켜져 있으면 무시됩니다.",
+            "description": "페르소나 설명 (AI에게 맥락으로 보내짐)",
+            "descriptionDepth": "페르소나 설명의 깊이 (위치가 \"atDepth\"일 때)",
+            "descriptionPosition": "프롬프트에서 페르소나 설명을 넣을 위치",
+            "descriptionRole": "페르소나 설명의 역할 (위치가 \"atDepth\"일 때)",
+            "lorebook": "이 페르소나에 붙일 로어북(월드 인포) 이름",
+            "name": "페르소나 이름",
+            "persona": "페르소나 이름 또는 아바타 키. 안 주면 지금 쓰는 페르소나",
+            "title": "페르소나 표시용 제목 (AI에게는 안 보내고 화면에만 보임)"
+        },
+        "enums": {
+            "avatar": {
+                "User Avatars/...": "사용자 아바타 경로",
+                "assets/...": "에셋 파일 경로",
+                "backgrounds/...": "배경 이미지 경로",
+                "characters/...": "캐릭터 아바타 경로 (예: characters/Name.png)",
+                "prompt": "파일 선택 창을 열어 이미지 고르기",
+                "user/images/...": "사용자 이미지 경로"
+            },
+            "descriptionPosition": {
+                "atDepth": "지정한 깊이에 (descriptionDepth와 descriptionRole 사용)",
+                "bottomAN": "작가 노트 아래",
+                "inPrompt": "프롬프트 안 (기본값)",
+                "none": "없음 (넣지 않음)",
+                "topAN": "작가 노트 위"
+            }
+        }
+    },
+    "pick-icon": {
+        "h": 7700645810497544,
+        "help": "<div>쓸 수 있는 Font Awesome 아이콘을 모두 보여주는 팝업을 열고, 고른 아이콘 이름을 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/pick-icon |\n/if left={{pipe}} rule=eq right=false\n\telse={: /echo chosen icon: \"{{pipe}}\" :}\n\t{: /echo cancelled icon selection :}\n|</code></pre></li></ul></div>",
+        "returns": "고른 아이콘 이름, 취소하면 false"
+    },
+    "pm-render": {
+        "h": 1506014849469779,
+        "help": "프롬프트 관리자 화면을 다시 그립니다. 슬래시 명령어로 프롬프트 항목을 바꾼 뒤 그 변화를 프롬프트 관리자 화면에서 보고 싶을 때 쓰세요.",
+        "args": {
+            "refresh": "다시 그리기 전에 생성을 시험 실행(dry run)해서 토큰 수를 새로 계산함"
+        }
+    },
+    "popup": {
+        "h": 5759195295013352,
+        "help": "<div>지정한 텍스트와 버튼이 있는 팝업을 띄우고 답을 기다립니다. 팝업 텍스트를 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/popup large=on wide=on okButton=\"Confirm\" Please confirm this action.</code></pre></li><li><pre><code>/popup okButton=\"Left\" cancelButton=\"Right\" result=true Do you want to go left or right? | /echo 0 means right, 1 means left. Choice: {{pipe}}</code></pre></li></ul></div>",
+        "returns": "팝업 텍스트",
+        "args": {
+            "#0": "팝업 텍스트",
+            "cancelButton": "취소 버튼 글씨",
+            "large": "큰 팝업",
+            "okButton": "확인 버튼 글씨",
+            "result": "켜면 팝업 텍스트 대신 결과(정수)를 돌려줌. 확인은 1, 취소 버튼은 0, 그냥 닫으면 빈 문자열",
+            "scroll": "내용을 세로로 스크롤할 수 있게 함",
+            "tooltip": "팝업 내용에 마우스를 올렸을 때 보일 문구",
+            "transparent": "투명한 팝업",
+            "wide": "넓은 팝업",
+            "wider": "더 넓은 팝업"
+        }
+    },
+    "pow": {
+        "h": 8693544018870558,
+        "help": "<div>거듭제곱을 구해 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/pow i 2</code></pre></li></ul></div>",
+        "returns": "거듭제곱 결과",
+        "args": {
+            "#0": "밑",
+            "#1": "지수"
+        }
+    },
+    "preset": {
+        "h": 6911821635750533,
+        "help": "<div>현재 API의 프리셋을 이름으로 고릅니다. 이름을 안 주면 현재 프리셋을 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/preset myPreset</code></pre></li><li><pre><code>/preset</code></pre></li></ul></div>",
+        "returns": "현재 프리셋",
+        "args": {
+            "#0": "이름"
+        }
+    },
+    "profile": {
+        "h": 2120630589568814,
+        "help": "연결 프로필을 바꿉니다. 인자가 없으면 현재 프로필 이름을 돌려줍니다. 프로필을 끄려면 <code>&lt;None&gt;</code>을 쓰세요.",
+        "returns": "프로필 이름",
+        "args": {
+            "#0": "연결 프로필 이름",
+            "await": "프로필이 다 적용될 때까지 기다린 뒤 끝냄",
+            "timeout": "API 연결을 기다릴 최대 시간(밀리초). 0이면 기다리지 않음. await=true일 때만 쓰입니다."
+        }
+    },
+    "profile-create": {
+        "h": 2813887490277131,
+        "help": "지금 설정으로 새 연결 프로필을 만듭니다.",
+        "returns": "새 프로필 이름",
+        "args": {
+            "#0": "새 연결 프로필 이름"
+        }
+    },
+    "profile-genstream": {
+        "h": 1009454462914177,
+        "help": "<div>연결 관리자(Connection Manager)로 글을 생성하면서 스트리밍 창에 보여줍니다. 추론(생각) 과정과 본문이 생성되는 모습이 실시간으로 보입니다.</div><div>연결 관리자 확장이 있어야 합니다. 지금 선택된 프로필이나 profile= 인자로 준 프로필을 씁니다.</div><div>reasoning=true를 주면 결과에 추론 내용을 서식(추론 템플릿)에 맞춰 넣습니다. 나중에 /reasoning-parse로 다시 나눌 수 있습니다.</div><div>delay로 창이 자동으로 닫히는 시간을 정합니다: 숫자(밀리초), \"infinite\", 또는 음수면 직접 닫을 때까지 열어 둡니다. 다 끝나면 초록 불이 켜집니다.</div><div>멈춤 버튼은 기본으로 보입니다(stop=true). 누르면 생성을 멈추고 그때까지 나온 내용을 돌려줍니다. stop=false로 버튼을 숨길 수 있습니다.</div><div>멈췄을 때나 끝났을 때 할 일은 onStop, onComplete 클로저로 정합니다.</div><div>예: <pre><code>/profile-genstream profile=my-profile-id reasoning=true Summarize the following text</code></pre></div><div>창을 계속 열어 두는 예: <pre><code>/profile-genstream delay=infinite Tell me a story</code></pre></div><div>멈춤 처리를 직접 정하는 예: <pre><code>/profile-genstream onStop={: /echo \"Generation stopped!\" :} Tell me a story</code></pre></div>",
+        "returns": "생성된 텍스트",
+        "args": {
+            "#0": "프롬프트",
+            "completed": "생성이 끝났을 때 바꿀 제목",
+            "delay": "생성이 끝난 뒤 창이 닫히기까지 시간(밀리초). \"infinite\"나 음수면 직접 닫을 때까지 유지",
+            "generating": "생성 중에 보일 제목",
+            "length": "API 응답 길이(토큰)",
+            "lock": "생성 중에 입력을 막음",
+            "onComplete": "생성이 잘 끝나면 실행할 클로저",
+            "onStop": "멈춤 버튼을 누르면 실행할 클로저 (요청 중단과 함께)",
+            "profile": "생성에 쓸 연결 프로필 ID",
+            "reasoning": "결과에 추론 내용을 서식에 맞춰 넣음",
+            "stop": "스트리밍 창에 멈춤 버튼을 보여줌 (누르면 생성 중단)",
+            "system": "맨 앞에 넣을 시스템 프롬프트"
+        },
+        "enums": {
+            "delay": {
+                "infinite": "직접 닫을 때까지 스트리밍 창을 열어 둠"
+            }
+        }
+    },
+    "profile-get": {
+        "h": 5015706528343012,
+        "help": "연결 프로필의 세부 내용을 가져옵니다. 인자가 없으면 지금 선택된 프로필을 돌려줍니다.",
+        "returns": "선택한 프로필 객체",
+        "args": {
+            "#0": "연결 프로필 이름"
+        }
+    },
+    "profile-list": {
+        "h": 4380579111130199,
+        "help": "연결 프로필 이름을 모두 돌려줍니다.",
+        "returns": "프로필 이름 목록"
+    },
+    "profile-update": {
+        "h": 6515501771908832,
+        "help": "선택된 연결 프로필을 지금 설정으로 갱신합니다."
+    },
+    "prompt-post-processing": {
+        "h": 5363071250011372,
+        "help": "<div>\"프롬프트 후처리\" 종류를 정합니다. 값을 안 주면 지금 선택된 것을 돌려줍니다.</div><div><strong>예:</strong></div><ul><li><pre><code class=\"language-stscript\">/prompt-post-processing | /echo</code></pre></li><li><pre><code class=\"language-stscript\">/prompt-post-processing single</code></pre></li></ul>"
+    },
+    "proxy": {
+        "h": 1449618175813548,
+        "help": "프록시 프리셋을 이름으로 고릅니다.",
+        "returns": "현재 프록시",
+        "args": {
+            "#0": "이름"
+        }
+    },
+    "qr": {
+        "h": 733204188010136,
+        "help": "지정한 빠른 답장을 실행합니다",
+        "args": {
+            "#0": "번호"
+        }
+    },
+    "qr-arg": {
+        "h": 2654385569844215,
+        "help": "<div>빠른 답장 인자의 기본값(값이 없을 때 쓸 값)을 정합니다.</div><div><strong>예:</strong><pre><code>/qr-arg x foo |\n/echo {{arg::x}}</code></pre></div>",
+        "args": {
+            "#0": "인자 이름",
+            "#1": "인자 값"
+        }
+    },
+    "qr-chat-set": {
+        "h": 2691339870102361,
+        "help": "채팅 QR 세트를 켜고 끕니다(토글)",
+        "args": {
+            "#0": "QR 세트 이름",
+            "visible": "보일지 여부"
+        }
+    },
+    "qr-chat-set-off": {
+        "h": 2191244101684108,
+        "help": "채팅 QR 세트를 끕니다",
+        "args": {
+            "#0": "QR 세트 이름"
+        }
+    },
+    "qr-chat-set-on": {
+        "h": 3494855687845233,
+        "help": "채팅 QR 세트를 켭니다",
+        "args": {
+            "#0": "QR 세트 이름",
+            "visible": "QR 세트를 보이게 할지"
+        }
+    },
+    "qr-contextadd": {
+        "h": 2657545343881243,
+        "help": "<div>QR에 우클릭 메뉴(컨텍스트 메뉴) 프리셋을 추가합니다.</div><div><code>id</code>와 <code>label</code>을 둘 다 주면 <code>id</code>를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-contextadd set=MyQRSetWithTheButton label=MyButton chain=true MyQRSetWithContextItems</code></pre></li></ul></div>",
+        "args": {
+            "#0": "메뉴로 추가할 QR 세트 이름",
+            "chain": "true면 메뉴에서 고른 QR 앞에 버튼 QR을 같이 보냄",
+            "id": "메뉴를 붙일 빠른 답장의 숫자 ID (예: id=42)",
+            "label": "메뉴를 붙일 빠른 답장의 라벨",
+            "set": "메뉴를 붙일 QR 세트 이름"
+        }
+    },
+    "qr-contextclear": {
+        "h": 5507366235338981,
+        "help": "<div>QR에 붙은 우클릭 메뉴 프리셋을 모두 지웁니다.</div><div><code>id</code>와 라벨을 둘 다 주면 <code>id</code>를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-contextclear set=MyPreset MyButton</code></pre></li></ul></div>",
+        "args": {
+            "#0": "빠른 답장 라벨",
+            "id": "QR의 숫자 ID (예: id=42)",
+            "set": "QR 세트 이름"
+        }
+    },
+    "qr-contextdel": {
+        "h": 8259107657361776,
+        "help": "<div>QR에서 우클릭 메뉴 프리셋 하나를 지웁니다.</div><div><code>id</code>와 <code>label</code>을 둘 다 주면 <code>id</code>를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-contextdel set=MyPreset label=MyButton MyOtherPreset</code></pre></li></ul></div>",
+        "args": {
+            "#0": "지울 메뉴 QR 세트 이름",
+            "id": "메뉴를 지울 빠른 답장의 숫자 ID (예: id=42)",
+            "label": "메뉴를 지울 빠른 답장의 라벨",
+            "set": "메뉴를 지울 QR 세트 이름"
+        }
+    },
+    "qr-create": {
+        "h": 4112026801724215,
+        "help": "<div>새 빠른 답장을 만듭니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-create set=MyPreset label=MyButton /echo 123</code></pre></li></ul></div>",
+        "args": {
+            "#0": "명령어",
+            "bot": "AI 메시지가 오면 자동 실행 (예: bot=true)",
+            "generation": "메시지 생성 전에 자동 실행 (예: generation=true)",
+            "group": "그룹 멤버를 고를 때 자동 실행 (예: group=true)",
+            "hidden": "버튼을 숨길지 (예: hidden=true)",
+            "icon": "버튼에 보일 아이콘 (예: icon=fa-pencil)",
+            "label": "버튼 글씨 (예: label=MyButton)",
+            "load": "채팅을 불러올 때 자동 실행 (예: load=true)",
+            "new": "새 채팅을 열 때 자동 실행 (예: new=true)",
+            "set": "QR 세트 이름 (예: set=PresetName1)",
+            "showlabel": "아이콘이 있어도 글씨를 같이 보일지 (예: icon=fa-pencil showlabel=true)",
+            "startup": "앱을 켤 때 자동 실행 (예: startup=true)",
+            "title": "버튼에 마우스를 올렸을 때 보일 제목 (예: title=\"My Fancy Button\")",
+            "user": "사용자 메시지를 보낼 때 자동 실행 (예: user=true)"
+        }
+    },
+    "qr-delete": {
+        "h": 1021248666406656,
+        "help": "지정한 세트에서 빠른 답장을 지웁니다. (라벨을 이름 있는 인자나 이름 없는 인자로 꼭 줘야 합니다)",
+        "args": {
+            "#0": "라벨",
+            "id": "QR의 숫자 ID (예: id=42)",
+            "label": "빠른 답장 라벨",
+            "set": "QR 세트 이름"
+        }
+    },
+    "qr-get": {
+        "h": 7078548996541923,
+        "help": "<div>빠른 답장의 속성을 가져옵니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-get set=MyPreset label=MyButton | /echo</code></pre><pre><code>/qr-get set=MyPreset id=42 | /echo</code></pre></li></ul></div>",
+        "returns": "QR의 모든 속성이 담긴 딕셔너리",
+        "args": {
+            "id": "QR의 숫자 ID (예: id=42)",
+            "label": "버튼 글씨 (예: label=MyButton)",
+            "set": "QR 세트 이름 (예: set=PresetName1)"
+        }
+    },
+    "qr-list": {
+        "h": 2755387722491672,
+        "help": "이 빠른 답장 세트에 있는 빠른 답장 이름을 모두 돌려줍니다.",
+        "returns": "QR 목록",
+        "args": {
+            "#0": "QR 세트 이름"
+        }
+    },
+    "qr-set": {
+        "h": 1029526602992901,
+        "help": "전역 QR 세트를 켜고 끕니다(토글)",
+        "args": {
+            "#0": "QR 세트 이름",
+            "visible": "보일지 여부"
+        }
+    },
+    "qr-set-create": {
+        "h": 4689568680468661,
+        "help": "<div>새 프리셋을 만듭니다 (같은 이름이 있으면 덮어씁니다).</div><div><strong>예:</strong><ul><li><pre><code>/qr-set-add MyNewPreset</code></pre></li></ul></div>",
+        "args": {
+            "#0": "QR 세트 이름",
+            "before": "QR을 사용자 입력 앞에 둠",
+            "inject": "사용자 입력을 자동으로 넣음 (끄면 {{input}}을 쓰세요)",
+            "nosend": "보내지 않고 입력창에만 넣음 (슬래시 명령어에는 안 됨)"
+        }
+    },
+    "qr-set-delete": {
+        "h": 8467150789900111,
+        "help": "<div>있는 프리셋을 지웁니다.</div><div><strong>예:</strong><pre><code>/qr-set-delete MyPreset</code></pre></div>",
+        "args": {
+            "#0": "QR 세트 이름"
+        }
+    },
+    "qr-set-list": {
+        "h": 6601875077327353,
+        "help": "빠른 답장 세트 이름을 모두 돌려줍니다.",
+        "returns": "QR 세트 목록",
+        "args": {
+            "#0": "세트 종류"
+        }
+    },
+    "qr-set-off": {
+        "h": 7999873780418658,
+        "help": "전역 QR 세트를 끕니다",
+        "args": {
+            "#0": "QR 세트 이름"
+        }
+    },
+    "qr-set-on": {
+        "h": 3272188876942380,
+        "help": "전역 QR 세트를 켭니다",
+        "args": {
+            "#0": "QR 세트 이름",
+            "visible": "보일지 여부"
+        }
+    },
+    "qr-set-update": {
+        "h": 5376717029909688,
+        "help": "<div>있는 프리셋을 수정합니다.</div><div><strong>예:</strong><pre><code>/qr-set-update enabled=false MyPreset</code></pre></div>",
+        "args": {
+            "#0": "QR 세트 이름",
+            "before": "QR을 사용자 입력 앞에 둠",
+            "inject": "사용자 입력을 자동으로 넣음 (끄면 {{input}}을 쓰세요)",
+            "nosend": "보내지 않고 입력창에만 넣음 (슬래시 명령어에는 안 됨)"
+        }
+    },
+    "qr-update": {
+        "h": 6838621250748222,
+        "help": "<div>빠른 답장을 수정합니다.</div><div><strong>예:</strong><ul><li><pre><code>/qr-update set=MyPreset label=MyButton newlabel=MyRenamedButton /echo 123</code></pre></li></ul></div>",
+        "returns": "수정된 빠른 답장",
+        "args": {
+            "#0": "명령어",
+            "bot": "AI 메시지가 오면 자동 실행 (예: bot=true)",
+            "generation": "메시지 생성 전에 자동 실행 (예: generation=true)",
+            "group": "그룹 멤버를 고를 때 자동 실행 (예: group=true)",
+            "hidden": "버튼을 숨길지 (예: hidden=true)",
+            "icon": "버튼에 보일 아이콘 (예: icon=fa-pencil)",
+            "id": "QR의 숫자 ID (예: id=42)",
+            "label": "버튼 글씨 (예: label=MyButton)",
+            "load": "채팅을 불러올 때 자동 실행 (예: load=true)",
+            "new": "새 채팅을 열 때 자동 실행 (예: new=true)",
+            "newlabel": "버튼의 새 글씨",
+            "set": "QR 세트 이름 (예: set=PresetName1)",
+            "showlabel": "아이콘이 있어도 글씨를 같이 보일지 (예: icon=fa-pencil showlabel=true)",
+            "startup": "앱을 켤 때 자동 실행 (예: startup=true)",
+            "title": "버튼에 마우스를 올렸을 때 보일 제목 (예: title=\"My Fancy Button\")",
+            "user": "사용자 메시지를 보낼 때 자동 실행 (예: user=true)"
+        }
+    },
+    "qrset": {
+        "h": 1979613098506986,
+        "help": "<strong>더 이상 안 씀</strong> – /qrset은 없어질 명령어입니다. /qr-set, /qr-set-on, /qr-set-off를 쓰세요."
+    },
+    "rand": {
+        "h": 8443192661320148,
+        "help": "<div><code>from</code>과 <code>to</code> 사이(양 끝 포함)의 무작위 숫자를 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/rand</code></pre>0과 1 사이의 무작위 숫자</li><li><pre><code class=\"language-stscript\">/rand 10</code></pre>0과 10 사이의 무작위 숫자</li><li><pre><code class=\"language-stscript\">/rand from=5 to=10</code></pre>5와 10 사이의 무작위 숫자</li></ul></div>",
+        "returns": "무작위 숫자",
+        "args": {
+            "from": "범위 시작 값 (포함)",
+            "round": "결과를 반올림하는 방법",
+            "to": "범위 끝 값 (포함)"
+        }
+    },
+    "random": {
+        "h": 3771384938279235,
+        "help": "무작위 캐릭터와 새 채팅을 시작합니다. 인자를 주면 그 태그가 있는 캐릭터 중에서만 고릅니다.",
+        "args": {
+            "#0": "태그 이름 (생략 가능)"
+        }
+    },
+    "reasoning-collapse": {
+        "h": 2853682093777020,
+        "help": "메시지(또는 범위)의 추론 블록을 접습니다.",
+        "args": {
+            "#0": "메시지 ID 또는 범위 (예: 0-10). 안 주면 마지막 메시지"
+        }
+    },
+    "reasoning-expand": {
+        "h": 5660467638242975,
+        "help": "메시지(또는 범위)의 추론 블록을 펼칩니다.",
+        "args": {
+            "#0": "메시지 ID 또는 범위 (예: 0-10). 안 주면 마지막 메시지"
+        }
+    },
+    "reasoning-format": {
+        "h": 8420528143307923,
+        "help": "추론 서식 설정에 맞춰 추론과 본문을 한 문자열로 합칩니다. 나중에 /reasoning-parse로 다시 나눌 텍스트를 만들 때 좋습니다.",
+        "returns": "합친 문자열",
+        "args": {
+            "#0": "본문 텍스트",
+            "reasoning": "서식에 맞출 추론(생각) 텍스트"
+        }
+    },
+    "reasoning-get": {
+        "h": 3337041654661966,
+        "help": "메시지의 추론 블록 내용을 가져옵니다. 추론 블록이 없으면 빈 문자열을 돌려줍니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "메시지 ID. 안 주면 마지막 메시지"
+        }
+    },
+    "reasoning-parse": {
+        "h": 7814273590648425,
+        "help": "추론 서식 설정에 맞춰 문자열에서 추론 블록을 꺼냅니다.",
+        "returns": "추론 문자열",
+        "args": {
+            "#0": "입력 문자열",
+            "regex": "추론 내용에 정규식 스크립트를 적용할지",
+            "return": "꺼낸 추론을 돌려줄지, 추론을 뺀 본문을 돌려줄지",
+            "strict": "추론 블록이 문자열 맨 앞(공백 제외)에 있어야만 인정할지"
+        }
+    },
+    "reasoning-set": {
+        "h": 8234236499444079,
+        "help": "메시지의 추론 블록을 정합니다. 추론 블록 내용을 돌려줍니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "추론 블록 내용",
+            "at": "메시지 ID. 안 주면 마지막 메시지",
+            "collapse": "추론 블록을 접을지 (안 주면 기본 펼침 설정을 따름)"
+        }
+    },
+    "reasoning-template": {
+        "h": 5207251188131630,
+        "help": "<div>추론 템플릿을 이름으로 고릅니다. 비슷한 이름도 찾아 가장 가까운 것을 고릅니다. 이름을 안 주면 현재 템플릿을 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/reasoning-template DeepSeek</code></pre></li></ul></div>",
+        "returns": "템플릿 이름",
+        "args": {
+            "#0": "추론 템플릿 이름",
+            "quiet": "템플릿이 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "reasoning-toggle": {
+        "h": 3330121734571450,
+        "help": "메시지(또는 범위)의 추론 블록을 접거나 펼칩니다. 펼친 건 접고, 접힌 건 펼칩니다.",
+        "args": {
+            "#0": "메시지 ID 또는 범위 (예: 0-10). 안 주면 마지막 메시지"
+        }
+    },
+    "regenerate": {
+        "h": 2785817752713737,
+        "help": "<div>채팅의 마지막 답장을 다시 생성합니다.</div><div><code>await=true</code>를 주면 다시 생성이 끝날 때까지 기다린 뒤 넘어갑니다.</div>",
+        "args": {
+            "await": "다시 생성이 끝날 때까지 기다린 뒤 넘어갈지"
+        }
+    },
+    "regex": {
+        "h": 5366356036305057,
+        "help": "정규식 확장의 스크립트를 이름으로 찾아 주어진 문자열에 실행합니다. 스크립트가 켜져 있어야 합니다.",
+        "returns": "바뀐 텍스트",
+        "args": {
+            "#0": "입력",
+            "name": "스크립트 이름"
+        }
+    },
+    "regex-preset": {
+        "h": 4749534739705218,
+        "help": "정규식 프리셋을 이름이나 ID로 고릅니다. 인자가 없으면 현재 프리셋 ID를 돌려줍니다.",
+        "returns": "현재 프리셋 ID",
+        "args": {
+            "#0": "정규식 프리셋 이름 또는 ID",
+            "quiet": "프리셋이 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "regex-state": {
+        "h": 6338359648081291,
+        "help": "정규식 스크립트가 지금 켜져 있는지 돌려줍니다.",
+        "returns": "켜짐이면 true, 꺼짐이면 false",
+        "args": {
+            "#0": "스크립트 이름"
+        }
+    },
+    "regex-toggle": {
+        "h": 1063511475463124,
+        "help": "<div>지정한 정규식 스크립트를 켜고 끕니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/regex-toggle MyScript</code></pre></li><li><pre><code class=\"language-stscript\">/regex-toggle state=off Character-specific Script</code></pre></li></ul></div>",
+        "returns": "켜고 끈 스크립트 이름",
+        "args": {
+            "#0": "스크립트 이름",
+            "quiet": "스크립트를 켜고 끌 때 토스트 알림을 띄우지 않음",
+            "state": "상태를 직접 정함 ('on'은 켜기, 'off'는 끄기). 안 주면 지금 상태의 반대로 바꿈"
+        }
+    },
+    "reload-page": {
+        "h": 1017753702491207,
+        "help": "지금 페이지를 새로고침합니다. 뒤에 있는 명령어는 실행되지 않습니다."
+    },
+    "rename-char": {
+        "h": 729038862091874,
+        "help": "현재 캐릭터 이름을 바꿉니다.",
+        "returns": "true/false - 이름 바꾸기 성공 여부",
+        "args": {
+            "#0": "새 캐릭터 이름",
+            "chats": "이전 채팅에서도 모두 이름을 바꿈",
+            "silent": "답을 기다리는 팝업을 모두 숨김 (false면 이름은 생략 가능 - 안 주면 이름을 묻는 팝업이 뜸)"
+        }
+    },
+    "renamechat": {
+        "h": 2587658327819441,
+        "help": "지금 채팅 이름을 바꿉니다.",
+        "args": {
+            "#0": "새 채팅 이름"
+        }
+    },
+    "replace": {
+        "h": 564926345781302,
+        "help": "<div>주어진 문자열에서 패턴에 맞는 텍스트를 바꿉니다.</div><div><code>mode</code>가 <code>literal</code>(또는 생략)이면 <code>pattern</code>을 글자 그대로 찾습니다 (대소문자 구분).<br /><code>mode</code>가 <code>regex</code>면 <code>pattern</code>을 자바스크립트 정규식으로 읽습니다.<br /><code>replacer</code>는 입력 텍스트에서 <code>pattern</code>에 맞은 부분을 바꿀 내용입니다.<br /><code>replacer</code>를 안 주면 맞은 부분을 빈 문자열로 바꿉니다(지웁니다).<br /></div><div><strong>예:</strong><pre><code class=\"language-stscript\">/let x Blue house and blue car ||                                                                        </code></pre><pre><code class=\"language-stscript\">/replace pattern=\"blue\" {{var::x}}                                | /echo  |/# Blue house and  car     ||</code></pre><pre><code class=\"language-stscript\">/replace pattern=\"blue\" replacer=\"red\" {{var::x}}                 | /echo  |/# Blue house and red car  ||</code></pre><pre><code class=\"language-stscript\">/replace mode=regex pattern=\"/blue/i\" replacer=\"red\" {{var::x}}   | /echo  |/# red house and blue car  ||</code></pre><pre><code class=\"language-stscript\">/replace mode=regex pattern=\"/blue/gi\" replacer=\"red\" {{var::x}}  | /echo  |/# red house and red car   ||</code></pre></div>",
+        "returns": "바뀐 텍스트",
+        "args": {
+            "mode": "패턴을 찾는 방식 (literal: 글자 그대로, regex: 정규식)",
+            "pattern": "찾을 패턴",
+            "replacer": "맞은 부분을 바꿀 텍스트"
+        }
+    },
+    "reroll-pick": {
+        "h": 297692077990268,
+        "help": "<div>지금 채팅의 <code>{{pick}}</code> 매크로 선택을 모두 다시 뽑습니다.</div><div><code>{{pick}}</code>는 보통 채팅마다 같은 선택을 유지합니다. 이 명령어는 모든 pick에 쓰는 시드를 바꿔서 (아마도) 다른 값이 나오게 합니다.</div><div>숫자를 주면 시드를 그 값으로 정하고, 아니면 지금 시드에 1을 더합니다.</div><div><strong>예:</strong><ul><li><pre><code>/reroll-pick</code></pre>시드에 1을 더합니다.</li><li><pre><code>/reroll-pick 5</code></pre>시드를 5로 정합니다.</li></ul></div>",
+        "returns": "새 시드 값",
+        "args": {
+            "#0": "정할 시드 값 (생략 가능). 안 주면 지금 시드에 1을 더함"
+        }
+    },
+    "resetpanels": {
+        "h": 6788283106370948,
+        "help": "UI 패널을 처음 상태로 되돌립니다"
+    },
+    "round": {
+        "h": 2062739721438976,
+        "help": "<div>값을 반올림해서 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/round i</code></pre></li></ul></div>",
+        "returns": "반올림한 값"
+    },
+    "run": {
+        "h": 1262184038321639,
+        "help": "<div>스코프 변수에 든 클로저를 실행하거나, 지금 켜진 프리셋(또는 다른 프리셋)에서 지정한 이름의 빠른 답장을 실행합니다. 이름 있는 인자는 QR 안에서 <code>{{arg::key}}</code>로 쓸 수 있습니다.</div>",
+        "returns": "실행한 클로저나 QR의 결과",
+        "args": {
+            "#0": "스코프 변수 또는 QR 라벨",
+            "args": "이름 있는 인자들"
+        }
+    },
+    "secret-delete": {
+        "h": 8614161543193064,
+        "help": "비밀 키를 ID로 지웁니다.",
+        "args": {
+            "#0": "지울 비밀 키의 ID나 라벨. 안 주면 지금 쓰는 비밀 키",
+            "key": "비밀 키를 지울 항목. 안 주면 지금 API의 비밀 키",
+            "quiet": "토스트 알림을 띄우지 않음"
+        }
+    },
+    "secret-id": {
+        "h": 5258817537722843,
+        "help": "지금 쓸 비밀 키를 ID로 정합니다. 값을 안 주면 지금 쓰는 비밀 키의 ID를 돌려줍니다.",
+        "returns": "지금 쓰는 비밀 키의 ID",
+        "args": {
+            "#0": "쓸 비밀 키의 ID나 라벨. 안 주면 지금 쓰는 비밀 키 ID를 돌려줌",
+            "key": "비밀 키 ID를 가져올 항목. 안 주면 지금 API의 비밀 키",
+            "quiet": "토스트 알림을 띄우지 않음"
+        }
+    },
+    "secret-read": {
+        "h": 669310136896590,
+        "help": "비밀 키를 ID로 읽습니다. 키 노출 설정이 꺼져 있으면 동작하지 않습니다!",
+        "returns": "비밀 키 값",
+        "args": {
+            "#0": "읽을 비밀 키의 ID나 라벨. 안 주면 지금 쓰는 비밀 키 값을 돌려줌",
+            "key": "비밀 키를 읽을 항목. 안 주면 지금 API의 비밀 키",
+            "quiet": "토스트 알림을 띄우지 않음"
+        }
+    },
+    "secret-rename": {
+        "h": 7926148437274708,
+        "help": "비밀 키의 라벨을 ID로 찾아 바꿉니다.",
+        "args": {
+            "#0": "비밀 키의 새 라벨",
+            "id": "이름을 바꿀 비밀 키 ID. 안 주면 지금 쓰는 비밀 키",
+            "key": "비밀 키가 있는 항목. 안 주면 지금 API의 비밀 키",
+            "quiet": "토스트 알림을 띄우지 않음"
+        }
+    },
+    "secret-write": {
+        "h": 3925537181145404,
+        "help": "비밀 키를 값과 라벨(선택)로 저장합니다.",
+        "returns": "새로 만든 비밀 키의 ID",
+        "args": {
+            "#0": "저장할 비밀 키 값",
+            "empty": "빈 값을 허용할지",
+            "key": "비밀 키를 저장할 항목. 안 주면 지금 API의 비밀 키",
+            "label": "비밀 키 라벨. 안 주면 현재 날짜와 시간",
+            "quiet": "토스트 알림을 띄우지 않음"
+        }
+    },
+    "send": {
+        "h": 3600664565057230,
+        "help": "<div>생성을 시작하지 않고 사용자 메시지만 채팅에 추가합니다.</div><div><code>compact</code>를 <code>true</code>로 하면 작은 모양으로 보냅니다.</div><div><code>name</code>을 주면 그 이름이 보낸 사람으로 보입니다. 비워 두면 이름 없이 보입니다.</div><div><strong>예:</strong><ul><li><pre><code>/send Hello there!</code></pre></li><li><pre><code>/send compact=true Hi</code></pre></li></ul></div>",
+        "returns": "\"return\" 인자로 지정했다면 보낸 메시지의 텍스트",
+        "args": {
+            "compact": "작은 모양으로 보낼지",
+            "name": "보일 이름"
+        }
+    },
+    "sendas": {
+        "h": 4065099823280719,
+        "help": "<div>특정 캐릭터로 메시지를 보냅니다. 캐릭터 목록에 그 캐릭터가 있으면 그 아바타를 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/sendas name=\"Chloe\" Hello, guys!</code></pre>\"Chloe\"가 \"Hello, guys!\"를 보냅니다.</li><li><pre><code>/sendas name=\"Chloe\" avatar=\"BigBadBoss\" Hehehe, I am the big bad evil, fear me.</code></pre>\"Chloe\"로 보내되, 아바타는 \"BigBadBoss\" 캐릭터의 것을 씁니다.</li></ul></div><div>\"compact\"를 true로 하면 작은 모양으로 보냅니다.</div>",
+        "returns": "\"return\" 인자로 지정했다면 보낸 메시지의 텍스트",
+        "args": {
+            "avatar": "대신 쓸 캐릭터 아바타 (아바타 키나, 아바타를 가져올 캐릭터 이름)",
+            "compact": "작은 모양으로 보냄"
+        }
+    },
+    "setentryfield": {
+        "h": 1527457983842608,
+        "help": "<div>지정한 로어북에서 UID로 항목을 찾아 그 값(기본값: content)을 정합니다. 키 항목에 여러 값을 넣으려면 쉼표로 구분한 목록을 값으로 주세요.</div><div><strong>예:</strong><ul><li><pre><code>/setentryfield file=chatLore uid=123 field=key Shadowfang,sword,weapon</code></pre></li></ul></div>",
+        "args": {
+            "field": "항목 이름 (기본값: content)"
+        }
+    },
+    "setglobalvar": {
+        "h": 3070934336967355,
+        "help": "<div>전역 변수 값을 정하고 그 값을 다음 명령어로 넘깁니다. <code>index</code>는 생략할 수 있습니다. <code>index</code>를 쓸 때 값을 특정 JSON 타입으로 바꾸려면 <code>as</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setglobalvar key=color green</code></pre></li><li><pre><code class=\"language-stscript\">/setglobalvar key=ages index=John as=number 21</code></pre></li></ul></div>",
+        "returns": "정한 전역 변수 값",
+        "args": {
+            "as": "index와 같이 쓸 때 값의 타입을 바꿈"
+        }
+    },
+    "setinput": {
+        "h": 5862955071276594,
+        "help": "<div>입력창 내용을 지정한 텍스트로 바꾸고, 그 텍스트를 파이프로 다음 명령어에 넘깁니다.</div><div><strong>예:</strong><ul><li><pre><code>/setinput Hello world</code></pre></li></ul></div>"
+    },
+    "setpromptentry": {
+        "h": 1848960681205848,
+        "help": "지정한 프롬프트 관리자 항목을 켜거나 끕니다.",
+        "args": {
+            "#0": "항목을 켤지 끌지",
+            "identifier": "대상 프롬프트 항목 식별자 (하나 이상)",
+            "name": "대상 프롬프트 항목 이름 (하나 이상)"
+        }
+    },
+    "setvar": {
+        "h": 2401011129536672,
+        "help": "<div>지역 변수 값을 정하고 그 값을 다음 명령어로 넘깁니다. <code>index</code>는 생략할 수 있습니다. <code>index</code>를 쓸 때 값을 특정 JSON 타입으로 바꾸려면 <code>as</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=color green</code></pre></li><li><pre><code class=\"language-stscript\">/setvar key=ages index=John as=number 21</code></pre></li></ul></div>",
+        "returns": "정한 변수 값",
+        "args": {
+            "as": "index와 같이 쓸 때 값의 타입을 바꿈"
+        }
+    },
+    "show-gallery": {
+        "h": 6985011197255774,
+        "help": "갤러리를 엽니다."
+    },
+    "sin": {
+        "h": 2271426507693812,
+        "help": "<div>값의 사인을 구해 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sin i</code></pre></li></ul></div>",
+        "returns": "값의 사인"
+    },
+    "single": {
+        "h": 6091093559459848,
+        "help": "메시지 스타일을 이름과 아바타 없이 한 문서처럼 보이는 모드로 바꿉니다."
+    },
+    "sort": {
+        "h": 2939438128852799,
+        "help": "<div>목록이나 딕셔너리를 오름차순으로 정렬해서 다음 명령어로 넘깁니다.<ul><li>목록은 값으로 정렬한 목록을 돌려줍니다.</li><li>딕셔너리는 정렬한 키 목록을 돌려줍니다. keysort=false면 키에 딸린 값으로 정렬합니다.</li></ul></div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sort [5,3,4,1,2] | /echo</code></pre></li><li><pre><code class=\"language-stscript\">/sort keysort=false {\"a\": 1, \"d\": 3, \"c\": 2, \"b\": 5} | /echo</code></pre></li></ul></div>",
+        "returns": "정렬한 목록 또는 딕셔너리 키",
+        "args": {
+            "keysort": "키로 정렬할지 값으로 정렬할지 (목록에는 무시됨)"
+        }
+    },
+    "speak": {
+        "h": 8748628293127153,
+        "help": "<div>지금 선택된 캐릭터의 목소리로 텍스트를 읽습니다.</div><div>보이스 맵의 다른 목소리를 쓰려면 <code>voice=\"캐릭터 이름\"</code>을 주세요.</div><div><strong>예:</strong><ul><li><pre><code>/speak voice=\"Donald Duck\" Quack!</code></pre></li></ul></div>",
+        "args": {
+            "voice": "캐릭터 목소리 이름"
+        }
+    },
+    "sqrt": {
+        "h": 705630862874970,
+        "help": "<div>값의 제곱근을 구해 결과를 다음 명령어로 넘깁니다. 변수 이름을 쓸 수 있습니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sqrt i</code></pre></li></ul></div>",
+        "returns": "값의 제곱근"
+    },
+    "start-reply-with": {
+        "h": 8649237414503175,
+        "help": "<div>\"답장 시작 문구(Start Reply With)\"를 정합니다. 값을 안 주면 현재 값을 돌려줍니다. 빈 값으로 정하려면 \"force\" 인자를 쓰세요.</div><div><strong>예:</strong></div><ul><li>값 정하기: <pre><code class=\"language-stscript\">/start-reply-with Sure!</code></pre></li><li>빈 값으로 정하기: <pre><code class=\"language-stscript\">/start-reply-with force=\"true\" {{noop}}</code></pre></li></ul>",
+        "args": {
+            "#0": "값",
+            "force": "값이 비어 있어도 정함"
+        }
+    },
+    "stop": {
+        "h": 2538528779455227,
+        "help": "<div>진행 중인 생성과 스트리밍을 멈춥니다.</div><div>참고: 생성 중에는 채팅 입력창에서 메시지나 스크립트를 보낼 수 없어서 이 명령어도 입력창에서는 실행할 수 없습니다. 자동 실행이나 QR 스크립트·버튼으로는 실행할 수 있습니다.</div>",
+        "returns": "true/false - 생성 중이었고 멈췄는지 여부"
+    },
+    "stop-strings": {
+        "h": 5510553997588567,
+        "help": "<div>사용자 정의 중지 문자열 목록을 정합니다. 값을 안 주면 목록을 돌려줍니다. 빈 값으로 정하려면 \"force\" 인자를 쓰세요.</div><div><strong>예:</strong></div><ul><li>빈 값으로 정하기: <pre><code class=\"language-stscript\">/stop-strings force=\"true\" {{noop}}</code></pre></li><li>값은 JSON 배열이어야 합니다: <pre><code class=\"language-stscript\">/stop-strings [\"goodbye\", \"farewell\"]</code></pre></li><li>| 문자는 앞에 역슬래시를 붙여야 합니다: <pre><code class=\"language-stscript\">/stop-strings [\"left\\|right\"]</code></pre></li></ul>",
+        "returns": "목록",
+        "args": {
+            "#0": "문자열 목록",
+            "force": "값이 비어 있어도 정함"
+        }
+    },
+    "sub": {
+        "h": 2400443903599968,
+        "help": "<div>값들을 차례로 빼서 결과를 다음 명령어로 넘깁니다.</div><div>변수 이름을 쓸 수 있고, 숫자와 변수(따옴표로 감쌈)로 된 JSON 배열도 됩니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sub i 5</code></pre></li><li><pre><code class=\"language-stscript\">/sub [\"count\", 4, \"i\"]</code></pre></li></ul></div>",
+        "returns": "값들의 차",
+        "args": {
+            "#0": "뺄 값들 (첫 번째 값에서부터 뺌)"
+        }
+    },
+    "substr": {
+        "h": 3784204482192568,
+        "help": "<div>주어진 문자열의 일부를 잘라냅니다.</div><div><code>start</code>를 안 주면 0으로 봅니다.<br /><code>start</code>가 음수면 문자열 끝에서부터 셉니다.<br /><code>start</code>가 문자열 길이 이상이면 빈 문자열을 돌려줍니다.<br /><code>end</code>를 안 주거나 문자열 길이 이상이면 끝까지 잘라냅니다.<br /><code>end</code>가 음수면 문자열 끝에서부터 셉니다.<br />음수를 바꾼 뒤 <code>end</code>가 <code>start</code> 이하면 빈 문자열을 돌려줍니다.</div><div><strong>예:</strong><pre>/let x The morning is upon us.     ||                                     </pre><pre>/substr start=-3 {{var::x}}         | /echo  |/# us.                    ||</pre><pre>/substr start=-3 end=-1 {{var::x}}  | /echo  |/# us                     ||</pre><pre>/substr end=-1 {{var::x}}           | /echo  |/# The morning is upon us ||</pre><pre>/substr start=4 end=-1 {{var::x}}   | /echo  |/# morning is upon us     ||</pre></div>",
+        "returns": "잘라낸 문자열",
+        "args": {
+            "end": "끝 위치",
+            "start": "시작 위치"
+        }
+    },
+    "summarize": {
+        "h": 2221548197520332,
+        "help": "주어진 텍스트를 요약합니다. 텍스트가 없으면 현재 채팅을 요약합니다. 요약에 쓸 API와 프롬프트를 지정할 수 있습니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "요약할 텍스트",
+            "prompt": "요약에 쓸 프롬프트",
+            "quiet": "채팅 요약 때 토스트 알림을 띄우지 않음",
+            "source": "요약에 쓸 API"
+        }
+    },
+    "swipe": {
+        "h": 5039853421650310,
+        "help": "<div>마지막 답장을 스와이프합니다. 기본은 <code>direction=right</code>이고, 이전 답장으로 가려면 <code>direction=left</code>를 쓰세요. 다음 스와이프가 없을 때 어떻게 되는지는 메시지 상황에 따라 다릅니다.</div><div><code>await=true</code>를 주면 스와이프가 끝날 때까지 기다린 뒤 넘어갑니다.</div>",
+        "args": {
+            "await": "스와이프가 끝날 때까지 기다린 뒤 넘어갈지",
+            "direction": "스와이프 방향"
+        },
+        "enums": {
+            "direction": {
+                "left": "이전 답장으로",
+                "right": "다음 답장으로"
+            }
+        }
+    },
+    "sys": {
+        "h": 4083852825579674,
+        "help": "<div>시스템 내레이터로 메시지를 보냅니다.</div><div><code>compact</code>를 <code>true</code>로 하면 작은 모양으로 보냅니다.</div><div><strong>예:</strong><ul><li><pre><code>/sys The sun sets in the west.</code></pre></li><li><pre><code>/sys compact=true A brief note.</code></pre></li></ul></div>",
+        "returns": "\"return\" 인자로 지정했다면 보낸 메시지의 텍스트",
+        "args": {
+            "compact": "작은 모양",
+            "name": "이 시스템 내레이터 메시지에 보일 이름 (생략 가능)"
+        }
+    },
+    "sysgen": {
+        "h": 6214034276164696,
+        "help": "지정한 프롬프트로 시스템 메시지를 생성합니다.",
+        "args": {
+            "at": "메시지를 넣을 위치 (메시지 ID와 같은 번호). 안 주면 채팅 맨 끝에 넣습니다.\n음수(-0 포함)도 되고 보통의 '깊이'처럼 동작합니다. 예를 들어 -1이면 마지막 메시지 바로 앞에 넣습니다.",
+            "compact": "메시지를 작은 모양으로",
+            "name": "이 시스템 내레이터 메시지에 보일 이름 (생략 가능)",
+            "trim": "마지막 문장 끝에서 출력을 자름"
+        }
+    },
+    "sysname": {
+        "h": 118676869581446,
+        "help": "이 채팅에서 앞으로 보낼 시스템 내레이터 메시지의 이름을 정합니다 (화면 표시만). 기본값: System. 비워 두면 되돌립니다."
+    },
+    "sysprompt": {
+        "h": 7613118544323964,
+        "help": "<div>시스템 프롬프트를 이름으로 고릅니다. 비슷한 이름도 찾아 가장 가까운 것을 고릅니다. 이름을 안 주면, 시스템 프롬프트가 켜져 있거나 <code>forceGet=true</code>일 때 현재 시스템 프롬프트를 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/sysprompt </code></pre></li></ul></div>",
+        "returns": "현재 프롬프트 이름",
+        "args": {
+            "#0": "시스템 프롬프트 이름",
+            "forceGet": "시스템 프롬프트가 꺼져 있어도 이름을 가져옴",
+            "quiet": "프롬프트가 바뀔 때 토스트 알림을 띄우지 않음"
+        }
+    },
+    "sysprompt-off": {
+        "h": 2305377684732279,
+        "help": "시스템 프롬프트를 끕니다"
+    },
+    "sysprompt-on": {
+        "h": 7958452368851129,
+        "help": "시스템 프롬프트를 켭니다."
+    },
+    "sysprompt-state": {
+        "h": 8284340367389697,
+        "help": "지금 시스템 프롬프트 상태를 가져옵니다. 인자를 주면 그 상태로 정합니다.",
+        "args": {
+            "#0": "시스템 프롬프트 상태"
+        }
+    },
+    "tag-add": {
+        "h": 4873200132496221,
+        "help": "<div>캐릭터에 태그를 붙입니다. 캐릭터를 안 주면 현재 캐릭터(<code>{{char}}</code>)에 붙입니다. 없는 태그면 새로 만듭니다.</div><div><strong>예:</strong><ul><li><pre><code>/tag-add name=\"Chloe\" scenario</code></pre>Chloe라는 캐릭터에 \"scenario\" 태그를 붙입니다.</li></ul></div>",
+        "returns": "true/false - 태그를 붙였는지 (이미 붙어 있었으면 false)",
+        "args": {
+            "#0": "태그 이름"
+        }
+    },
+    "tag-exists": {
+        "h": 2229701335817369,
+        "help": "<div>캐릭터에 그 태그가 붙어 있는지 확인합니다. 캐릭터를 안 주면 현재 캐릭터(<code>{{char}}</code>)를 봅니다.</div><div><strong>예:</strong><ul><li><pre><code>/tag-exists name=\"Chloe\" scenario</code></pre>Chloe라는 캐릭터에 \"scenario\" 태그가 있으면 true를 돌려줍니다.</li></ul></div>",
+        "returns": "true/false - 캐릭터에 그 태그가 붙어 있는지",
+        "args": {
+            "#0": "태그 이름"
+        }
+    },
+    "tag-import": {
+        "h": 3284536656861318,
+        "help": "<div>캐릭터 카드 안의 태그를 폴더·필터용 실리태번 태그로 가져옵니다.</div><div>캐릭터 카드에는 태그가 들어 있을 수 있습니다 (<code>/char-create</code>나 <code>/char-update</code>의 <code>tags</code>로 정함). 이 명령어는 그 태그를 캐릭터를 거르고 정리하는 실리태번 태그로 가져옵니다.</div><div>mode를 안 주면 설정에 저장된 태그 가져오기 방식을 씁니다.</div><div><strong>예:</strong><ul><li><pre><code>/tag-import</code></pre>기본 설정대로 현재 캐릭터의 태그를 가져옵니다.</li><li><pre><code>/tag-import name=\"Alice\" mode=all</code></pre>Alice의 카드 태그를 모두 가져오고, 필요하면 실리태번 태그를 새로 만듭니다.</li></ul></div>",
+        "returns": "가져온 태그가 있으면 true, 없으면 false",
+        "args": {
+            "mode": "가져오기 방식: \"all\"은 전부, \"existing\"은 이미 있는 실리태번 태그만, \"none\"은 안 가져옴, \"ask\"는 가져오기 팝업을 띄움 (기본값: 저장된 설정)"
+        },
+        "enums": {
+            "mode": {
+                "all": "전부 가져옴 (필요하면 새로 만듦)",
+                "ask": "가져오기 팝업을 띄움",
+                "existing": "이미 있는 실리태번 태그만 가져옴",
+                "none": "가져오지 않음"
+            }
+        }
+    },
+    "tag-list": {
+        "h": 1525628391981449,
+        "help": "<div>캐릭터에 붙은 태그를 모두 보여줍니다. 캐릭터를 안 주면 현재 캐릭터(<code>{{char}}</code>)를 씁니다.<br />쉼표가 들어간 태그도 따로 처리하지 않고 그대로 나옵니다.</div><div><strong>예:</strong><ul><li><pre><code>/tag-list name=\"Chloe\"</code></pre><code>OC, scenario, edited, funny</code> 같은 결과가 나옵니다.</li></ul></div>",
+        "returns": "붙은 태그 목록 (쉼표로 구분)"
+    },
+    "tag-remove": {
+        "h": 6310051394015983,
+        "help": "<div>캐릭터에서 태그를 뗍니다. 캐릭터를 안 주면 현재 캐릭터(<code>{{char}}</code>)에서 뗍니다.</div><div><strong>예:</strong><ul><li><pre><code>/tag-remove name=\"Chloe\" scenario</code></pre>Chloe라는 캐릭터에서 \"scenario\" 태그를 뗍니다.</li></ul></div>",
+        "returns": "true/false - 태그를 뗐는지 (원래 없었으면 false)",
+        "args": {
+            "#0": "태그 이름"
+        }
+    },
+    "tempchat": {
+        "h": 8521728645772810,
+        "help": "Assistant와 임시 채팅을 엽니다."
+    },
+    "theme": {
+        "h": 6757664663020286,
+        "help": "<div>UI 테마를 이름으로 고릅니다.</div><div>테마 이름을 안 주면 지금 쓰는 테마를 돌려줍니다.</div><div><strong>예:</strong><ul><li><pre><code>/theme Cappuccino</code></pre></li><li><pre><code>/theme</code></pre></li></ul></div>",
+        "args": {
+            "#0": "테마 이름"
+        }
+    },
+    "times": {
+        "h": 8421133093936521,
+        "help": "<div>따옴표로 감싼 슬래시 명령어를 <code>repeats</code>번 실행합니다.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=i 1 | /times 5 \"/addvar key=i 1\"</code></pre>\"i\" 값에 1을 다섯 번 더합니다.</li><li><pre><code class=\"language-stscript\">/times 4 \"/echo {{timesIndex}}\"</code></pre>0부터 3까지 숫자를 띄웁니다. <code>{{timesIndex}}</code>는 몇 번째 반복인지(0부터)로 바뀝니다.</li></ul></div><div>반복은 기본으로 100번까지만 됩니다. 제한을 없애려면 <code>guard=off</code>를 주세요.</div>",
+        "returns": "마지막으로 실행한 명령어의 결과",
+        "args": {
+            "#0": "반복 횟수",
+            "#1": "명령어",
+            "guard": "반복 횟수 제한을 끔"
+        }
+    },
+    "tokenizer": {
+        "h": 7418032152392956,
+        "help": "<div>토크나이저를 이름으로 고릅니다. 이름을 안 주면 현재 토크나이저를 돌려줍니다.</div><div><strong>쓸 수 있는 토크나이저:</strong><pre><code>best_match, none, gpt2, llama, llama3, gemma, jamba, qwen2, command_r, command_a, nerd, nerd2, mistral, nemo, yi, claude, deepseek, api_current</code></pre></div>",
+        "returns": "현재 토크나이저",
+        "args": {
+            "#0": "토크나이저 이름"
+        },
+        "enums": {
+            "#0": {
+                "best_match": "가장 잘 맞는 것 (추천)",
+                "none": "없음 / 추정치"
+            }
+        }
+    },
+    "tokens": {
+        "h": 7005514184901574,
+        "help": "주어진 텍스트의 토큰 수를 셉니다.",
+        "returns": "토큰 수"
+    },
+    "tools-invoke": {
+        "h": 5142160869622762,
+        "help": "등록된 도구를 이름으로 실행합니다. <code>parameters</code>는 반드시 JSON 객체여야 합니다.",
+        "args": {
+            "#0": "실행할 도구 이름",
+            "parameters": "도구에 넘길 매개변수"
+        }
+    },
+    "tools-list": {
+        "h": 670556738696624,
+        "help": "등록된 도구를 모두 OpenAI 함수 JSON 형식으로 돌려줍니다. 결과 형식은 <code>return</code> 인자로 정합니다.",
+        "returns": "등록된 도구 전체 목록"
+    },
+    "tools-register": {
+        "h": 1704919212684628,
+        "help": "<div>도구 목록에 새 도구를 등록합니다.</div><ul><li><code>parameters</code>는 반드시 올바른 JSON 스키마를 담은 JSON 객체여야 합니다.</li><li>이름 없는 인자는 반드시 클로저여야 하고, 함수 매개변수를 지역 스크립트 변수로 받습니다.</li></ul><div>자세한 내용은 <a target=\"_blank\" href=\"https://json-schema.org/learn/\">json-schema.org</a>와 <a target=\"_blank\" href=\"https://platform.openai.com/docs/guides/function-calling\">OpenAI Function Calling</a>을 보세요.</div><div>예:</div><pre><code>/let key=echoSchema\n{\n    \"$schema\": \"http://json-schema.org/draft-04/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"message\": {\n            \"type\": \"string\",\n            \"description\": \"The message to echo.\"\n        }\n    },\n    \"required\": [\n        \"message\"\n    ]\n}\n||\n/tools-register name=Echo description=\"Echoes a message. Call when the user is asking to repeat something\" parameters={{var::echoSchema}} {: /echo {{var::arg.message}} :}</code></pre>",
+        "args": {
+            "#0": "도구가 불릴 때 실행할 클로저",
+            "description": "도구가 하는 일 설명",
+            "displayName": "도구의 표시 이름",
+            "formatMessage": "도구 호출 메시지를 만들 클로저. 문자열을 돌려줘야 함",
+            "name": "도구 이름",
+            "parameters": "도구의 매개변수",
+            "shouldRegister": "도구를 등록할지 정하는 클로저. 불리언을 돌려줘야 함",
+            "stealth": "true면 도구 호출 결과를 채팅에 보이지 않고, 이어지는 생성도 하지 않음"
+        }
+    },
+    "tools-unregister": {
+        "h": 4087375593963853,
+        "help": "도구 목록에서 도구를 뺍니다.",
+        "args": {
+            "#0": "뺄 도구 이름"
+        }
+    },
+    "translate": {
+        "h": 8443344192419908,
+        "help": "텍스트를 대상 언어로 번역합니다. 대상 언어를 안 주면 확장 설정의 값을 씁니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "번역할 텍스트",
+            "provider": "쓸 번역 서비스. 안 주면 확장 설정의 값",
+            "target": "번역할 대상 언어 코드"
+        }
+    },
+    "trigger": {
+        "h": 7624672561902531,
+        "help": "<div>메시지 생성을 시작합니다. 그룹에서는 지정한 멤버(번호나 이름)의 메시지를 생성할 수 있습니다.</div><div><code>await=true</code>를 주면 생성이 끝날 때까지 기다린 뒤 넘어갑니다.</div>",
+        "args": {
+            "#0": "그룹 멤버 번호(0부터) 또는 이름",
+            "await": "시작된 생성이 끝날 때까지 기다린 뒤 넘어갈지"
+        }
+    },
+    "trimend": {
+        "h": 5683487070759332,
+        "help": "텍스트를 마지막 완전한 문장 끝까지만 남기고 자릅니다.",
+        "returns": "자른 텍스트"
+    },
+    "trimstart": {
+        "h": 154137490702297,
+        "help": "<div>텍스트를 첫 완전한 문장 시작부터 남기고 앞을 자릅니다.</div><div><strong>예:</strong><ul><li><pre><code>/trimstart This is a sentence. And here is another sentence.</code></pre></li></ul></div>",
+        "returns": "자른 텍스트"
+    },
+    "trimtokens": {
+        "h": 4843086627380367,
+        "help": "<div>텍스트의 앞이나 뒤를 잘라 지정한 토큰 수만 남깁니다.</div><div><strong>예:</strong><ul><li><pre><code>/trimtokens limit=5 direction=start This is a long sentence with many words</code></pre></li></ul></div>",
+        "returns": "자른 텍스트",
+        "args": {
+            "direction": "자를 방향",
+            "limit": "남길 토큰 수"
+        }
+    },
+    "unhide": {
+        "h": 2715031478195430,
+        "help": "프롬프트에서 숨긴 메시지를 다시 보이게 합니다.",
+        "args": {
+            "#0": "메시지 번호(0부터) 또는 범위. 안 주면 마지막 메시지",
+            "name": "특정 캐릭터나 페르소나의 메시지만 다시 보이게 함"
+        }
+    },
+    "unlockbg": {
+        "h": 2859090409931919,
+        "help": "지금 채팅의 배경 고정을 풉니다"
+    },
+    "upper": {
+        "h": 5464231466003464,
+        "help": "주어진 문자열을 대문자로 바꿉니다.",
+        "returns": "대문자 문자열"
+    },
+    "var": {
+        "h": 7659058561841757,
+        "help": "<div>변수를 가져오거나 정합니다. JSON 목록이나 딕셔너리의 요소는 <code>index</code>로 씁니다. <code>index</code>를 쓸 때 값을 특정 JSON 타입으로 바꾸려면 <code>as</code>를 쓰세요.</div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/let x foo | /var x foo bar | /var x | /echo</code></pre></li><li><pre><code class=\"language-stscript\">/let x foo | /var key=x foo bar | /var x | /echo</code></pre></li><li><pre><code class=\"language-stscript\">/let x {} | /var index=cool as=number x 1337 | /echo {{var::x}}</code></pre></li></ul></div>",
+        "returns": "변수 값",
+        "args": {
+            "#1": "변수 값",
+            "as": "index와 같이 쓸 때 값의 타입을 바꿈",
+            "index": "목록이나 딕셔너리의 인덱스 (생략 가능)",
+            "key": "변수 이름. 값을 안 줘도 변수를 정함"
+        }
+    },
+    "vector-chats-state": {
+        "h": 6026362147118715,
+        "help": "채팅 벡터화를 켤지 정합니다. 인자가 없으면 지금 켜져 있는지 돌려줍니다.",
+        "returns": "채팅 벡터화가 켜져 있는지 (불리언)",
+        "args": {
+            "#0": "채팅 벡터화를 켤지 (불리언)"
+        }
+    },
+    "vector-files-state": {
+        "h": 3213319888643801,
+        "help": "파일 벡터화를 켤지 정합니다. 인자가 없으면 지금 켜져 있는지 돌려줍니다.",
+        "returns": "파일 벡터화가 켜져 있는지 (불리언)",
+        "args": {
+            "#0": "파일 벡터화를 켤지 (불리언)"
+        }
+    },
+    "vector-max-entries": {
+        "h": 756665932337194,
+        "help": "벡터 월드 인포의 최대 항목 수를 정합니다. 인자가 없으면 현재 값을 돌려줍니다.",
+        "returns": "월드 인포 최대 항목 수",
+        "args": {
+            "#0": "최대 항목 수 (0보다 큰 숫자)"
+        }
+    },
+    "vector-query": {
+        "h": 3639890833583891,
+        "help": "벡터 검색에 쓸 메시지 수를 정합니다. 인자가 없으면 현재 값을 돌려줍니다.",
+        "returns": "검색에 쓰는 메시지 수",
+        "args": {
+            "#0": "검색에 쓸 메시지 수 (0보다 큰 숫자)"
+        }
+    },
+    "vector-threshold": {
+        "h": 41709830355285,
+        "help": "벡터 점수 기준값을 정합니다. 인자가 없으면 현재 기준값을 돌려줍니다.",
+        "returns": "점수 기준값",
+        "args": {
+            "#0": "점수 기준값 (숫자)"
+        }
+    },
+    "vector-worldinfo-state": {
+        "h": 2428376189254557,
+        "help": "월드 인포 벡터화를 켤지 정합니다. 인자가 없으면 지금 켜져 있는지 돌려줍니다.",
+        "returns": "월드 인포 벡터화가 켜져 있는지 (불리언)",
+        "args": {
+            "#0": "월드 인포 벡터화를 켤지 (불리언)"
+        }
+    },
+    "vn": {
+        "h": 7965506054720836,
+        "help": "비주얼 노벨 모드를 켜고 끕니다"
+    },
+    "while": {
+        "h": 8201888556397414,
+        "help": "<div>왼쪽 값 <code>a</code>와 오른쪽 값 <code>b</code>를 비교해서 조건이 참인 동안 따옴표로 감싼 슬래시 명령어를 반복해서 실행합니다.</div><div>왼쪽·오른쪽 값에는 숫자와 문자열을 쓸 수 있습니다.</div><div><strong>쓸 수 있는 rule:</strong><ul><li><code>eq</code> => a == b <small>(문자열·숫자)</small></li><li><code>neq</code> => a !== b <small>(문자열·숫자)</small></li><li><code>in</code> => a에 b가 들어 있음 <small>(문자열, 숫자는 문자열로)</small></li><li><code>nin</code> => a에 b가 없음 <small>(문자열, 숫자는 문자열로)</small></li><li><code>gt</code> => a > b <small>(숫자)</small></li><li><code>gte</code> => a >= b <small>(숫자)</small></li><li><code>lt</code> => a < b <small>(숫자)</small></li><li><code>lte</code> => a <= b <small>(숫자)</small></li><li><code>not</code> => !a <small>(참 같은 값인지)</small></li></ul></div><div><strong>예:</strong><ul><li><pre><code class=\"language-stscript\">/setvar key=i 0 | /while left=i right=10 rule=lte \"/addvar key=i 1\"</code></pre>\"i\"가 10이 될 때까지 1씩 더합니다.</li><li><pre><code class=\"language-stscript\">/while left={{getvar::currentword}} {: /setvar key=currentword {: /do-something-and-return :}() | /echo The current work is \"{{getvar::currentword}}\" :}</code></pre>\"currentword\" 변수가 참 같은 값인 동안(비어 있지 않고 false가 아님) 하위 명령어를 실행합니다.</li></ul></div><div>반복은 기본으로 100번까지만 됩니다. 제한을 없애려면 <code>guard=off</code>를 주세요.</div>",
+        "returns": "마지막으로 실행한 명령어의 결과",
+        "args": {
+            "#0": "참인 동안 실행할 명령어",
+            "guard": "반복 횟수 제한을 끔",
+            "left": "왼쪽 값",
+            "right": "오른쪽 값",
+            "rule": "비교 규칙"
+        },
+        "enums": {
+            "rule": {
+                "eq": "a == b (문자열·숫자)",
+                "gt": "a > b (숫자)",
+                "gte": "a >= b (숫자)",
+                "in": "a에 b가 들어 있음 (문자열, 숫자는 문자열로)",
+                "lt": "a < b (숫자)",
+                "lte": "a <= b (숫자)",
+                "neq": "a !== b (문자열·숫자)",
+                "nin": "a에 b가 없음 (문자열, 숫자는 문자열로)",
+                "not": "!a (참 같은 값인지)"
+            }
+        }
+    },
+    "wi-get-timed-effect": {
+        "h": 8319467498923560,
+        "help": "<div>지정한 로어북에서 UID로 항목을 찾아 시간 효과의 현재 상태를 가져옵니다.</div><div><strong>예:</strong><ul><li><code>/wi-get-timed-effect file=chatLore format=bool effect=sticky 123</code> - 효과가 켜져 있으면 true, 아니면 false</li><li><code>/wi-get-timed-effect file=chatLore format=number effect=sticky 123</code> - 효과의 남은 기간, 꺼져 있으면 0</li></ul></div>",
+        "returns": "효과 상태",
+        "args": {
+            "effect": "효과 이름",
+            "format": "결과 형식"
+        }
+    },
+    "wi-set-timed-effect": {
+        "h": 1707751504837555,
+        "help": "<div>지정한 로어북에서 UID로 항목을 찾아 시간 효과를 정합니다. 기간은 항목 자체에서 정해야 합니다. 지금 채팅에만 적용됩니다. 이미 켜진 효과를 다시 켜면 기간이 처음부터 다시 셉니다. 마지막 채팅 메시지를 스와이프하거나 지우면 효과가 사라집니다.</div><div><strong>예:</strong><ul><li><pre><code>/wi-set-timed-effect file=chatLore uid=123 effect=sticky on</code></pre></li></ul></div>",
+        "args": {
+            "#0": "효과의 새 상태",
+            "effect": "효과 이름"
+        }
+    },
+    "world": {
+        "h": 4790384997009036,
+        "help": "<div>월드(로어북)를 켭니다. 인자가 없으면 끕니다. 끄거나 토글하려면 <code>state=off</code>, <code>state=toggle</code>을, 토스트 알림을 숨기려면 <code>silent=true</code>를 쓰세요.</div>",
+        "args": {
+            "#0": "월드 이름",
+            "silent": "토스트 알림을 띄우지 않음",
+            "state": "월드 상태를 정함"
+        }
+    },
+    "yt-script": {
+        "h": 684491836755252,
+        "help": "유튜브 영상의 자막(대본)을 ID나 URL로 가져옵니다.",
+        "returns": "문자열",
+        "args": {
+            "#0": "유튜브 영상 URL 또는 ID",
+            "lang": "자막 언어 코드 (ISO 639-1, 예: \"en\")"
+        }
+    }
+}
