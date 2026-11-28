@@ -2,11 +2,14 @@
 
 실리태번에서 `/`나 `{{`를 쳤을 때 뜨는 명령어와 매크로 설명을 한글로 바꿔 줍니다.
 
+## 미리보기
+<img src="https://raw.githubusercontent.com/st-chd/chd-asset/refs/heads/main/Asset/slashko.png">
+
 ## 필요한 것
 
-- 실리태번 1.19.0 이상 (그 아래 버전은 확인하지 않았습니다)
+- 실리태번 1.19.0 이상
 - `사용자 설정` → `채팅/메시지 처리` → `Experimental Macro Engine` 켜기
-  꺼져 있으면 매크로 설명은 영어로 나옵니다.
+**꺼져 있으면 매크로 설명은 영어로 나옵니다.**
 
 ## 설치
 
