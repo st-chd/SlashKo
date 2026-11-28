@@ -2,9 +2,21 @@ import { getStringHash } from '../../../utils.js';
 import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { SlashCommandNamedArgumentAutoCompleteOption } from '../../../slash-commands/SlashCommandNamedArgumentAutoCompleteOption.js';
 import { SlashCommandEnumAutoCompleteOption } from '../../../slash-commands/SlashCommandEnumAutoCompleteOption.js';
-import * as MacroAutoComplete from '../../../autocomplete/EnhancedMacroAutoCompleteOption.js';
-import { MacroFlagDefinitions } from '../../../macros/engine/MacroFlags.js';
-import { MacroBrowser } from '../../../macros/engine/MacroBrowser.js';
+
+// 새 매크로 엔진 쪽 모듈은 1.16에 생겼다. 맨 위에서 import하면 없는 버전에서 확장 전체가 안 뜨므로 따로 불러온다.
+async function importOptional(path) {
+    try {
+        return await import(path);
+    } catch (err) {
+        console.warn('[SlashKo] 이 실리태번 버전에 없는 모듈이라 건너뜀:', path, err);
+        return null;
+    }
+}
+const [MacroAutoComplete, MacroFlags, MacroBrowserModule] = await Promise.all([
+    importOptional('../../../autocomplete/EnhancedMacroAutoCompleteOption.js'),
+    importOptional('../../../macros/engine/MacroFlags.js'),
+    importOptional('../../../macros/engine/MacroBrowser.js'),
+]);
 
 // 명령어 출처별 번역 파일. core = 실리태번 기본(내장 확장 포함), 나머지 키는 third-party 확장 폴더 이름.
 // 확장이 기본 명령어를 같은 이름으로 덮어쓰는 경우가 있어서(LALib의 /char-get 등) 출처별로 나눈다.
@@ -149,7 +161,9 @@ let uiPatterns = [];
 
 function translateString(value) {
     const trimmed = value.trim();
-    if (!trimmed) return value;
+    // 매크로 이름은 글자 강조 때문에 한 글자씩 span으로 나뉘어 조각이 아주 많다.
+    // ui.json에서 가장 짧은 항목도 3글자라 그보다 짧으면 검사할 필요가 없다.
+    if (trimmed.length < 3) return value;
     let out = uiText[trimmed];
     if (out === undefined) {
         const hit = uiPatterns.find(([re]) => re.test(trimmed));
@@ -197,15 +211,15 @@ function applyUi(ui) {
     uiPatterns = (ui.patterns ?? []).map(([source, replacement]) => [new RegExp(source), replacement]);
 
     for (const [symbol, tr] of Object.entries(ui.flags ?? {})) {
-        const def = MacroFlagDefinitions.get(symbol);
+        const def = MacroFlags?.MacroFlagDefinitions?.get(symbol);
         if (def) Object.assign(def, { name: tr.name, description: tr.desc });
     }
     for (const [symbol, tr] of Object.entries(ui.shorthands ?? {})) {
-        const def = MacroAutoComplete.VariableShorthandDefinitions?.get(symbol);
+        const def = MacroAutoComplete?.VariableShorthandDefinitions?.get(symbol);
         if (def) Object.assign(def, { name: tr.name, description: tr.desc, operations: tr.operations ?? def.operations });
     }
     for (const [symbol, tr] of Object.entries(ui.operators ?? {})) {
-        const def = MacroAutoComplete.VariableOperatorDefinitions?.get(symbol);
+        const def = MacroAutoComplete?.VariableOperatorDefinitions?.get(symbol);
         if (def) Object.assign(def, { name: tr.name, description: tr.desc });
     }
 
@@ -222,7 +236,7 @@ function applyUi(ui) {
         'MacroClosingTagAutoCompleteOption',
         'SimpleAutoCompleteOption',
     ]) {
-        wrapRender(MacroAutoComplete[name], ['renderItem', 'renderDetails']);
+        wrapRender(MacroAutoComplete?.[name], ['renderItem', 'renderDetails']);
     }
 
     // 입력할 때마다 enumProvider가 새로 만드는 선택지(LALib 식 목록 등)는 등록 데이터에 없어서 그릴 때 바꾼다.
@@ -252,7 +266,9 @@ function applyUi(ui) {
 
     // /? macros 창: 목록과 상세 패널을 계속 다시 그리므로 그 창 안만 지켜본다.
     // 바꾸는 건 글자(characterData)뿐이라 childList 감시와 되먹임이 생기지 않는다.
-    const renderInto = MacroBrowser.prototype.renderInto;
+    const MacroBrowser = MacroBrowserModule?.MacroBrowser;
+    const renderInto = MacroBrowser?.prototype?.renderInto;
+    if (typeof renderInto !== 'function') return;
     MacroBrowser.prototype.renderInto = function (...args) {
         const result = renderInto.apply(this, args);
         if (this.dom) {
